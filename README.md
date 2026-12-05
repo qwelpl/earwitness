@@ -65,6 +65,6 @@ Tests: `python -m pytest tests`. Evaluation: `python eval/make_clips.py && pytho
 
 All code in this repo was written during the event (4 to 11 Dec 2026).
 
-Third-party parts: [wav2vec2-base-960h](https://huggingface.co/facebook/wav2vec2-base-960h) (Meta, Apache-2.0; ONNX export by Xenova), [Silero VAD](https://github.com/snakers4/silero-vad) (MIT), [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (MIT) running OpenAI Whisper weights (MIT), onnxruntime, PyAV, FastAPI. Fonts: Courier Prime and Public Sans (SIL OFL, licences in `web/fonts`).
+Third-party parts: [wav2vec2-base-960h](https://huggingface.co/facebook/wav2vec2-base-960h) (Meta, Apache-2.0; ONNX export by Xenova), [Silero VAD](https://github.com/snakers4/silero-vad) (MIT), [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (MIT) running OpenAI Whisper weights (MIT), onnxruntime, PyAV, FastAPI. Fonts: Source Serif 4 and Public Sans (SIL OFL, licences in `web/fonts`).
 
 AI disclosure: Claude (Anthropic) was used as a coding assistant during development.

@@ -1,53 +1,70 @@
 const $ = (id) => document.getElementById(id);
 const audio = $("audio");
-const LINE = 60;
 
-let picked = null;   // {sample} or {blob, name}
+let picked = null; // {sample, name, note} or {blob, name}
+let source = "whisper";
 let result = null;
 let selected = -1;
 let stopAt = null;
-let claimIdx = -1;
+let flagIdx = -1;
 
-const fmt = (t) => (t == null ? "?" : t.toFixed(1) + " s");
+const sec = (t) => (t == null ? "?" : t.toFixed(1) + "s");
 const pct = (v) => Math.round(v * 100) + "%";
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const query = new URLSearchParams(location.search);
 
 async function loadSamples() {
   const list = await (await fetch("/api/samples")).json();
   const box = $("samples");
-  const q = new URLSearchParams(location.search);
   for (const s of list) {
     const b = document.createElement("button");
-    b.dataset.file = s.file;
     b.type = "button";
+    b.className = "sample";
+    b.dataset.file = s.file;
     b.setAttribute("aria-pressed", "false");
-    b.innerHTML = `${s.title}<small>${s.note}</small>`;
+    b.innerHTML = `<b>${esc(s.short)}</b><span>${esc(s.note)}</span>`;
     b.onclick = () => {
-      box.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", "false"));
-      b.setAttribute("aria-pressed", "true");
-      pick({ sample: s.file, name: s.file }, "/samples/" + s.file);
+      pressSample(b);
+      pick({ sample: s.file, name: s.short, note: "suggested: Whisper " + s.model.replace(".en", "") }, "/samples/" + s.file);
       $("model").value = s.model;
     };
     box.appendChild(b);
   }
-  // ?sample=x.wav&model=small.en&run  loads and checks straight away
-  if (q.get("sample")) {
-    box.querySelector(`[data-file="${q.get("sample")}"]`)?.click();
-    if (q.get("model")) $("model").value = q.get("model");
-    if (q.has("run")) $("go").click();
+  // ?sample=x.wav&model=small.en&run[&flag=0]  loads, checks, optionally opens a flag
+  if (query.get("sample")) {
+    box.querySelector(`[data-file="${query.get("sample")}"]`)?.click();
+    if (query.get("model")) $("model").value = query.get("model");
+    if (query.has("run")) $("go").click();
   }
+}
+
+function pressSample(b) {
+  $("samples").querySelectorAll(".sample").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
 }
 
 function pick(p, url) {
   picked = p;
   audio.src = url;
-  $("picked").textContent = p.name;
+  $("picked").hidden = false;
+  $("pickedName").textContent = p.name;
+  $("pickedNote").textContent = p.note || "";
   $("go").disabled = false;
+  setStatus("");
 }
+
+$("preview").onclick = () => {
+  if (audio.paused) {
+    stopAt = null;
+    audio.play();
+  } else audio.pause();
+};
+audio.addEventListener("play", () => ($("preview").innerHTML = "&#10074;&#10074;"));
+audio.addEventListener("pause", () => ($("preview").innerHTML = "&#9654;"));
 
 $("file").onchange = (e) => {
   const f = e.target.files[0];
   if (!f) return;
-  $("samples").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", "false"));
+  pressSample(null);
   pick({ blob: f, name: f.name }, URL.createObjectURL(f));
 };
 
@@ -61,7 +78,7 @@ $("rec").onclick = async () => {
   try {
     stream = await navigator.mediaDevices.getUserMedia({ audio: true });
   } catch (err) {
-    setStatus("Microphone blocked: " + err.message, true);
+    setStatus("Couldn't use the microphone: " + err.message, true);
     return;
   }
   const chunks = [];
@@ -71,21 +88,26 @@ $("rec").onclick = async () => {
     stream.getTracks().forEach((t) => t.stop());
     const blob = new Blob(chunks, { type: rec.mimeType });
     rec = null;
-    $("rec").textContent = "Record";
+    $("rec").textContent = "record yourself";
     $("rec").classList.remove("live");
-    pick({ blob, name: "recording." + (blob.type.includes("mp4") ? "m4a" : "webm") }, URL.createObjectURL(blob));
+    pressSample(null);
+    const ext = blob.type.includes("mp4") ? "m4a" : "webm";
+    pick({ blob, name: "Your recording", note: "" }, URL.createObjectURL(blob));
+    picked.file = "recording." + ext;
   };
   rec.start();
-  $("rec").textContent = "Stop";
+  $("rec").textContent = "stop recording";
   $("rec").classList.add("live");
-  setStatus("Recording. Leave a few long pauses.");
+  setStatus("Recording. Talk, and leave a couple of long pauses.");
 };
 
-document.querySelectorAll('input[name="src"]').forEach((r) => {
-  r.onchange = () => {
-    const paste = document.querySelector('input[name="src"]:checked').value === "paste";
-    $("paste").disabled = !paste;
-    $("model").disabled = paste;
+document.querySelectorAll(".seg button").forEach((b) => {
+  b.onclick = () => {
+    source = b.dataset.src;
+    document.querySelectorAll(".seg button").forEach((x) => x.setAttribute("aria-checked", String(x === b)));
+    $("whisperOpt").hidden = source !== "whisper";
+    $("pasteOpt").hidden = source !== "paste";
+    if (source === "paste") $("paste").focus();
   };
 });
 
@@ -96,195 +118,203 @@ function setStatus(msg, err) {
 
 $("go").onclick = async () => {
   if (!picked) return;
-  const paste = document.querySelector('input[name="src"]:checked').value === "paste";
   const text = $("paste").value.trim();
-  if (paste && !text) {
-    setStatus("Paste a transcript first, or switch to Whisper.", true);
+  if (source === "paste" && !text) {
+    setStatus("Paste a transcript first, or let Whisper transcribe it.", true);
     return;
   }
   const fd = new FormData();
-  if (picked.blob) fd.append("audio", picked.blob, picked.name);
+  if (picked.blob) fd.append("audio", picked.blob, picked.file || picked.name);
   else fd.append("sample", picked.sample);
   fd.append("model", $("model").value);
-  if (paste) fd.append("transcript", text);
+  if (source === "paste") fd.append("transcript", text);
 
   $("go").disabled = true;
   const t0 = performance.now();
-  const what = paste ? "Aligning your transcript" : `Transcribing with Whisper ${$("model").value}, then aligning`;
-  const tick = setInterval(() => setStatus(`${what}… ${((performance.now() - t0) / 1000).toFixed(0)} s`), 250);
+  const what = source === "paste" ? "Checking your transcript" : "Transcribing and checking";
+  const tick = setInterval(() => setStatus(`${what}… ${Math.round((performance.now() - t0) / 1000)}s`), 250);
   try {
     const res = await fetch("/api/check", { method: "POST", body: fd });
     const body = await res.json();
     if (!res.ok) throw new Error(body.detail || res.statusText);
     result = body;
-    render();
-    setStatus(`Done in ${((performance.now() - t0) / 1000).toFixed(1)} s.`);
-    if (!paste) $("paste").value = body.transcript;
+    result.label = picked.name;
+    if (source === "whisper") $("paste").value = body.transcript;
+    setStatus("");
+    showReport();
   } catch (err) {
-    setStatus("Failed: " + err.message, true);
+    setStatus("That didn't work: " + err.message, true);
   } finally {
     clearInterval(tick);
     $("go").disabled = false;
   }
 };
 
-function render() {
+$("again").onclick = () => {
+  audio.pause();
+  hidePop();
+  $("report").hidden = true;
+  $("setup").hidden = false;
+  window.scrollTo({ top: 0 });
+};
+
+
+function showReport() {
   const r = result;
   selected = -1;
-  claimIdx = -1;
-  $("empty").hidden = true;
-  $("strip").hidden = false;
-  $("page").hidden = false;
-  $("loupe").hidden = true;
-  const t = r.timings;
-  $("run").textContent = `${r.name} · ${r.duration.toFixed(1)} s · transcript: ${r.source} · whisper ${t.transcribe}s, acoustic ${t.acoustic}s, voice ${t.vad}s, align ${t.align}s`;
+  flagIdx = -1;
+  $("setup").hidden = true;
+  $("report").hidden = false;
 
-  const n = r.words.filter((w) => w.verdict === "unheard").length;
-  const u = r.words.filter((w) => w.verdict === "unclear").length;
-  $("summary").innerHTML = n
-    ? `<b>${n} of ${r.words.length} words</b> have nothing in the audio behind them, in ${r.claims.length} place${r.claims.length > 1 ? "s" : ""}.` +
-      (u ? ` ${u} more are unclear.` : "")
-    : `<span class="ok">Every word lines up with sound in the audio.</span>` + (u ? ` ${u} unclear.` : "");
+  const from = r.source.startsWith("whisper") ? "transcribed by Whisper " + r.source.split(" ")[1].replace(".en", "") : "your transcript";
+  $("sourceLine").textContent = `${r.label} · ${r.duration.toFixed(0)} seconds · ${from}`;
 
-  renderLines();
+  const bad = r.words.filter((w) => w.verdict === "unheard").length;
+  const unclear = r.words.filter((w) => w.verdict === "unclear").length;
+  const n = r.claims.length;
+  const v = $("verdict");
+  if (n) {
+    v.className = "verdict";
+    v.innerHTML = `<span class="n">${n === 1 ? "One passage" : n + " passages"}</span> in this transcript ${n === 1 ? "has" : "have"} no sound behind ${n === 1 ? "it" : "them"}.`;
+    $("verdictSub").textContent =
+      `${bad} of ${r.words.length} words don't appear anywhere in the recording. Listen to each one before trusting this transcript.` +
+      (unclear ? ` ${unclear} more ${unclear === 1 ? "word is" : "words are"} unclear.` : "");
+  } else {
+    v.className = "verdict ok";
+    v.textContent = "Every word is backed by the recording.";
+    $("verdictSub").textContent = unclear
+      ? `${unclear} ${unclear === 1 ? "word is" : "words are"} unclear: there's speech there, but it doesn't clearly spell the word. Worth a listen.`
+      : "Each word lines up with someone speaking.";
+  }
+
+  renderProse();
+  renderFindings();
   drawAxis();
   draw();
-  if (r.claims.length) {
-    claimIdx = 0;
-    selectWord(r.claims[0].first, false);
+  window.scrollTo({ top: 0 });
+  const f = query.get("flag");
+  if (f != null && r.claims[+f]) {
+    flagIdx = +f;
+    document.querySelector(`.finding[data-k="${f}"]`)?.classList.add("on");
+    selectWord(r.claims[+f].first, false);
   }
 }
 
-function renderLines() {
-  const r = result;
-  const lines = [];
-  let cur = [];
-  let len = 0;
-  r.words.forEach((w, i) => {
-    const l = w.word.length + (cur.length ? 1 : 0);
-    if (len + l > LINE && cur.length) {
-      lines.push(cur);
-      cur = [];
-      len = 0;
-    }
-    cur.push(i);
-    len += w.word.length + (cur.length > 1 ? 1 : 0);
-  });
-  if (cur.length) lines.push(cur);
-
-  const claimAt = {};
-  r.claims.forEach((c, k) => {
-    const li = lines.findIndex((l) => l.includes(c.first));
-    (claimAt[li] = claimAt[li] || []).push(k);
-  });
-
-  const box = $("lines");
+function renderProse() {
+  const box = $("prose");
   box.innerHTML = "";
-  document.querySelectorAll(".sheet > .note").forEach((n) => n.remove());
-  lines.forEach((idxs, li) => {
-    const row = document.createElement("div");
-    row.className = "line";
-    const num = document.createElement("span");
-    num.className = "n";
-    num.textContent = li + 1;
-    const txt = document.createElement("span");
-    txt.className = "t";
-    idxs.forEach((i, j) => {
-      const w = r.words[i];
-      const s = document.createElement("span");
-      s.className = "w " + w.verdict;
-      s.dataset.i = i;
-      s.textContent = w.word;
-      s.tabIndex = 0;
-      s.onclick = () => selectWord(i, true);
-      s.onkeydown = (e) => {
-        if (e.key === "Enter") selectWord(i, true);
-      };
-      if (j) txt.appendChild(document.createTextNode(" "));
-      txt.appendChild(s);
-    });
-    const m = document.createElement("span");
-    m.className = "m";
-    row.append(num, txt, m);
-    box.appendChild(row);
-    for (const k of claimAt[li] || []) {
-      const c = r.claims[k];
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "note";
-      b.dataset.line = li;
-      const heard = c.heard ? `audio there says "${c.heard.toLowerCase()}"` : "audio there has no words";
-      b.textContent = `strike: no voice behind "${trim(c.text)}" (${fmt(c.start)}–${fmt(c.end)}, voice ${pct(c.speech)}); ${heard}`;
-      b.onclick = () => playClaim(k);
-      if (window.matchMedia("(max-width: 860px)").matches) box.appendChild(b);
-      else box.parentElement.appendChild(b);
+  result.words.forEach((w, i) => {
+    const s = document.createElement("span");
+    s.className = "w " + w.verdict;
+    s.dataset.i = i;
+    s.textContent = w.word;
+    s.tabIndex = 0;
+    s.onclick = (e) => {
+      e.stopPropagation();
+      selectWord(i, true);
+    };
+    s.onkeydown = (e) => {
+      if (e.key === "Enter") selectWord(i, true);
+    };
+    if (i) {
+      // keep a struck run as one continuous highlight
+      const joined = w.verdict === "unheard" && result.words[i - 1].verdict === "unheard";
+      const gap = document.createElement("span");
+      gap.textContent = " ";
+      if (joined) gap.className = "gap-bad";
+      box.appendChild(gap);
     }
+    box.appendChild(s);
   });
-  placeNotes();
 }
 
-// margin notes sit beside their line, pushed down when they'd overlap the one above
-function placeNotes() {
-  const sheet = document.querySelector(".sheet");
-  const rows = $("lines").children;
-  let bottom = 0;
-  sheet.querySelectorAll(":scope > .note").forEach((n) => {
-    const row = rows[+n.dataset.line];
-    const m = row.querySelector(".m");
-    n.style.left = m.offsetLeft + "px";
-    n.style.width = m.offsetWidth + "px";
-    const top = Math.max(row.offsetTop + 6, bottom + 8);
-    n.style.top = top + "px";
-    bottom = top + n.offsetHeight;
-  });
-  const need = bottom + 28;
-  sheet.style.minHeight = need > sheet.scrollHeight ? need + "px" : "";
+function whatsThere(c) {
+  if (c.heard) return `The speech model only heard "${c.heard.toLowerCase()}" there.`;
+  if (c.speech < 0.1) return "Nobody is talking there.";
+  return "The speech model heard no words there.";
 }
 
-function trim(s) {
-  return s.length > 48 ? s.slice(0, 45) + "…" : s;
+function renderFindings() {
+  const box = $("findings");
+  box.innerHTML = "";
+  const n = result.claims.length;
+  $("findingsHead").textContent = n ? "What to check" : "Nothing flagged";
+  if (!n) {
+    box.innerHTML = `<div class="none">No passage in this transcript is missing from the audio. Try pasting the transcript with a sentence of your own added, and check again.</div>`;
+    return;
+  }
+  result.claims.forEach((c, k) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "finding";
+    b.dataset.k = k;
+    b.innerHTML = `<span class="pb" aria-hidden="true">&#9654;</span>
+      <span><q>${esc(c.text)}</q>
+      <span class="when">${sec(c.start)} – ${sec(c.end)}</span>
+      <span class="why">${esc(whatsThere(c))}</span></span>`;
+    b.onclick = () => playFlag(k);
+    box.appendChild(b);
+  });
 }
 
 function selectWord(i, play) {
   selected = i;
   document.querySelectorAll(".w.sel").forEach((e) => e.classList.remove("sel"));
   const el = document.querySelector(`.w[data-i="${i}"]`);
-  if (el) el.classList.add("sel");
-  showLoupe(result.words[i]);
+  el?.classList.add("sel");
+  if (el) showPop(result.words[i], el);
   draw();
   const w = result.words[i];
   if (play && w.start != null) playSpan(w.start, w.end);
 }
 
-function showLoupe(w) {
-  const box = $("loupe");
-  box.hidden = false;
-  const bars = [...w.spelled]
+const STATES = {
+  heard: ["#1b1a18", "Heard in the recording"],
+  unclear: ["#a66a00", "Speech is there, but it's an unclear match"],
+  unheard: ["#c0331f", "Nothing in the recording backs this up"],
+  unscored: ["#9a978f", "Not checked (nothing to pronounce)"],
+};
+
+function showPop(w, el) {
+  const pop = $("pop");
+  const [color, label] = STATES[w.verdict];
+  const letters = [...w.spelled]
     .map((ch, k) => {
       const v = w.letters[k] ?? 0;
-      return `<span class="bar ${v < 0.25 ? "low" : ""}" title="${ch} ${pct(v)}"><i style="height:${Math.max(2, v * 30)}px"></i><b>${ch}</b></span>`;
+      return `<span class="${v < 0.25 ? "low" : ""}"><i style="height:${Math.max(3, v * 22)}px"></i>${ch}</span>`;
     })
     .join("");
-  const verdicts = {
-    heard: "letters found in the audio",
-    unclear: "speech is there, spelling doesn't match well",
-    unheard: w.skipped ? "aligner found nowhere in the audio for it" : "placed on audio with no voice",
-    unscored: "nothing to pronounce, not scored",
-  };
-  box.innerHTML = `
-    <div><div class="word ${w.verdict}">${esc(w.word)}</div><div>${verdicts[w.verdict]}</div></div>
-    <div class="bars" aria-label="evidence per letter">${bars}</div>
-    <dl>
-      <dt>where</dt><dd>${fmt(w.start)}–${fmt(w.end)}</dd>
-      <dt>letters heard</dt><dd>${w.support == null ? "–" : pct(w.support)}</dd>
-      <dt>voice there</dt><dd>${w.speech == null ? "–" : pct(w.speech)}</dd>
-      <dt>model heard</dt><dd>${w.heard ? esc(w.heard.toLowerCase()) : "nothing"}</dd>
-    </dl>`;
+  let facts = "";
+  if (w.start != null) {
+    facts = `At <b>${sec(w.start)}</b>${w.end - w.start > 0.6 ? " to <b>" + sec(w.end) + "</b>" : ""}.
+      Voice detected: <b>${pct(w.speech)}</b>.
+      Speech model heard: <b>${w.heard ? esc(w.heard.toLowerCase()) : "nothing"}</b>.`;
+  }
+  pop.innerHTML = `
+    <div class="pw ${w.verdict}">${esc(w.word)}</div>
+    <div class="state"><span class="dot" style="background:${color}"></span>${label}</div>
+    <p class="facts">${facts}</p>
+    ${letters ? `<div class="letters">${letters}</div><p class="cap">How well each letter matches the sound</p>` : ""}
+    ${w.start != null ? `<button type="button" class="play" id="popPlay">&#9654; Play this part</button>` : ""}`;
+  pop.hidden = false;
+  const r = el.getBoundingClientRect();
+  const left = Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - pop.offsetWidth - 12);
+  pop.style.left = Math.max(12, left) + "px";
+  pop.style.top = window.scrollY + r.bottom + 8 + "px";
+  $("popPlay")?.addEventListener("click", () => playSpan(w.start, w.end));
 }
 
-function esc(s) {
-  return s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function hidePop() {
+  $("pop").hidden = true;
 }
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".pop, .w, .finding, canvas")) {
+    hidePop();
+    document.querySelectorAll(".w.sel").forEach((x) => x.classList.remove("sel"));
+    selected = -1;
+    draw();
+  }
+});
 
 function playSpan(a, b) {
   audio.currentTime = Math.max(0, a - 0.15);
@@ -292,9 +322,10 @@ function playSpan(a, b) {
   audio.play();
 }
 
-function playClaim(k) {
-  claimIdx = k;
+function playFlag(k) {
+  flagIdx = k;
   const c = result.claims[k];
+  document.querySelectorAll(".finding").forEach((f) => f.classList.toggle("on", +f.dataset.k === k));
   selectWord(c.first, false);
   if (c.start != null) playSpan(c.start, c.end);
 }
@@ -322,10 +353,9 @@ function markPlaying() {
   });
 }
 
-const COL = { heard: "#1f1d1a", unclear: "#8a8378", unheard: "#b3261e", unscored: "#d8d0c0" };
 
 function draw() {
-  if (!result) return;
+  if (!result || $("report").hidden) return;
   const cv = $("wave");
   const dpr = window.devicePixelRatio || 1;
   const W = cv.clientWidth;
@@ -335,83 +365,54 @@ function draw() {
   const g = cv.getContext("2d");
   g.scale(dpr, dpr);
   const r = result;
-  const D = r.duration;
-  const x = (t) => (t / D) * W;
+  const x = (t) => (t / r.duration) * W;
+  const mid = H / 2 + 8;
+  const amp = H / 2 - 14;
 
-  const waveH = 86;
-  const vadY = waveH + 6;
-  const laneY = vadY + 20;
-
-  // struck regions get a wash across the full height so you can see where the claim lives
   for (const c of r.claims) {
     if (c.start == null) continue;
-    g.fillStyle = "rgba(179,38,30,0.10)";
-    g.fillRect(x(c.start), 0, Math.max(2, x(c.end) - x(c.start)), H);
+    const a = x(c.start);
+    const w = Math.max(3, x(c.end) - a);
+    g.fillStyle = "#fbe4df";
+    g.fillRect(a, 0, w, H);
+    g.fillStyle = "#c0331f";
+    g.fillRect(a, 0, w, 2);
+    g.font = "600 12px 'Public Sans', sans-serif";
+    let label = "“" + c.text + "”";
+    while (label.length > 3 && g.measureText(label).width > w - 10) label = label.slice(0, -2) + "…";
+    if (g.measureText(label).width <= w - 10) g.fillText(label, a + 5, 16);
   }
 
+  if (selected >= 0) {
+    const w = r.words[selected];
+    if (w.start != null) {
+      g.fillStyle = "rgba(43,92,142,0.14)";
+      g.fillRect(x(w.start), 0, Math.max(2, x(w.end) - x(w.start)), H);
+    }
+  }
+
+  // waveform: dark where the voice detector hears someone, pale where it doesn't
   const { lo, hi } = r.peaks;
   const n = lo.length;
-  g.fillStyle = "#5b564e";
+  const bw = W / n;
   for (let i = 0; i < n; i++) {
-    const px = (i / n) * W;
-    const y0 = waveH / 2 - hi[i] * (waveH / 2) * 0.95;
-    const y1 = waveH / 2 - lo[i] * (waveH / 2) * 0.95;
-    g.fillRect(px, y0, Math.max(1, W / n), Math.max(1, y1 - y0));
+    const t = (i / n) * r.duration;
+    const p = r.vad[Math.min(r.vad.length - 1, Math.floor(t / r.vad_step))] || 0;
+    g.fillStyle = p > 0.5 ? "#1b1a18" : "#cfcbc1";
+    const y0 = mid - hi[i] * amp;
+    const y1 = mid - lo[i] * amp;
+    g.fillRect(i * bw, y0, Math.max(1, bw - 0.3), Math.max(1, y1 - y0));
   }
 
-  const step = r.vad_step;
-  r.vad.forEach((p, i) => {
-    g.fillStyle = `rgba(47,93,138,${p})`;
-    g.fillRect(x(i * step) + 0, vadY, Math.max(1, x(step)) + 0.5, 14);
-  });
-  g.font = "11px 'Courier Prime', monospace";
-  const lw = g.measureText("voice").width + 6;
-  g.fillStyle = "#fbf9f4";
-  g.fillRect(W - lw - 2, vadY, lw, 14);
-  g.fillStyle = "#5b564e";
-  g.fillText("voice", W - lw + 1, vadY + 11);
-
-  r.words.forEach((w, i) => {
-    if (w.start == null) return;
-    const a = x(w.start);
-    const b = Math.max(a + 2, x(w.end));
-    const y = laneY + (w.skipped ? 18 : 0);
-    g.fillStyle = COL[w.verdict];
-    if (w.verdict === "unheard") {
-      g.strokeStyle = COL.unheard;
-      g.lineWidth = 1;
-      g.strokeRect(a + 0.5, y + 0.5, b - a - 1, 14);
-      g.save();
-      g.beginPath();
-      g.rect(a, y, b - a, 15);
-      g.clip();
-      for (let k = a - 15; k < b; k += 5) {
-        g.beginPath();
-        g.moveTo(k, y + 15);
-        g.lineTo(k + 15, y);
-        g.stroke();
-      }
-      g.restore();
-    } else {
-      g.fillRect(a, y, b - a, 14);
-    }
-    if (i === selected) {
-      g.strokeStyle = "#2f5d8a";
-      g.lineWidth = 2;
-      g.strokeRect(a - 1, y - 1, b - a + 2, 16);
-    }
-  });
-
-  const px = x(audio.currentTime || 0);
-  g.fillStyle = "#2f5d8a";
-  g.fillRect(px, 0, 1.5, H);
+  g.fillStyle = "#2b5c8e";
+  g.fillRect(x(audio.currentTime || 0), 0, 2, H);
 }
 
 function drawAxis() {
   const ax = $("axis");
   ax.innerHTML = "";
   const D = result.duration;
-  const every = D > 120 ? 20 : D > 40 ? 5 : 2;
+  const every = D > 120 ? 30 : D > 40 ? 10 : 5;
   for (let t = 0; t <= D; t += every) {
     const s = document.createElement("span");
     s.style.left = (t / D) * 100 + "%";
@@ -424,17 +425,17 @@ $("wave").onclick = (e) => {
   if (!result) return;
   const rect = e.target.getBoundingClientRect();
   const t = ((e.clientX - rect.left) / rect.width) * result.duration;
-  const hit = result.words.findIndex((w) => w.start != null && t >= w.start && t <= w.end);
-  if (hit >= 0) selectWord(hit, true);
-  else {
-    audio.currentTime = t;
-    stopAt = null;
-    audio.play();
-  }
+  const k = result.claims.findIndex((c) => c.start != null && t >= c.start && t <= c.end);
+  if (k >= 0) return playFlag(k);
+  hidePop();
+  audio.currentTime = t;
+  stopAt = null;
+  audio.play();
 };
 
 document.addEventListener("keydown", (e) => {
-  if (!result || e.target.matches("textarea, input, select")) return;
+  if (e.key === "Escape") return hidePop();
+  if (!result || $("report").hidden || e.target.matches("textarea, input, select, button")) return;
   if (e.key === " ") {
     e.preventDefault();
     if (audio.paused) {
@@ -444,13 +445,14 @@ document.addEventListener("keydown", (e) => {
   } else if (e.key === "n" || e.key === "p") {
     const n = result.claims.length;
     if (!n) return;
-    claimIdx = e.key === "n" ? (claimIdx + 1) % n : (claimIdx - 1 + n) % n;
-    playClaim(claimIdx);
+    flagIdx = e.key === "n" ? (flagIdx + 1) % n : (flagIdx - 1 + n) % n;
+    playFlag(flagIdx);
   }
 });
 
 window.addEventListener("resize", () => {
   draw();
-  if (result) renderLines();
+  const el = document.querySelector(`.w[data-i="${selected}"]`);
+  if (el && !$("pop").hidden) showPop(result.words[selected], el);
 });
 loadSamples();

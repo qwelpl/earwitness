@@ -1,30 +1,30 @@
 [
  {
   "file": "witness_music.wav",
-  "title": "Witness statement, music under the pauses",
+  "short": "Witness statement",
   "model": "tiny.en",
   "spoken": "The car was blue, I think. It turned left onto Pine Street. I didn't get the plate number.",
-  "note": "Synthetic voice (Rishi, en-IN). On 5 Dec 2026 Whisper tiny.en added a second \"It turned left onto Pine Street.\" at the end."
+  "note": "Music under the pauses. Whisper tiny.en adds a sentence at the end."
  },
  {
   "file": "voicemail_music.wav",
-  "title": "Pharmacy voicemail, hold music in the gaps",
+  "short": "Pharmacy voicemail",
   "model": "small.en",
   "spoken": "Hi, it's Dana from the pharmacy. Your prescription is ready for pickup. We close at eight tonight.",
-  "note": "Synthetic voice (macOS say). On 5 Dec 2026 Whisper small.en wrote the last sentence twice."
+  "note": "Hold music in the gaps. Whisper small.en repeats the last sentence."
  },
  {
   "file": "aphasia_music.wav",
-  "title": "Halting speech with long pauses over a tone",
+  "short": "Halting speech",
   "model": "tiny.en",
   "spoken": "I want to go to the store. The, the coffee was hot. My son drives me on Fridays.",
-  "note": "Synthetic voice. On 5 Dec 2026 Whisper tiny.en invented a looping sentence over 26 s of tone."
+  "note": "Long pauses over a tone. Whisper tiny.en makes up a looping sentence."
  },
  {
   "file": "clinic_pauses.wav",
-  "title": "Clinic note with silent pauses",
+  "short": "Clinic note",
   "model": "small.en",
   "spoken": "Patient reports mild chest pain since Tuesday. She denies shortness of breath and has no history of heart disease. Plan is an ECG and follow up next week.",
-  "note": "Synthetic voice. On 5 Dec 2026 Whisper small.en added \"The\" and repeated part of the plan."
+  "note": "Silent pauses. Whisper small.en repeats part of the plan."
  }
 ]

@@ -7,74 +7,115 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top">
-  <h1>Earwitness</h1>
-  <p class="tag">checks a transcript against its own audio, word by word</p>
-  <p class="run" id="run"></p>
+<header class="bar">
+  <div class="wrap bar-in">
+    <span class="logo">Earwitness</span>
+    <span class="tagline">Finds words in a transcript that nobody said.</span>
+    <a href="#how" class="howlink">How it works</a>
+  </div>
 </header>
 
-<main>
-  <aside class="intake">
-    <section>
-      <h2>1. Audio</h2>
-      <div id="samples" class="samples"></div>
-      <div class="row">
-        <label class="btn" for="file">Open file&hellip;</label>
-        <input type="file" id="file" accept="audio/*,video/*" hidden>
-        <button class="btn" id="rec" type="button">Record</button>
+<main class="wrap">
+  <section class="card setup" id="setup">
+    <div class="step">
+      <div class="step-n">1</div>
+      <div class="step-body">
+        <h2>Choose a recording</h2>
+        <div class="samples" id="samples"></div>
+        <p class="alt">
+          or <label for="file" class="link">upload a file</label>
+          <input type="file" id="file" accept="audio/*,video/*" hidden>
+          or <button type="button" class="link" id="rec">record yourself</button>
+        </p>
+        <div class="picked" id="picked" hidden>
+          <button type="button" class="play-mini" id="preview" aria-label="Play recording">&#9654;</button>
+          <span id="pickedName"></span>
+          <span class="muted" id="pickedNote"></span>
+        </div>
       </div>
-      <p class="picked" id="picked">Nothing picked yet.</p>
-    </section>
-
-    <section>
-      <h2>2. Transcript</h2>
-      <label class="opt"><input type="radio" name="src" value="whisper" checked>
-        Transcribe it here with Whisper
-        <select id="model">
-          <option>tiny.en</option>
-          <option selected>base.en</option>
-          <option>small.en</option>
-        </select>
-      </label>
-      <label class="opt"><input type="radio" name="src" value="paste">
-        Check a transcript I already have</label>
-      <textarea id="paste" rows="7" placeholder="Paste text from any transcription service. Edit it freely: add a sentence nobody said and see what happens." disabled></textarea>
-    </section>
-
-    <button class="go" id="go" type="button" disabled>Check transcript</button>
-    <p class="status" id="status" role="status"></p>
-
-    <section class="key">
-      <h2>Reading the page</h2>
-      <p><span class="w heard">word</span> letters found in the audio</p>
-      <p><span class="w unclear">word</span> speech is there but doesn't spell it well</p>
-      <p><span class="w unheard">word</span> nothing in the audio supports it</p>
-      <p class="keys"><kbd>space</kbd> play/pause &nbsp; <kbd>n</kbd>/<kbd>p</kbd> next/previous strike</p>
-    </section>
-  </aside>
-
-  <section class="exhibit" id="exhibit">
-    <div class="empty" id="empty">
-      <p>Pick a sample or your own recording, choose where the transcript comes from, then press <b>Check transcript</b>.</p>
-      <p>Earwitness lines every word up against the sound with its own acoustic model and a voice detector. Words with no sound behind them get struck through in red.</p>
     </div>
 
-    <div class="strip" id="strip" hidden>
-      <canvas id="wave"></canvas>
+    <div class="step">
+      <div class="step-n">2</div>
+      <div class="step-body">
+        <h2>Where does the transcript come from?</h2>
+        <div class="seg" role="radiogroup" aria-label="Transcript source">
+          <button type="button" role="radio" aria-checked="true" data-src="whisper">Transcribe it with Whisper</button>
+          <button type="button" role="radio" aria-checked="false" data-src="paste">I have a transcript</button>
+        </div>
+        <div id="whisperOpt" class="opt">
+          <label for="model">Whisper size</label>
+          <select id="model">
+            <option value="tiny.en">tiny (fastest)</option>
+            <option value="base.en" selected>base</option>
+            <option value="small.en">small (most accurate, slower)</option>
+          </select>
+        </div>
+        <div id="pasteOpt" class="opt" hidden>
+          <textarea id="paste" rows="5" placeholder="Paste the transcript here. Try adding a sentence nobody said."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="go-row">
+      <button type="button" class="primary" id="go" disabled>Check transcript</button>
+      <span class="status" id="status" role="status"></span>
+    </div>
+  </section>
+
+  <section class="report" id="report" hidden>
+    <div class="source">
+      <span id="sourceLine"></span>
+      <button type="button" class="link" id="again">Check something else</button>
+    </div>
+
+    <h1 class="verdict" id="verdict"></h1>
+    <p class="verdict-sub" id="verdictSub"></p>
+
+    <div class="card timeline">
+      <canvas id="wave" aria-label="Waveform with flagged passages"></canvas>
       <div class="axis" id="axis"></div>
-    </div>
-
-    <div class="loupe" id="loupe" hidden></div>
-
-    <div class="page" id="page" hidden>
-      <div class="summary" id="summary"></div>
-      <div class="sheet">
-        <div class="lines" id="lines"></div>
+      <div class="legend">
+        <span><i class="sw speech"></i>someone speaking</span>
+        <span><i class="sw quiet"></i>no voice</span>
+        <span><i class="sw bad"></i>text with no sound behind it</span>
+        <span class="muted keys"><kbd>space</kbd> play &nbsp;<kbd>n</kbd> next flag</span>
       </div>
     </div>
+
+    <div class="cols">
+      <div class="card transcript">
+        <div class="card-head">
+          <h3>Transcript</h3>
+          <span class="muted">Click any word to hear it</span>
+        </div>
+        <p class="prose" id="prose"></p>
+        <p class="key">
+          <span><span class="w unheard">struck</span> nothing in the audio</span>
+          <span><span class="w unclear">dotted</span> speech is there, unclear match</span>
+        </p>
+      </div>
+
+      <aside class="findings">
+        <h3 id="findingsHead">What to check</h3>
+        <div id="findings"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <h2>How it works</h2>
+    <ol>
+      <li><b>A second listener.</b> A separate speech model (wav2vec2) listens to the audio on its own, 50 times a second, without seeing the transcript.</li>
+      <li><b>Line every word up.</b> Each word of the transcript is placed on that timeline letter by letter. A word nobody said has nowhere to go, so the aligner leaves it out instead of shoving real words aside.</li>
+      <li><b>Check for a voice.</b> A voice detector (Silero) says whether anyone is talking where each word landed.</li>
+      <li><b>Flag what's left.</b> Words with no place in the audio, or sitting on silence and music, get struck through.</li>
+    </ol>
+    <p class="muted">On test clips with voices it was never tuned on, it caught 87% of the words Whisper made up, and wrongly flagged 1.4% of real words. All test speech so far is synthetic. Everything runs on this computer; audio isn't sent anywhere.</p>
   </section>
 </main>
 
+<div class="pop" id="pop" hidden role="dialog" aria-label="Word details"></div>
 <audio id="audio" preload="auto"></audio>
 <script src="app.js"></script>
 </body>
