@@ -85,8 +85,10 @@ class Vad:
         return out
 
     @staticmethod
-    def at(probs, t0, t1):
-        a = int(t0 * 16000 / Vad.WIN)
-        b = max(a + 1, int(np.ceil(t1 * 16000 / Vad.WIN)))
+    def at(probs, t0, t1, lag=0.15):
+        # Silero is causal and rises a beat after speech starts, so read it late
+        # or the first word after every pause looks voiceless.
+        a = int((t0 + lag) * 16000 / Vad.WIN)
+        b = max(a + 1, int(np.ceil((t1 + lag) * 16000 / Vad.WIN)))
         seg = probs[a:b]
         return float(seg.mean()) if len(seg) else 0.0

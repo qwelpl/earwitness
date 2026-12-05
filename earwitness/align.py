@@ -108,8 +108,9 @@ def score_words(words, lp, vocab, blank):
     noise near 0. Words the aligner chose to skip get support 0.
     """
     letters = word_letters(words, vocab)
-    out = [{"word": w, "start": None, "end": None, "support": None,
-            "letters": [], "skipped": False} for w in words]
+    inv = {v: k for k, v in vocab.items()}
+    out = [{"word": w, "spelled": "".join(inv[c] for c in letters[i]), "start": None, "end": None,
+            "support": None, "letters": [], "skipped": False} for i, w in enumerate(words)]
     if not any(letters):
         return out
     path, kind, label, owner = viterbi(lp, letters, blank, vocab["|"])

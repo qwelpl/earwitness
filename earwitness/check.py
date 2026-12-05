@@ -116,8 +116,10 @@ def check(audio, transcript=None, model="base.en"):
             b = int(w["end"] / FRAME_S) + 3
             w["heard"] = ac.greedy(lp[a:b])
 
-    # A skipped run sitting on real speech that's long enough to have said it is
-    # most likely a spelling mismatch ("8" vs "AY"), not an invention.
+    # A skipped run is only an invention if the stretch it would occupy has no
+    # speech the transcript leaves unexplained. If the acoustic model hears
+    # letters there, or the voice detector fires long enough to have said it,
+    # it's a mishearing or spelling mismatch ("8" vs "AY") instead.
     i = 0
     while i < len(words):
         if not words[i]["skipped"]:
@@ -128,8 +130,11 @@ def check(audio, transcript=None, model="base.en"):
             j += 1
         run = [w for w in words[i:j] if w["skipped"]]
         n = sum(len(w["letters"]) for w in run)
-        dur = run[0]["end"] - run[0]["start"]
-        if run[0]["speech"] >= 0.5 and dur >= 0.04 * n:
+        s, e = run[0]["start"], run[0]["end"]
+        dur = e - s
+        # trim the edges, they're the neighbours' onsets and tails
+        loose = len(ac.greedy(lp[int(s / FRAME_S) + 3:int(e / FRAME_S) - 3]).replace(" ", ""))
+        if loose >= max(1, 0.3 * n) or (run[0]["speech"] >= 0.5 and dur >= 0.04 * n):
             for w in run:
                 w["spoken_over"] = True
         i = j
