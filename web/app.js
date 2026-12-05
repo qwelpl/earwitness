@@ -149,6 +149,10 @@ function render() {
   renderLines();
   drawAxis();
   draw();
+  if (r.claims.length) {
+    claimIdx = 0;
+    selectWord(r.claims[0].first, false);
+  }
 }
 
 function renderLines() {
@@ -176,6 +180,7 @@ function renderLines() {
 
   const box = $("lines");
   box.innerHTML = "";
+  document.querySelectorAll(".sheet > .note").forEach((n) => n.remove());
   lines.forEach((idxs, li) => {
     const row = document.createElement("div");
     row.className = "line";
@@ -200,18 +205,40 @@ function renderLines() {
     });
     const m = document.createElement("span");
     m.className = "m";
-    (claimAt[li] || []).forEach((k) => {
+    row.append(num, txt, m);
+    box.appendChild(row);
+    for (const k of claimAt[li] || []) {
       const c = r.claims[k];
       const b = document.createElement("button");
       b.type = "button";
+      b.className = "note";
+      b.dataset.line = li;
       const heard = c.heard ? `audio there says "${c.heard.toLowerCase()}"` : "audio there has no words";
       b.textContent = `strike: no voice behind "${trim(c.text)}" (${fmt(c.start)}–${fmt(c.end)}, voice ${pct(c.speech)}); ${heard}`;
       b.onclick = () => playClaim(k);
-      m.appendChild(b);
-    });
-    row.append(num, txt, m);
-    box.appendChild(row);
+      if (window.matchMedia("(max-width: 860px)").matches) box.appendChild(b);
+      else box.parentElement.appendChild(b);
+    }
   });
+  placeNotes();
+}
+
+// margin notes sit beside their line, pushed down when they'd overlap the one above
+function placeNotes() {
+  const sheet = document.querySelector(".sheet");
+  const rows = $("lines").children;
+  let bottom = 0;
+  sheet.querySelectorAll(":scope > .note").forEach((n) => {
+    const row = rows[+n.dataset.line];
+    const m = row.querySelector(".m");
+    n.style.left = m.offsetLeft + "px";
+    n.style.width = m.offsetWidth + "px";
+    const top = Math.max(row.offsetTop + 6, bottom + 8);
+    n.style.top = top + "px";
+    bottom = top + n.offsetHeight;
+  });
+  const need = bottom + 28;
+  sheet.style.minHeight = need > sheet.scrollHeight ? need + "px" : "";
 }
 
 function trim(s) {
@@ -332,14 +359,17 @@ function draw() {
     g.fillRect(px, y0, Math.max(1, W / n), Math.max(1, y1 - y0));
   }
 
-  g.fillStyle = "#5b564e";
-  g.font = "11px 'Courier Prime', monospace";
-  g.fillText("voice", 4, vadY + 11);
   const step = r.vad_step;
   r.vad.forEach((p, i) => {
     g.fillStyle = `rgba(47,93,138,${p})`;
     g.fillRect(x(i * step) + 0, vadY, Math.max(1, x(step)) + 0.5, 14);
   });
+  g.font = "11px 'Courier Prime', monospace";
+  const lw = g.measureText("voice").width + 6;
+  g.fillStyle = "#fbf9f4";
+  g.fillRect(W - lw - 2, vadY, lw, 14);
+  g.fillStyle = "#5b564e";
+  g.fillText("voice", W - lw + 1, vadY + 11);
 
   r.words.forEach((w, i) => {
     if (w.start == null) return;
@@ -419,5 +449,8 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-window.addEventListener("resize", () => draw());
+window.addEventListener("resize", () => {
+  draw();
+  if (result) renderLines();
+});
 loadSamples();

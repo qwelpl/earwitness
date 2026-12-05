@@ -18,6 +18,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.45 var(--sans); }
 
 .top {
@@ -109,9 +110,13 @@ kbd { font: 11px var(--mono); border: 1px solid var(--rule); padding: 0 4px; bac
 .line { display: grid; grid-template-columns: 56px calc(60ch + 36px) 1fr; font: 16px/2 var(--mono); }
 .line .n { text-align: right; padding-right: 14px; color: var(--grey); border-right: 3px double var(--rule); user-select: none; }
 .line .t { padding: 0 18px; white-space: pre-wrap; }
-.line .m { padding: 0 18px 0 12px; border-left: 1px solid var(--rule); font: italic 13px/1.5 var(--mono); color: var(--red); align-self: center; }
-.line .m button { all: unset; cursor: pointer; display: block; padding: 2px 0; }
-.line .m button:hover, .line .m button:focus-visible { text-decoration: underline; }
+.sheet { position: relative; }
+.line .m { border-left: 1px solid var(--rule); }
+.note {
+  all: unset; position: absolute; cursor: pointer; box-sizing: border-box; padding: 0 18px 0 12px;
+  font: italic 13px/1.5 var(--mono); color: var(--red);
+}
+.note:hover, .note:focus-visible { text-decoration: underline; }
 
 .w { cursor: pointer; border-radius: 1px; }
 .w.heard:hover { background: var(--paper); }
@@ -122,9 +127,13 @@ kbd { font: 11px var(--mono); border: 1px solid var(--rule); padding: 0 4px; bac
 .w.playing { background: #dfe8f1; }
 
 @media (max-width: 860px) {
-  main { grid-template-columns: 1fr; }
+  .top { flex-wrap: wrap; }
+  .top .run { margin: 0; flex-basis: 100%; }
+  main { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .intake { border-right: 0; border-bottom: 1px solid var(--rule); }
-  .line { grid-template-columns: 36px 1fr; }
-  .line .m { grid-column: 2; border-left: 0; padding: 0 18px 6px; }
+  .exhibit { padding: 16px 12px 48px; }
+  .line { grid-template-columns: 36px minmax(0, 1fr); font-size: 14px; }
+  .line .m { display: none; }
+  .note { position: static; display: block; padding: 4px 12px 4px 50px; }
   .loupe { grid-template-columns: 1fr; }
 }
