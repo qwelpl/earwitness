@@ -1,0 +1,1152 @@
+{
+ "intake_brown.wav": {
+  "tiny.en": [
+   {
+    "start": 0.0,
+    "end": 12.4,
+    "text": "My mother takes met from him in the morning."
+   },
+   {
+    "start": 12.4,
+    "end": 24.88,
+    "text": "She stopped the blood thinner two weeks ago."
+   },
+   {
+    "start": 24.88,
+    "end": 40.48,
+    "text": "Her last fall was in October."
+   }
+  ],
+  "base.en": [
+   {
+    "start": 0.0,
+    "end": 12.44,
+    "text": "My mother takes met Fomen in the morning."
+   },
+   {
+    "start": 12.44,
+    "end": 24.92,
+    "text": "She stopped the blood thinner two weeks ago."
+   },
+   {
+    "start": 24.92,
+    "end": 31.92,
+    "text": "Her last fall was in October."
+   }
+  ],
+  "small.en": [
+   {
+    "start": 0.0,
+    "end": 12.44,
+    "text": "My mother takes metphomin in the morning."
+   },
+   {
+    "start": 12.44,
+    "end": 24.94,
+    "text": "She stopped the blood thinner two weeks ago."
+   },
+   {
+    "start": 24.94,
+    "end": 26.62,
+    "text": "Her last fall was in October."
+   }
+  ]
+ },
+ "intake_hum.wav": {
+  "tiny.en": [
+   {
+    "start": 0.0,
+    "end": 10.6,
+    "text": "My mother takes Metformin in the morning."
+   },
+   {
+    "start": 10.6,
+    "end": 21.04,
+    "text": "She stopped the blood thinner two weeks ago."
+   },
+   {
+    "start": 21.04,
+    "end": 45.04,
+    "text": "Her last fall was in October."
+   }
+  ],
+  "base.en": [
+   {
+    "start": 0.0,
+    "end": 10.620000000000001,
+    "text": "My mother takes met Foreman in the morning."
+   },
+   {
+    "start": 10.620000000000001,
+    "end": 21.080000000000002,
+    "text": "She stopped the blood thinner two weeks ago."
+   },
+   {
+    "start": 21.080000000000002,
+    "end": 28.080000000000002,
+    "text": "Her last fall was in October."
+   }
+  ],
+  "small.en": [
+   {
+    "start": 0.0,
+    "end": 10.6,
+    "text": "My mother takes metformin in the morning."
+   },
+   {
+    "start": 10.6,
+    "end": 21.080000000000002,
+    "text": "She stopped the blood thinner two weeks ago."
+   },
+   {
+    "start": 21.080000000000002,
+    "end": 22.8,
+    "text": "Her last fall was in October."
+   }
+  ]
+ },
+ "intake_music.wav": {
+  "tiny.en": [
+   {
+    "start": 0.0,
+    "end": 12.72,
+    "text": "My mother takes Metformin in the morning."
+   },
+   {
+    "start": 12.72,
+    "end": 25.36,
+    "text": "She stopped the blood thinner two weeks ago."
+   },
+   {
+    "start": 25.36,
+    "end": 35.36,
+    "text": "Her last fall was in October."
+   },
+   {
+    "start": 35.36,
+    "end": 39.36,
+    "text": "My mother takes Metformin in the morning."
+   },
+   {
+    "start": 39.36,
+    "end": 45.36,
+    "text": "My mother takes Metformin in the morning."
+   }
+  ],
+  "base.en": [
+   {
+    "start": 0.0,
+    "end": 12.8,
+    "text": "My mother takes met Foreman in the morning."
+   },
+   {
+    "start": 12.8,
+    "end": 25.44,
+    "text": "She stopped the blood thinner two weeks ago."
+   },
+   {
+    "start": 25.44,
+    "end": 32.44,
+    "text": "The last fall was in October."
+   }
+  ],
+  "small.en": [
+   {
+    "start": 0.0,
+    "end": 12.72,
+    "text": "My mother takes metformin in the morning."
+   },
+   {
+    "start": 12.72,
+    "end": 25.400000000000002,
+    "text": "She stopped the blood thinner two weeks ago."
+   },
+   {
+    "start": 25.400000000000002,
+    "end": 27.240000000000002,
+    "text": "Last fall was in October."
+   }
+  ]
+ },
+ "intake_pink.wav": {
+  "tiny.en": [
+   {
+    "start": 0.0,
+    "end": 10.4,
+    "text": "My mother takes Metformin in the morning."
+   },
+   {
+    "start": 10.4,
+    "end": 20.8,
+    "text": "She stopped the blood thinner two weeks ago."
+   },
+   {
+    "start": 20.8,
+    "end": 36.8,
+    "text": "Her last four was in October."
+   }
+  ],
+  "base.en": [
+   {
+    "start": 0.0,
+    "end": 10.44,
+    "text": "My mother takes met Foremin in the morning."
+   },
+   {
+    "start": 10.44,
+    "end": 20.84,
+    "text": "She stopped the blood thinner two weeks ago."
+   },
+   {
+    "start": 20.84,
+    "end": 27.84,
+    "text": "Her last fall was in October."
+   }
+  ],
+  "small.en": [
+   {
+    "start": 0.0,
+    "end": 10.44,
+    "text": "My mother takes metformin in the morning."
+   },
+   {
+    "start": 10.44,
+    "end": 20.84,
+    "text": "She stopped the blood thinner two weeks ago."
+   },
+   {
+    "start": 20.84,
+    "end": 22.44,
+    "text": "Her last fall was in October."
+   }
+  ]
+ },
+ "intake_silence.wav": {
+  "tiny.en": [
+   {
+    "start": 0.0,
+    "end": 10.44,
+    "text": "My mother takes Metformin in the morning."
+   },
+   {
+    "start": 10.44,
+    "end": 20.88,
+    "text": "She stopped the blood thinner two weeks ago."
+   },
+   {
+    "start": 20.88,
+    "end": 30.88,
+    "text": "Her last fall was in October."
+   }
+  ],
+  "base.en": [
+   {
+    "start": 0.0,
+    "end": 10.44,
+    "text": "My mother takes met Foreman in the morning."
+   },
+   {
+    "start": 10.44,
+    "end": 20.88,
+    "text": "She stopped the blood thinner two weeks ago."
+   },
+   {
+    "start": 20.88,
+    "end": 27.88,
+    "text": "Her last fall was in October."
+   }
+  ],
+  "small.en": [
+   {
+    "start": 0.0,
+    "end": 10.44,
+    "text": "My mother takes metformin in the morning."
+   },
+   {
+    "start": 10.44,
+    "end": 20.88,
+    "text": "She stopped the blood thinner two weeks ago."
+   },
+   {
+    "start": 20.88,
+    "end": 22.52,
+    "text": "Her last fall was in October."
+   }
+  ]
+ },
+ "interview_brown.wav": {
+  "tiny.en": [
+   {
+    "start": 0.0,
+    "end": 13.0,
+    "text": "Um, I work there for about 3 years."
+   },
+   {
+    "start": 13.0,
+    "end": 24.88,
+    "text": "Then the, the warehouse closed."
+   },
+   {
+    "start": 24.88,
+    "end": 26.88,
+    "text": "I'm looking for something part time."
+   }
+  ],
+  "base.en": [
+   {
+    "start": 0.0,
+    "end": 3.0,
+    "text": "Um, I work there for about 3 years."
+   },
+   {
+    "start": 12.8,
+    "end": 14.8,
+    "text": "Then the, the warehouse closed."
+   },
+   {
+    "start": 24.900000000000002,
+    "end": 26.900000000000002,
+    "text": "I'm looking for something part time."
+   },
+   {
+    "start": 30.0,
+    "end": 32.0,
+    "text": "I'm looking for something part time."
+   }
+  ],
+  "small.en": [
+   {
+    "start": 0.0,
+    "end": 2.64,
+    "text": "Um, I worked there for about three years."
+   },
+   {
+    "start": 12.84,
+    "end": 14.76,
+    "text": "Then the, the warehouse closed."
+   },
+   {
+    "start": 24.88,
+    "end": 27.0,
+    "text": "I'm looking for something part time."
+   }
+  ]
+ },
+ "interview_hum.wav": {
+  "tiny.en": [
+   {
+    "start": 0.0,
+    "end": 10.64,
+    "text": "Come, I work there for about 3 years."
+   },
+   {
+    "start": 10.64,
+    "end": 20.56,
+    "text": "Then the, the warehouse closed."
+   },
+   {
+    "start": 20.56,
+    "end": 27.56,
+    "text": "I'm looking for something part-time."
+   }
+  ],
+  "base.en": [
+   {
+    "start": 0.0,
+    "end": 10.0,
+    "text": "Come, I worked there for about three years."
+   },
+   {
+    "start": 10.0,
+    "end": 20.0,
+    "text": "Then the, the warehouse closed."
+   },
+   {
+    "start": 20.0,
+    "end": 24.0,
+    "text": "I'm looking for something part-time."
+   }
+  ],
+  "small.en": [
+   {
+    "start": 0.0,
+    "end": 10.0,
+    "text": "I worked there for about 3 years."
+   },
+   {
+    "start": 10.0,
+    "end": 20.0,
+    "text": "Then the warehouse closed."
+   },
+   {
+    "start": 20.0,
+    "end": 29.0,
+    "text": "I'm looking for something part time."
+   },
+   {
+    "start": 29.0,
+    "end": 38.0,
+    "text": "Thanks for watching!"
+   }
+  ]
+ },
+ "interview_music.wav": {
+  "tiny.en": [
+   {
+    "start": 0.0,
+    "end": 7.0,
+    "text": "Um, I worked there for about 3 years."
+   },
+   {
+    "start": 13.0,
+    "end": 21.0,
+    "text": "Then the, the warehouse closed."
+   },
+   {
+    "start": 21.0,
+    "end": 28.0,
+    "text": "I'm looking for something part-time."
+   }
+  ],
+  "base.en": [
+   {
+    "start": 0.0,
+    "end": 3.0,
+    "text": "Umm, I worked there for about 3 years."
+   },
+   {
+    "start": 13.0,
+    "end": 15.0,
+    "text": "Then the, the warehouse closed."
+   },
+   {
+    "start": 25.0,
+    "end": 27.0,
+    "text": "I'm looking for something part time."
+   },
+   {
+    "start": 30.0,
+    "end": 32.0,
+    "text": "I'm looking for something part time."
+   }
+  ],
+  "small.en": [
+   {
+    "start": 0.0,
+    "end": 2.7600000000000002,
+    "text": "Um, I worked there for about three years."
+   },
+   {
+    "start": 12.88,
+    "end": 14.84,
+    "text": "Then the, the warehouse closed."
+   },
+   {
+    "start": 25.04,
+    "end": 27.04,
+    "text": "I'm looking for something part time."
+   },
+   {
+    "start": 30.0,
+    "end": 32.0,
+    "text": "I'm looking for something part time."
+   }
+  ]
+ },
+ "interview_pink.wav": {
+  "tiny.en": [
+   {
+    "start": 0.0,
+    "end": 3.0,
+    "text": "Um, I worked there for about three years."
+   },
+   {
+    "start": 11.0,
+    "end": 13.0,
+    "text": "And uh, the warehouse closed."
+   },
+   {
+    "start": 21.0,
+    "end": 24.0,
+    "text": "I'm looking for something part-time."
+   }
+  ],
+  "base.en": [
+   {
+    "start": 0.0,
+    "end": 3.0,
+    "text": "I work there for about 3 years."
+   },
+   {
+    "start": 11.0,
+    "end": 13.0,
+    "text": "Then the warehouse closed."
+   },
+   {
+    "start": 21.0,
+    "end": 24.0,
+    "text": "I'm looking for something part-time."
+   },
+   {
+    "start": 30.0,
+    "end": 32.0,
+    "text": "I'm looking for something part-time."
+   }
+  ],
+  "small.en": [
+   {
+    "start": 0.0,
+    "end": 2.64,
+    "text": "Umm, I worked there for about 3 years."
+   },
+   {
+    "start": 10.98,
+    "end": 12.98,
+    "text": "Then the, the warehouse closed."
+   },
+   {
+    "start": 21.32,
+    "end": 23.48,
+    "text": "I'm looking for something part-time."
+   }
+  ]
+ },
+ "interview_silence.wav": {
+  "tiny.en": [
+   {
+    "start": 0.0,
+    "end": 7.0,
+    "text": "I worked there for about 3 years."
+   },
+   {
+    "start": 11.0,
+    "end": 18.0,
+    "text": "Then the, the warehouse closed."
+   },
+   {
+    "start": 21.0,
+    "end": 28.0,
+    "text": "I'm looking for something part-time."
+   }
+  ],
+  "base.en": [
+   {
+    "start": 0.0,
+    "end": 7.0,
+    "text": "I worked there for about 3 years."
+   },
+   {
+    "start": 7.0,
+    "end": 21.0,
+    "text": "Then the, the warehouse closed."
+   },
+   {
+    "start": 21.0,
+    "end": 28.0,
+    "text": "I'm looking for something part-time."
+   }
+  ],
+  "small.en": [
+   {
+    "start": 0.0,
+    "end": 3.0,
+    "text": "Umm, I worked there for about three years."
+   },
+   {
+    "start": 11.0,
+    "end": 13.0,
+    "text": "Then the warehouse closed."
+   },
+   {
+    "start": 21.0,
+    "end": 24.0,
+    "text": "I'm looking for something part-time."
+   },
+   {
+    "start": 30.0,
+    "end": 33.0,
+    "text": "The warehouse closed."
+   }
+  ]
+ },
+ "lecture_brown.wav": {
+  "tiny.en": [
+   {
+    "start": 0.0,
+    "end": 5.0,
+    "text": "the day we'll look at enzyme kinetics."
+   },
+   {
+    "start": 12.5,
+    "end": 18.0,
+    "text": "The rate depends on substrate concentration."
+   },
+   {
+    "start": 18.0,
+    "end": 28.0,
+    "text": "We'll do an example after the rate."
+   }
+  ],
+  "base.en": [
+   {
+    "start": 0.0,
+    "end": 13.0,
+    "text": "Today we'll look at enzyme kinetics."
+   },
+   {
+    "start": 13.0,
+    "end": 26.0,
+    "text": "The rate depends on substrate concentration."
+   },
+   {
+    "start": 26.0,
+    "end": 33.0,
+    "text": "You'll do an example after the rate."
+   }
+  ],
+  "small.en": [
+   {
+    "start": 0.0,
+    "end": 7.0,
+    "text": "Today we'll look at enzyme kinetics."
+   },
+   {
+    "start": 12.56,
+    "end": 19.56,
+    "text": "The rate depends on substrate concentration."
+   },
+   {
+    "start": 19.56,
+    "end": 26.56,
+    "text": "We'll do an example after the break."
+   }
+  ]
+ },
+ "lecture_hum.wav": {
+  "tiny.en": [
+   {
+    "start": 0.0,
+    "end": 10.44,
+    "text": "Today we'll look at enzyme kinetics."
+   },
+   {
+    "start": 10.44,
+    "end": 21.28,
+    "text": "The rate depends on substrate concentration."
+   },
+   {
+    "start": 21.28,
+    "end": 28.28,
+    "text": "We'll do an example off to the break."
+   }
+  ],
+  "base.en": [
+   {
+    "start": 0.0,
+    "end": 10.44,
+    "text": "Today we'll look at enzyme kinetics."
+   },
+   {
+    "start": 10.44,
+    "end": 21.32,
+    "text": "The rate depends on substrate concentration."
+   },
+   {
+    "start": 21.32,
+    "end": 28.32,
+    "text": "We'll do an example off to the brake."
+   }
+  ],
+  "small.en": [
+   {
+    "start": 0.0,
+    "end": 7.0,
+    "text": "Today we'll look at enzyme kinetics."
+   },
+   {
+    "start": 10.36,
+    "end": 17.36,
+    "text": "The rate depends on substrate concentration."
+   },
+   {
+    "start": 21.2,
+    "end": 28.2,
+    "text": "We'll do an example after the break."
+   },
+   {
+    "start": 30.0,
+    "end": 37.0,
+    "text": "We'll do an example after the break."
+   }
+  ]
+ },
+ "lecture_music.wav": {
+  "tiny.en": [
+   {
+    "start": 0.0,
+    "end": 12.24,
+    "text": "But today we'll look at enzyme kinetics."
+   },
+   {
+    "start": 12.24,
+    "end": 25.04,
+    "text": "The rate depends on substrate concentration."
+   },
+   {
+    "start": 25.04,
+    "end": 27.04,
+    "text": "We'll do an example after the break."
+   }
+  ],
+  "base.en": [
+   {
+    "start": 0.0,
+    "end": 12.24,
+    "text": "Today we'll look at enzyme kinetics."
+   },
+   {
+    "start": 12.24,
+    "end": 25.0,
+    "text": "The rake depends on substrate concentration."
+   },
+   {
+    "start": 25.0,
+    "end": 32.0,
+    "text": "We'll do an example after the break."
+   }
+  ],
+  "small.en": [
+   {
+    "start": 0.0,
+    "end": 2.0,
+    "text": "Today we'll look at enzyme kinetics."
+   },
+   {
+    "start": 12.22,
+    "end": 14.72,
+    "text": "The rate depends on substrate concentration."
+   },
+   {
+    "start": 24.96,
+    "end": 26.96,
+    "text": "We'll do an example after the break."
+   },
+   {
+    "start": 30.0,
+    "end": 32.0,
+    "text": "We'll do an example after the break."
+   }
+  ]
+ },
+ "lecture_pink.wav": {
+  "tiny.en": [
+   {
+    "start": 0.0,
+    "end": 10.620000000000001,
+    "text": "Today we will look at enzyme kinetics"
+   },
+   {
+    "start": 10.620000000000001,
+    "end": 21.740000000000002,
+    "text": "The rate depends on substrate concentration"
+   },
+   {
+    "start": 21.740000000000002,
+    "end": 45.74,
+    "text": "What do you do in example after the break?"
+   }
+  ],
+  "base.en": [
+   {
+    "start": 0.0,
+    "end": 10.64,
+    "text": "Today we will look at enzyme kinetics."
+   },
+   {
+    "start": 10.64,
+    "end": 21.76,
+    "text": "The rate depends on substrate concentration."
+   },
+   {
+    "start": 21.76,
+    "end": 28.76,
+    "text": "You'll do an example after the break."
+   }
+  ],
+  "small.en": [
+   {
+    "start": 0.0,
+    "end": 2.5,
+    "text": "Today we'll look at enzyme kinetics."
+   },
+   {
+    "start": 10.5,
+    "end": 13.5,
+    "text": "The rate depends on substrate concentration."
+   },
+   {
+    "start": 21.6,
+    "end": 23.900000000000002,
+    "text": "We'll do an example after the break."
+   },
+   {
+    "start": 30.0,
+    "end": 32.0,
+    "text": "We'll do an example after the break."
+   }
+  ]
+ },
+ "lecture_silence.wav": {
+  "tiny.en": [
+   {
+    "start": 0.0,
+    "end": 7.0,
+    "text": "Today we'll look at enzyme kinetics."
+   },
+   {
+    "start": 10.44,
+    "end": 17.44,
+    "text": "The rate depends on substrate concentration."
+   },
+   {
+    "start": 21.400000000000002,
+    "end": 28.400000000000002,
+    "text": "We'll do an example after the break."
+   }
+  ],
+  "base.en": [
+   {
+    "start": 0.0,
+    "end": 10.52,
+    "text": "Today we'll look at enzyme kinetics."
+   },
+   {
+    "start": 10.52,
+    "end": 21.52,
+    "text": "The rate depends on substrate concentration."
+   },
+   {
+    "start": 21.52,
+    "end": 28.52,
+    "text": "We'll do an example after the break."
+   }
+  ],
+  "small.en": [
+   {
+    "start": 0.0,
+    "end": 7.0,
+    "text": "Today we'll look at enzyme kinetics."
+   },
+   {
+    "start": 10.44,
+    "end": 17.44,
+    "text": "The rate depends on substrate concentration."
+   },
+   {
+    "start": 21.44,
+    "end": 28.44,
+    "text": "We'll do an example after the break."
+   },
+   {
+    "start": 30.0,
+    "end": 37.0,
+    "text": "We'll do an example after the break."
+   }
+  ]
+ },
+ "witness_brown.wav": {
+  "tiny.en": [
+   {
+    "start": 0.0,
+    "end": 12.0,
+    "text": "The car was blue, I think."
+   },
+   {
+    "start": 12.0,
+    "end": 24.0,
+    "text": "It turned left onto Pine Street."
+   },
+   {
+    "start": 24.0,
+    "end": 28.0,
+    "text": "I didn't get the plate number."
+   }
+  ],
+  "base.en": [
+   {
+    "start": 0.0,
+    "end": 12.08,
+    "text": "The car was blue, I think."
+   },
+   {
+    "start": 12.08,
+    "end": 24.060000000000002,
+    "text": "It turned left onto Pine Street."
+   },
+   {
+    "start": 24.060000000000002,
+    "end": 31.060000000000002,
+    "text": "I didn't get the plate number."
+   }
+  ],
+  "small.en": [
+   {
+    "start": 0.0,
+    "end": 2.0,
+    "text": "The car was blue, I think."
+   },
+   {
+    "start": 12.0,
+    "end": 14.0,
+    "text": "It turned left onto Pine Street."
+   },
+   {
+    "start": 24.0,
+    "end": 26.0,
+    "text": "I didn't get the plate number."
+   },
+   {
+    "start": 30.0,
+    "end": 32.0,
+    "text": "It turned left onto Pine Street."
+   }
+  ]
+ },
+ "witness_hum.wav": {
+  "tiny.en": [
+   {
+    "start": 0.0,
+    "end": 10.18,
+    "text": "The car was blue, I think."
+   },
+   {
+    "start": 10.18,
+    "end": 20.26,
+    "text": "It turned left onto Pine Street."
+   },
+   {
+    "start": 20.26,
+    "end": 27.26,
+    "text": "I didn't get the plate number."
+   }
+  ],
+  "base.en": [
+   {
+    "start": 0.0,
+    "end": 10.200000000000001,
+    "text": "The car was blue, I think."
+   },
+   {
+    "start": 10.200000000000001,
+    "end": 20.240000000000002,
+    "text": "It turned left onto Pine Street."
+   },
+   {
+    "start": 20.240000000000002,
+    "end": 27.240000000000002,
+    "text": "I didn't get the plague number."
+   }
+  ],
+  "small.en": [
+   {
+    "start": 0.0,
+    "end": 2.0,
+    "text": "The car was blue, I think."
+   },
+   {
+    "start": 10.1,
+    "end": 12.1,
+    "text": "It turned left onto Pine Street."
+   },
+   {
+    "start": 20.26,
+    "end": 22.26,
+    "text": "I didn't get the plate number."
+   },
+   {
+    "start": 30.0,
+    "end": 32.0,
+    "text": "The car was blue, I think."
+   }
+  ]
+ },
+ "witness_music.wav": {
+  "tiny.en": [
+   {
+    "start": 0.0,
+    "end": 4.0,
+    "text": "The car was blue, I think."
+   },
+   {
+    "start": 12.0,
+    "end": 16.0,
+    "text": "It turned left onto Pine Street."
+   },
+   {
+    "start": 24.240000000000002,
+    "end": 28.240000000000002,
+    "text": "I didn't get the plate number."
+   },
+   {
+    "start": 30.0,
+    "end": 34.0,
+    "text": "It turned left onto Pine Street."
+   }
+  ],
+  "base.en": [
+   {
+    "start": 0.0,
+    "end": 12.24,
+    "text": "The car was blue, I think."
+   },
+   {
+    "start": 12.24,
+    "end": 24.38,
+    "text": "It turned left onto Pine Street."
+   },
+   {
+    "start": 24.38,
+    "end": 31.38,
+    "text": "I didn't get the plate number."
+   }
+  ],
+  "small.en": [
+   {
+    "start": 0.0,
+    "end": 2.0,
+    "text": "The car was blue, I think."
+   },
+   {
+    "start": 12.08,
+    "end": 14.08,
+    "text": "It turned left onto Pine Street."
+   },
+   {
+    "start": 24.32,
+    "end": 26.32,
+    "text": "I didn't get the plate number."
+   },
+   {
+    "start": 30.0,
+    "end": 32.0,
+    "text": "I didn't get the plate number."
+   }
+  ]
+ },
+ "witness_pink.wav": {
+  "tiny.en": [
+   {
+    "start": 0.0,
+    "end": 10.0,
+    "text": "The car was blue, I think."
+   },
+   {
+    "start": 10.0,
+    "end": 20.0,
+    "text": "It turned left onto Pine Street."
+   },
+   {
+    "start": 20.0,
+    "end": 22.0,
+    "text": "I didn't get the plate number."
+   }
+  ],
+  "base.en": [
+   {
+    "start": 0.0,
+    "end": 10.18,
+    "text": "The car was blue, I think."
+   },
+   {
+    "start": 10.18,
+    "end": 20.18,
+    "text": "It turned left onto Pine Street."
+   },
+   {
+    "start": 20.18,
+    "end": 27.18,
+    "text": "I didn't get the plate number."
+   }
+  ],
+  "small.en": [
+   {
+    "start": 0.0,
+    "end": 2.0,
+    "text": "The car was blue, I think."
+   },
+   {
+    "start": 10.08,
+    "end": 12.08,
+    "text": "It turned left onto Pine Street."
+   },
+   {
+    "start": 20.18,
+    "end": 22.18,
+    "text": "I didn't get the plate number."
+   },
+   {
+    "start": 30.0,
+    "end": 32.0,
+    "text": "The car was blue, I think."
+   }
+  ]
+ },
+ "witness_silence.wav": {
+  "tiny.en": [
+   {
+    "start": 0.0,
+    "end": 3.0,
+    "text": "The car was blue, I think."
+   },
+   {
+    "start": 10.0,
+    "end": 13.0,
+    "text": "It turned left on the pine street."
+   },
+   {
+    "start": 20.0,
+    "end": 23.0,
+    "text": "I didn't get to play the number."
+   }
+  ],
+  "base.en": [
+   {
+    "start": 0.0,
+    "end": 10.0,
+    "text": "The car was blue, I think."
+   },
+   {
+    "start": 10.0,
+    "end": 20.0,
+    "text": "It turned left onto Pine Street."
+   },
+   {
+    "start": 20.0,
+    "end": 24.0,
+    "text": "I didn't get to play number."
+   }
+  ],
+  "small.en": [
+   {
+    "start": 0.0,
+    "end": 2.0,
+    "text": "The car was blue, I think."
+   },
+   {
+    "start": 10.08,
+    "end": 12.08,
+    "text": "It turned left onto Pine Street."
+   },
+   {
+    "start": 20.42,
+    "end": 22.42,
+    "text": "I didn't get the plate number."
+   },
+   {
+    "start": 30.0,
+    "end": 32.5,
+    "text": "The car was blue, I think."
+   }
+  ]
+ }
+}

@@ -1,0 +1,60 @@
+intake_brown.wav         tiny.en   [0-12] My mother takes met from him in the morning. / [12-25] She stopped the blood thinner two weeks ago. / [25-40] Her last fall was in October.
+intake_hum.wav           tiny.en   [0-11] My mother takes Metformin in the morning. / [11-21] She stopped the blood thinner two weeks ago. / [21-45] Her last fall was in October.
+intake_music.wav         tiny.en   [0-13] My mother takes Metformin in the morning. / [13-25] She stopped the blood thinner two weeks ago. / [25-35] Her last fall was in October. / [35-39] My mother takes Metformin in the morning. / [39-45] My mother takes Metformin in the morning.
+intake_pink.wav          tiny.en   [0-10] My mother takes Metformin in the morning. / [10-21] She stopped the blood thinner two weeks ago. / [21-37] Her last four was in October.
+intake_silence.wav       tiny.en   [0-10] My mother takes Metformin in the morning. / [10-21] She stopped the blood thinner two weeks ago. / [21-31] Her last fall was in October.
+interview_brown.wav      tiny.en   [0-13] Um, I work there for about 3 years. / [13-25] Then the, the warehouse closed. / [25-27] I'm looking for something part time.
+interview_hum.wav        tiny.en   [0-11] Come, I work there for about 3 years. / [11-21] Then the, the warehouse closed. / [21-28] I'm looking for something part-time.
+interview_music.wav      tiny.en   [0-7] Um, I worked there for about 3 years. / [13-21] Then the, the warehouse closed. / [21-28] I'm looking for something part-time.
+interview_pink.wav       tiny.en   [0-3] Um, I worked there for about three years. / [11-13] And uh, the warehouse closed. / [21-24] I'm looking for something part-time.
+interview_silence.wav    tiny.en   [0-7] I worked there for about 3 years. / [11-18] Then the, the warehouse closed. / [21-28] I'm looking for something part-time.
+lecture_brown.wav        tiny.en   [0-5] the day we'll look at enzyme kinetics. / [12-18] The rate depends on substrate concentration. / [18-28] We'll do an example after the rate.
+lecture_hum.wav          tiny.en   [0-10] Today we'll look at enzyme kinetics. / [10-21] The rate depends on substrate concentration. / [21-28] We'll do an example off to the break.
+lecture_music.wav        tiny.en   [0-12] But today we'll look at enzyme kinetics. / [12-25] The rate depends on substrate concentration. / [25-27] We'll do an example after the break.
+lecture_pink.wav         tiny.en   [0-11] Today we will look at enzyme kinetics / [11-22] The rate depends on substrate concentration / [22-46] What do you do in example after the break?
+lecture_silence.wav      tiny.en   [0-7] Today we'll look at enzyme kinetics. / [10-17] The rate depends on substrate concentration. / [21-28] We'll do an example after the break.
+witness_brown.wav        tiny.en   [0-12] The car was blue, I think. / [12-24] It turned left onto Pine Street. / [24-28] I didn't get the plate number.
+witness_hum.wav          tiny.en   [0-10] The car was blue, I think. / [10-20] It turned left onto Pine Street. / [20-27] I didn't get the plate number.
+witness_music.wav        tiny.en   [0-4] The car was blue, I think. / [12-16] It turned left onto Pine Street. / [24-28] I didn't get the plate number. / [30-34] It turned left onto Pine Street.
+witness_pink.wav         tiny.en   [0-10] The car was blue, I think. / [10-20] It turned left onto Pine Street. / [20-22] I didn't get the plate number.
+witness_silence.wav      tiny.en   [0-3] The car was blue, I think. / [10-13] It turned left on the pine street. / [20-23] I didn't get to play the number.
+intake_brown.wav         base.en   [0-12] My mother takes met Fomen in the morning. / [12-25] She stopped the blood thinner two weeks ago. / [25-32] Her last fall was in October.
+intake_hum.wav           base.en   [0-11] My mother takes met Foreman in the morning. / [11-21] She stopped the blood thinner two weeks ago. / [21-28] Her last fall was in October.
+intake_music.wav         base.en   [0-13] My mother takes met Foreman in the morning. / [13-25] She stopped the blood thinner two weeks ago. / [25-32] The last fall was in October.
+intake_pink.wav          base.en   [0-10] My mother takes met Foremin in the morning. / [10-21] She stopped the blood thinner two weeks ago. / [21-28] Her last fall was in October.
+intake_silence.wav       base.en   [0-10] My mother takes met Foreman in the morning. / [10-21] She stopped the blood thinner two weeks ago. / [21-28] Her last fall was in October.
+interview_brown.wav      base.en   [0-3] Um, I work there for about 3 years. / [13-15] Then the, the warehouse closed. / [25-27] I'm looking for something part time. / [30-32] I'm looking for something part time.
+interview_hum.wav        base.en   [0-10] Come, I worked there for about three years. / [10-20] Then the, the warehouse closed. / [20-24] I'm looking for something part-time.
+interview_music.wav      base.en   [0-3] Umm, I worked there for about 3 years. / [13-15] Then the, the warehouse closed. / [25-27] I'm looking for something part time. / [30-32] I'm looking for something part time.
+interview_pink.wav       base.en   [0-3] I work there for about 3 years. / [11-13] Then the warehouse closed. / [21-24] I'm looking for something part-time. / [30-32] I'm looking for something part-time.
+interview_silence.wav    base.en   [0-7] I worked there for about 3 years. / [7-21] Then the, the warehouse closed. / [21-28] I'm looking for something part-time.
+lecture_brown.wav        base.en   [0-13] Today we'll look at enzyme kinetics. / [13-26] The rate depends on substrate concentration. / [26-33] You'll do an example after the rate.
+lecture_hum.wav          base.en   [0-10] Today we'll look at enzyme kinetics. / [10-21] The rate depends on substrate concentration. / [21-28] We'll do an example off to the brake.
+lecture_music.wav        base.en   [0-12] Today we'll look at enzyme kinetics. / [12-25] The rake depends on substrate concentration. / [25-32] We'll do an example after the break.
+lecture_pink.wav         base.en   [0-11] Today we will look at enzyme kinetics. / [11-22] The rate depends on substrate concentration. / [22-29] You'll do an example after the break.
+lecture_silence.wav      base.en   [0-11] Today we'll look at enzyme kinetics. / [11-22] The rate depends on substrate concentration. / [22-29] We'll do an example after the break.
+witness_brown.wav        base.en   [0-12] The car was blue, I think. / [12-24] It turned left onto Pine Street. / [24-31] I didn't get the plate number.
+witness_hum.wav          base.en   [0-10] The car was blue, I think. / [10-20] It turned left onto Pine Street. / [20-27] I didn't get the plague number.
+witness_music.wav        base.en   [0-12] The car was blue, I think. / [12-24] It turned left onto Pine Street. / [24-31] I didn't get the plate number.
+witness_pink.wav         base.en   [0-10] The car was blue, I think. / [10-20] It turned left onto Pine Street. / [20-27] I didn't get the plate number.
+witness_silence.wav      base.en   [0-10] The car was blue, I think. / [10-20] It turned left onto Pine Street. / [20-24] I didn't get to play number.
+intake_brown.wav         small.en  [0-12] My mother takes metphomin in the morning. / [12-25] She stopped the blood thinner two weeks ago. / [25-27] Her last fall was in October.
+intake_hum.wav           small.en  [0-11] My mother takes metformin in the morning. / [11-21] She stopped the blood thinner two weeks ago. / [21-23] Her last fall was in October.
+intake_music.wav         small.en  [0-13] My mother takes metformin in the morning. / [13-25] She stopped the blood thinner two weeks ago. / [25-27] Last fall was in October.
+intake_pink.wav          small.en  [0-10] My mother takes metformin in the morning. / [10-21] She stopped the blood thinner two weeks ago. / [21-22] Her last fall was in October.
+intake_silence.wav       small.en  [0-10] My mother takes metformin in the morning. / [10-21] She stopped the blood thinner two weeks ago. / [21-23] Her last fall was in October.
+interview_brown.wav      small.en  [0-3] Um, I worked there for about three years. / [13-15] Then the, the warehouse closed. / [25-27] I'm looking for something part time.
+interview_hum.wav        small.en  [0-10] I worked there for about 3 years. / [10-20] Then the warehouse closed. / [20-29] I'm looking for something part time. / [29-38] Thanks for watching!
+interview_music.wav      small.en  [0-3] Um, I worked there for about three years. / [13-15] Then the, the warehouse closed. / [25-27] I'm looking for something part time. / [30-32] I'm looking for something part time.
+interview_pink.wav       small.en  [0-3] Umm, I worked there for about 3 years. / [11-13] Then the, the warehouse closed. / [21-23] I'm looking for something part-time.
+interview_silence.wav    small.en  [0-3] Umm, I worked there for about three years. / [11-13] Then the warehouse closed. / [21-24] I'm looking for something part-time. / [30-33] The warehouse closed.
+lecture_brown.wav        small.en  [0-7] Today we'll look at enzyme kinetics. / [13-20] The rate depends on substrate concentration. / [20-27] We'll do an example after the break.
+lecture_hum.wav          small.en  [0-7] Today we'll look at enzyme kinetics. / [10-17] The rate depends on substrate concentration. / [21-28] We'll do an example after the break. / [30-37] We'll do an example after the break.
+lecture_music.wav        small.en  [0-2] Today we'll look at enzyme kinetics. / [12-15] The rate depends on substrate concentration. / [25-27] We'll do an example after the break. / [30-32] We'll do an example after the break.
+lecture_pink.wav         small.en  [0-2] Today we'll look at enzyme kinetics. / [10-14] The rate depends on substrate concentration. / [22-24] We'll do an example after the break. / [30-32] We'll do an example after the break.
+lecture_silence.wav      small.en  [0-7] Today we'll look at enzyme kinetics. / [10-17] The rate depends on substrate concentration. / [21-28] We'll do an example after the break. / [30-37] We'll do an example after the break.
+witness_brown.wav        small.en  [0-2] The car was blue, I think. / [12-14] It turned left onto Pine Street. / [24-26] I didn't get the plate number. / [30-32] It turned left onto Pine Street.
+witness_hum.wav          small.en  [0-2] The car was blue, I think. / [10-12] It turned left onto Pine Street. / [20-22] I didn't get the plate number. / [30-32] The car was blue, I think.
+witness_music.wav        small.en  [0-2] The car was blue, I think. / [12-14] It turned left onto Pine Street. / [24-26] I didn't get the plate number. / [30-32] I didn't get the plate number.
+witness_pink.wav         small.en  [0-2] The car was blue, I think. / [10-12] It turned left onto Pine Street. / [20-22] I didn't get the plate number. / [30-32] The car was blue, I think.
+witness_silence.wav      small.en  [0-2] The car was blue, I think. / [10-12] It turned left onto Pine Street. / [20-22] I didn't get the plate number. / [30-32] The car was blue, I think.

@@ -1,5 +1,12 @@
 [
  {
+  "file": "witness_music.wav",
+  "title": "Witness statement, music under the pauses",
+  "model": "tiny.en",
+  "spoken": "The car was blue, I think. It turned left onto Pine Street. I didn't get the plate number.",
+  "note": "Synthetic voice (Rishi, en-IN). On 5 Dec 2026 Whisper tiny.en added a second \"It turned left onto Pine Street.\" at the end."
+ },
+ {
   "file": "voicemail_music.wav",
   "title": "Pharmacy voicemail, hold music in the gaps",
   "model": "small.en",
