@@ -1,0 +1,60 @@
+aphasia_brown.wav        tiny.en   [0-12] I want to go to the store. / [12-23] The, the coffee was hot. / [23-25] My son drives me on Fridays.
+aphasia_hum.wav          tiny.en   [0-10] I want to go to the store. / [10-19] The, the coffee was hot. / [19-26] My son drives me on Fridays.
+aphasia_music.wav        tiny.en   [0-25] I want to go to the store, the, the coffee was hot, my son drives me on Fridays. / [30-56] I'm going to go to the store, and I'm going to go to the store, and I'm going to go to the store.
+aphasia_pink.wav         tiny.en   [0-10] I want to go to the store. / [10-19] The, the coffee was hot. / [19-35] My son drives me on Fridays.
+aphasia_silence.wav      tiny.en   [0-10] I want to go to the store." / [10-19] The, the coffee was hot. / [19-27] My son drives me on Fridays.
+clinic_brown.wav         tiny.en   [0-13] Patient reports mild chest pain since Tuesday. / [13-27] She denies shortness of breath and has no history of heart disease. / [27-34] The plan is an ACG and follow up next week.
+clinic_hum.wav           tiny.en   [0-11] Patient reports mild chest pain since Tuesday. / [11-23] She denies shortness of breath and has no history of heart disease. / [23-30] Patient is an ACG and follow up next week.
+clinic_music.wav         tiny.en   [0-13] Patient reports mild chest pain since Tuesday. / [13-27] She denies shortness of breath and has no history of heart disease. / [27-34] Patient is an ACG and follow up next week.
+clinic_pink.wav          tiny.en   [0-11] Patient reports mild chest pain since Tuesday. / [11-23] She denies shortness of breath and has no history of heart disease. / [23-30] The plan is an ACG and follow up next week.
+clinic_silence.wav       tiny.en   [0-7] Patient reports mild chest pain since Tuesday. / [11-18] She denies shortness of breath and has no history of heart disease. / [22-30] Plan is an ECG and follow up next week.
+deposition_brown.wav     tiny.en   [0-12] I left the office around 6 that evening. / [12-25] I did not see anyone in the parking lot. / [25-27] I called my sister when I got home.
+deposition_hum.wav       tiny.en   [0-10] I left the office around 6 that evening. / [10-21] I did not see anyone in the parking lot. / [21-28] I called my sister when I got home.
+deposition_music.wav     tiny.en   [0-12] I left the office around 6 that evening. / [12-25] I did not see anyone in the parking lot. / [25-32] I called my sister when I got home.
+deposition_pink.wav      tiny.en   [0-10] I left the office around 6 that evening. / [10-21] I did not see anyone in the parking lot. / [21-44] I called my sister when I got home.
+deposition_silence.wav   tiny.en   [0-10] I left the office around 6 that evening. / [10-21] I did not see anyone in the parking lot. / [21-28] I called my sister when I got home.
+voicemail_brown.wav      tiny.en   [0-12] Hi, it's Dana from the pharmacy. / [12-24] Your prescription is ready for pickup. / [24-26] We close at eight tonight.
+voicemail_hum.wav        tiny.en   [0-10] Hi, it's Dana from the pharmacy. / [10-20] Your prescription is ready for pickup. / [20-38] We close at eight tonight.
+voicemail_music.wav      tiny.en   [0-12] Hi, it's Dana from the pharmacy. / [12-24] Your prescription is ready for pickup. / [24-31] We close at eight tonight.
+voicemail_pink.wav       tiny.en   [0-10] Hi, it's Dana from the pharmacy. / [10-20] Your prescription is ready for pickup. / [20-50] We close at eight tonight.
+voicemail_silence.wav    tiny.en   [0-10] Hi, it's Dana from The Pharmacy. / [10-20] Your prescription is ready for pickup. / [20-38] We close at eight tonight.
+aphasia_brown.wav        base.en   [0-23] I want to go to the store, the coffee was hot. / [23-30] My son drives me on Fridays.
+aphasia_hum.wav          base.en   [0-21] I want to go to the store, the, the coffee was hot, my son drives me on Fridays,
+aphasia_music.wav        base.en   [0-23] I want to go to the store, the, the coffee was hot. / [23-30] My son drives me on Fridays.
+aphasia_pink.wav         base.en   [0-6] I want to go to the store. / [6-19] The, the coffee was hot. / [19-26] My son drives me on Fridays.
+aphasia_silence.wav      base.en   [0-21] I want to go to the store, the, the coffee was hot, my son drives me on Fridays,
+clinic_brown.wav         base.en   [0-13] Patient reports mild chest pain since Tuesday. / [13-27] She denies shortness of breath and has no history of heart disease. / [27-29] One is an ECG and follow up next week.
+clinic_hum.wav           base.en   [0-11] Patient reports mild chest pain since Tuesday. / [11-23] She denies shortness of breath and has no history of heart disease. / [23-27] One is an ECG and follow-up next week.
+clinic_music.wav         base.en   [0-13] Patient reports mild chest pain since Tuesday. / [13-27] She denies shortness of breath and has no history of heart disease. / [27-29] One is an ECG and follow up next week.
+clinic_pink.wav          base.en   [0-11] Patient reports mild chest pain since Tuesday. / [11-23] She denies shortness of breath and has no history of heart disease. / [23-25] One is an ECG and follow-up next week.
+clinic_silence.wav       base.en   [0-11] Patient reports mild chest pain since Tuesday. / [11-23] She denies shortness of breath and has no history of heart disease. / [23-25] One is an ECG and follow-up next week.
+deposition_brown.wav     base.en   [0-12] I left the office around 6th that evening. / [12-25] I did not see anyone in the parking lot. / [25-32] I called my sister when I got home.
+deposition_hum.wav       base.en   [0-10] I left the office around 6th that evening. / [10-21] I did not see anyone in the parking lot. / [21-25] I called my sister when I got home.
+deposition_music.wav     base.en   [0-12] I left the office around 6 that evening. / [12-25] I did not see anyone in the parking lot. / [25-32] I called my sister when I got home.
+deposition_pink.wav      base.en   [0-10] I left the office around 6th that evening. / [10-21] I did not see anyone in the parking lot. / [21-25] I called my sister when I got home.
+deposition_silence.wav   base.en   [0-10] I left the office around 6th that evening. / [10-21] I did not see anyone in the parking lot. / [21-25] I called my sister when I got home.
+voicemail_brown.wav      base.en   [0-12] Hi, it's Dana from the Pharmacy. / [12-24] Your prescription is ready for pick up. / [24-31] We close at 8 tonight.
+voicemail_hum.wav        base.en   [0-20] Hi, it's Dana from The Pharmacy Your prescription is ready for pick up / [20-22] We close at 8 tonight
+voicemail_music.wav      base.en   [0-24] Hi, it's Dana from The Pharmacy Your prescription is ready for pick up / [24-31] We close at A to night
+voicemail_pink.wav       base.en   [0-10] Hi, it's Dana from The Pharmacy. / [10-20] Your prescription is ready for pickup. / [20-27] We close at 8 tonight.
+voicemail_silence.wav    base.en   [0-20] Hi, it's Dana from The Pharmacy Your prescription is ready for pick up / [20-27] We close at A to night
+aphasia_brown.wav        small.en  [0-2] I want to go to the store. / [12-14] Duh, the coffee was hot. / [23-25] My son drives me on Fridays. / [30-32] My son drives me on Fridays.
+aphasia_hum.wav          small.en  [0-10] I want to go to the store. / [10-19] The coffee was hot. / [19-21] My son drives me on Fridays.
+aphasia_music.wav        small.en  [0-2] I want to go to the store. / [12-14] Duh, the coffee was hot. / [23-25] My son drives me on Fridays. / [30-32] I want to go to the store.
+aphasia_pink.wav         small.en  [0-4] I want to go to the store. / [4-19] Duh, the coffee was hot. / [19-21] My son drives me on Fridays.
+aphasia_silence.wav      small.en  [0-2] I want to go to the store. / [10-12] Duh, the coffee was hot. / [19-21] My son drives me on Fridays.
+clinic_brown.wav         small.en  [0-13] Patient reports mild chest pain since Tuesday. / [13-26] She denies shortness of breath and has no history of heart disease. / [26-29] Plan as an ECG and follow up next week.
+clinic_hum.wav           small.en  [0-11] The patient reports mild chest pain since Tuesday. / [11-22] She denies shortness of breath and has no history of heart disease. / [22-25] The plan is an ECG and follow up next week.
+clinic_music.wav         small.en  [0-13] The patient reports mild chest pain since Tuesday. / [13-27] She denies shortness of breath and has no history of heart disease. / [27-29] Plan as an ECG and follow up next week.
+clinic_pink.wav          small.en  [0-11] Patient reports mild chest pain since Tuesday. / [11-22] She denies shortness of breath and has no history of heart disease. / [22-25] Plan as an ECG and follow up next week.
+clinic_silence.wav       small.en  [0-11] The patient reports mild chest pain since Tuesday. / [11-22] She denies shortness of breath and has no history of heart disease. / [22-25] Plan is an ECG and follow up next week. / [30-33] Plan is an ECG and follow up next week.
+deposition_brown.wav     small.en  [0-12] I left the office around 6 that evening. / [12-25] I did not see anyone in the parking lot. / [25-27] I called my sister when I got home.
+deposition_hum.wav       small.en  [0-10] I left the office around 6 that evening. / [10-21] I did not see anyone in the parking lot. / [21-23] I called my sister when I got home.
+deposition_music.wav     small.en  [0-12] I left the office around 6 that evening. / [12-25] I did not see anyone in the parking lot. / [25-27] I called my sister when I got home.
+deposition_pink.wav      small.en  [0-10] I left the office around 6 that evening. / [10-21] I did not see anyone in the parking lot. / [21-23] I called my sister when I got home.
+deposition_silence.wav   small.en  [0-10] I left the office around 6 that evening. / [10-21] I did not see anyone in the parking lot. / [21-23] I called my sister when I got home.
+voicemail_brown.wav      small.en  [0-2] Hi, it's Dana from the pharmacy. / [12-14] Your prescription is ready for pickup. / [24-26] We close at 8 tonight.
+voicemail_hum.wav        small.en  [0-2] Hi, it's Dana from the Pharmacy. / [10-12] Your prescription is ready for pickup. / [20-22] We close at 8 tonight.
+voicemail_music.wav      small.en  [0-2] Hi, it's Dana from the Pharmacy. / [12-14] Your prescription is ready for pickup. / [24-26] We close at 8 tonight. / [30-32] We close at 8 tonight.
+voicemail_pink.wav       small.en  [0-2] Hi, it's Dana from The Pharmacy. / [10-12] Your prescription is ready for pickup. / [20-22] We close at 8 tonight.
+voicemail_silence.wav    small.en  [0-2] Hi, it's Dana from The Pharmacy. / [10-12] Your prescription is ready for pickup. / [20-22] We close at 8 tonight.
