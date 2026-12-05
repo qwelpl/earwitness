@@ -10,6 +10,7 @@ A word counts as flagged if its verdict is unheard.
 """
 import difflib
 import json
+import os
 import random
 import sys
 from pathlib import Path
@@ -20,7 +21,7 @@ from earwitness.audio import load
 from earwitness.check import check
 from earwitness.text import spoken, tokenize
 
-CLIPS = Path(__file__).parent / "clips"
+CLIPS = Path(os.environ.get("EW_CLIPS", Path(__file__).parent / "clips"))
 
 FAKE = [
     "She was given two milligrams of morphine.",

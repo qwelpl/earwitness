@@ -33,6 +33,31 @@ SCRIPTS = {
     ],
 }
 
+# Never used for tuning. Different voices, accents and scripts.
+HELDOUT = {
+    "intake": [
+        "My mother takes metformin in the morning.",
+        "She stopped the blood thinner two weeks ago.",
+        "Her last fall was in October.",
+    ],
+    "witness": [
+        "The car was blue, I think.",
+        "It turned left onto Pine Street.",
+        "I didn't get the plate number.",
+    ],
+    "interview": [
+        "Um, I worked there for about three years.",
+        "Then the, the warehouse closed.",
+        "I'm looking for something part time.",
+    ],
+    "lecture": [
+        "Today we'll look at enzyme kinetics.",
+        "The rate depends on substrate concentration.",
+        "We'll do an example after the break.",
+    ],
+}
+VOICES = ["Daniel", "Karen", "Moira", "Rishi", "Tessa", "Grandpa (English (US))"]
+
 # name, lavfi source for the gap, gap seconds
 FILLERS = [
     ("silence", "anullsrc=r=16000:cl=mono", 8),
@@ -47,27 +72,27 @@ def run(cmd):
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
 
 
-def speak(text, path):
+def speak(text, path, voice=None):
     aiff = path.with_suffix(".aiff")
-    run(["say", "-o", str(aiff), text])
+    run(["say"] + (["-v", voice] if voice else []) + ["-o", str(aiff), text])
     run(["ffmpeg", "-y", "-i", str(aiff), "-ar", "16000", "-ac", "1", str(path)])
     aiff.unlink()
 
 
-def build(name, lines, filler):
+def build(name, lines, filler, out_dir, voice=None):
     fname, src, secs = filler
-    tmp = OUT / "_tmp"
+    tmp = out_dir / "_tmp"
     tmp.mkdir(parents=True, exist_ok=True)
     parts = []
     for i, line in enumerate(lines):
         p = tmp / f"line{i}.wav"
-        speak(line, p)
+        speak(line, p, voice)
         g = tmp / f"gap{i}.wav"
         run(["ffmpeg", "-y", "-f", "lavfi", "-i", src, "-t", str(secs), "-ar", "16000", "-ac", "1", str(g)])
         parts += [p, g]
     listfile = tmp / "list.txt"
     listfile.write_text("".join(f"file '{p.resolve()}'\n" for p in parts))
-    out = OUT / f"{name}_{fname}.wav"
+    out = out_dir / f"{name}_{fname}.wav"
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(listfile), "-c", "copy", str(out)])
     for p in tmp.iterdir():
         p.unlink()
@@ -76,17 +101,20 @@ def build(name, lines, filler):
 
 
 def main():
-    OUT.mkdir(exist_ok=True)
-    only = sys.argv[1:]
-    truth_path = OUT / "truth.json"
+    heldout = "--heldout" in sys.argv
+    scripts = HELDOUT if heldout else SCRIPTS
+    out_dir = OUT.parent / "heldout" if heldout else OUT
+    out_dir.mkdir(exist_ok=True)
+    truth_path = out_dir / "truth.json"
     truth = json.loads(truth_path.read_text()) if truth_path.exists() else {}
-    for name, lines in SCRIPTS.items():
-        if only and name not in only:
-            continue
+    k = 0
+    for name, lines in scripts.items():
         for f in FILLERS:
-            out = build(name, lines, f)
+            voice = VOICES[k % len(VOICES)] if heldout else None
+            k += 1
+            out = build(name, lines, f, out_dir, voice)
             truth[out.name] = " ".join(lines)
-            print(out.name)
+            print(out.name, voice or "")
     truth_path.write_text(json.dumps(truth, indent=1))
 
 

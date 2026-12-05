@@ -1,0 +1,22 @@
+{
+ "intake_silence.wav": "My mother takes metformin in the morning. She stopped the blood thinner two weeks ago. Her last fall was in October.",
+ "intake_pink.wav": "My mother takes metformin in the morning. She stopped the blood thinner two weeks ago. Her last fall was in October.",
+ "intake_brown.wav": "My mother takes metformin in the morning. She stopped the blood thinner two weeks ago. Her last fall was in October.",
+ "intake_hum.wav": "My mother takes metformin in the morning. She stopped the blood thinner two weeks ago. Her last fall was in October.",
+ "intake_music.wav": "My mother takes metformin in the morning. She stopped the blood thinner two weeks ago. Her last fall was in October.",
+ "witness_silence.wav": "The car was blue, I think. It turned left onto Pine Street. I didn't get the plate number.",
+ "witness_pink.wav": "The car was blue, I think. It turned left onto Pine Street. I didn't get the plate number.",
+ "witness_brown.wav": "The car was blue, I think. It turned left onto Pine Street. I didn't get the plate number.",
+ "witness_hum.wav": "The car was blue, I think. It turned left onto Pine Street. I didn't get the plate number.",
+ "witness_music.wav": "The car was blue, I think. It turned left onto Pine Street. I didn't get the plate number.",
+ "interview_silence.wav": "Um, I worked there for about three years. Then the, the warehouse closed. I'm looking for something part time.",
+ "interview_pink.wav": "Um, I worked there for about three years. Then the, the warehouse closed. I'm looking for something part time.",
+ "interview_brown.wav": "Um, I worked there for about three years. Then the, the warehouse closed. I'm looking for something part time.",
+ "interview_hum.wav": "Um, I worked there for about three years. Then the, the warehouse closed. I'm looking for something part time.",
+ "interview_music.wav": "Um, I worked there for about three years. Then the, the warehouse closed. I'm looking for something part time.",
+ "lecture_silence.wav": "Today we'll look at enzyme kinetics. The rate depends on substrate concentration. We'll do an example after the break.",
+ "lecture_pink.wav": "Today we'll look at enzyme kinetics. The rate depends on substrate concentration. We'll do an example after the break.",
+ "lecture_brown.wav": "Today we'll look at enzyme kinetics. The rate depends on substrate concentration. We'll do an example after the break.",
+ "lecture_hum.wav": "Today we'll look at enzyme kinetics. The rate depends on substrate concentration. We'll do an example after the break.",
+ "lecture_music.wav": "Today we'll look at enzyme kinetics. The rate depends on substrate concentration. We'll do an example after the break."
+}

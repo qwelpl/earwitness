@@ -9,3 +9,4 @@ eval/out/
 *.aiff
 .claude/worktrees/
 eval/clips/*.wav
+eval/heldout/*.wav

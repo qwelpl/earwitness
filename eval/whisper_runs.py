@@ -3,12 +3,13 @@
 Usage: python eval/whisper_runs.py [model ...]
 """
 import json
+import os
 import sys
 from pathlib import Path
 
 from faster_whisper import WhisperModel
 
-CLIPS = Path(__file__).parent / "clips"
+CLIPS = Path(os.environ.get("EW_CLIPS", Path(__file__).parent / "clips"))
 models = sys.argv[1:] or ["base.en", "small.en"]
 
 outpath = CLIPS / "whisper.json"
