@@ -12,6 +12,7 @@ WILDCARD = 3.0
 # it. A word the audio really contains costs ~0 to place, an invented word costs
 # far more than this to force onto silence or someone else's speech.
 SKIP = 2.5
+SKIP_BASE = 3.0
 
 
 def word_letters(words, vocab):
@@ -47,7 +48,7 @@ def build_graph(letters, blank, sep):
             if j:
                 add(2, blank, w)
             add(1, c, w)
-        prev_gap = add(0, blank, -1, prev_gap, SKIP * len(ids))
+        prev_gap = add(0, blank, -1, prev_gap, SKIP_BASE + SKIP * len(ids))
         gaps.append(prev_gap)
     return (np.array(kind), np.array(label), np.array(owner),
             np.array(skip_src), np.array(skip_cost))

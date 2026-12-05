@@ -7,9 +7,13 @@ from .audio import load, peaks, SR
 from .models import Acoustic, Vad
 from .text import tokenize
 
-UNHEARD = 0.25
-DOUBTFUL = 0.55
-QUIET = 0.15
+# The character model spells badly ("eight" comes out as "AY"), so weak letters
+# alone don't mean much. What separates an invented word from a misspelt real
+# one is whether the aligner had to skip it, or park it on audio with no voice.
+WEAK = 0.25
+FAINT = 0.5
+QUIET = 0.3
+UNCLEAR = 0.35
 
 _acoustic = None
 _vad = None
@@ -38,21 +42,25 @@ def whisper_transcribe(x, model="base.en"):
     return " ".join(s.text.strip() for s in segs)
 
 
-def verdict(support, speech):
-    if support is None:
+def verdict(w):
+    if w["support"] is None:
         return "unscored"
-    if support < UNHEARD or (speech < QUIET and support < DOUBTFUL):
+    if w["skipped"]:
+        return "unclear" if w.get("spoken_over") else "unheard"
+    if w["speech"] < QUIET and w["support"] < FAINT:
         return "unheard"
-    if support < DOUBTFUL:
-        return "doubtful"
+    if w["support"] < WEAK and w["speech"] < 0.5:
+        return "unheard"
+    if w["support"] < UNCLEAR:
+        return "unclear"
     return "heard"
 
 
 def claims(words):
-    """Group consecutive flagged words into the phrases a reviewer should look at."""
+    """Group consecutive unheard words into the phrases a reviewer should look at."""
     out, cur = [], None
     for i, w in enumerate(words):
-        bad = w["verdict"] in ("unheard", "doubtful")
+        bad = w["verdict"] == "unheard"
         if bad:
             if cur is None:
                 cur = {"first": i, "last": i}
@@ -69,7 +77,7 @@ def claims(words):
         c["start"] = ws[0]["start"] if ws else None
         c["end"] = ws[-1]["end"] if ws else None
         c["speech"] = float(np.mean([w["speech"] for w in ws])) if ws else 0.0
-        c["unheard"] = any(w["verdict"] == "unheard" for w in ws)
+        c["heard"] = ""
     return out
 
 
@@ -107,11 +115,38 @@ def check(audio, transcript=None, model="base.en"):
             a = max(0, int(w["start"] / FRAME_S) - 3)
             b = int(w["end"] / FRAME_S) + 3
             w["heard"] = ac.greedy(lp[a:b])
-        w["verdict"] = verdict(w["support"], w["speech"] if w["speech"] is not None else 1.0)
+
+    # A skipped run sitting on real speech that's long enough to have said it is
+    # most likely a spelling mismatch ("8" vs "AY"), not an invention.
+    i = 0
+    while i < len(words):
+        if not words[i]["skipped"]:
+            i += 1
+            continue
+        j = i
+        while j < len(words) and (words[j]["skipped"] or words[j]["support"] is None):
+            j += 1
+        run = [w for w in words[i:j] if w["skipped"]]
+        n = sum(len(w["letters"]) for w in run)
+        dur = run[0]["end"] - run[0]["start"]
+        if run[0]["speech"] >= 0.5 and dur >= 0.04 * n:
+            for w in run:
+                w["spoken_over"] = True
+        i = j
+
+    for w in words:
+        w["verdict"] = verdict(w)
         w["letters"] = [round(v, 3) for v in w["letters"]]
         for k in ("support", "speech", "start", "end"):
             if w[k] is not None:
                 w[k] = round(w[k], 3)
+
+    found = claims(words)
+    for c in found:
+        if c["start"] is not None:
+            a = max(0, int(c["start"] / FRAME_S))
+            b = int(c["end"] / FRAME_S)
+            c["heard"] = ac.greedy(lp[a:b])
 
     lo, hi = peaks(x)
     return {
@@ -119,7 +154,7 @@ def check(audio, transcript=None, model="base.en"):
         "transcript": transcript,
         "duration": round(len(x) / SR, 3),
         "words": words,
-        "claims": claims(words),
+        "claims": found,
         "heard_all": ac.greedy(lp),
         "vad": np.round(vp, 2).tolist(),
         "vad_step": Vad.WIN / SR,

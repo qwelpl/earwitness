@@ -13,10 +13,9 @@ if text and text.startswith("@"):
     text = open(text[1:]).read()
 
 r = check(args.audio, text, args.model)
-marks = {"heard": "", "doubtful": "?", "unheard": "!!", "unscored": "~"}
+marks = {"heard": "", "unclear": "?", "unheard": "!!", "unscored": "~"}
 print(f"[{r['source']}] {r['duration']}s  timings {r['timings']}")
 print(" ".join(w["word"] + marks[w["verdict"]] for w in r["words"]))
 for c in r["claims"]:
-    tag = "UNHEARD " if c["unheard"] else "doubtful"
-    print(f"  {tag} {c['start']}-{c['end']}s speech={c['speech']:.2f}  \"{c['text']}\"")
+    print(f"  unheard {c['start']}-{c['end']}s speech={c['speech']:.2f}  \"{c['text']}\"  audio there: \"{c['heard']}\"")
 print("acoustic model heard:", r["heard_all"])
