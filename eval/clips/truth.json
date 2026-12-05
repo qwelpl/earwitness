@@ -1,0 +1,22 @@
+{
+ "clinic_silence.wav": "Patient reports mild chest pain since Tuesday. She denies shortness of breath and has no history of heart disease. Plan is an ECG and follow up next week.",
+ "clinic_pink.wav": "Patient reports mild chest pain since Tuesday. She denies shortness of breath and has no history of heart disease. Plan is an ECG and follow up next week.",
+ "clinic_brown.wav": "Patient reports mild chest pain since Tuesday. She denies shortness of breath and has no history of heart disease. Plan is an ECG and follow up next week.",
+ "clinic_hum.wav": "Patient reports mild chest pain since Tuesday. She denies shortness of breath and has no history of heart disease. Plan is an ECG and follow up next week.",
+ "clinic_music.wav": "Patient reports mild chest pain since Tuesday. She denies shortness of breath and has no history of heart disease. Plan is an ECG and follow up next week.",
+ "deposition_silence.wav": "I left the office around six that evening. I did not see anyone in the parking lot. I called my sister when I got home.",
+ "deposition_pink.wav": "I left the office around six that evening. I did not see anyone in the parking lot. I called my sister when I got home.",
+ "deposition_brown.wav": "I left the office around six that evening. I did not see anyone in the parking lot. I called my sister when I got home.",
+ "deposition_hum.wav": "I left the office around six that evening. I did not see anyone in the parking lot. I called my sister when I got home.",
+ "deposition_music.wav": "I left the office around six that evening. I did not see anyone in the parking lot. I called my sister when I got home.",
+ "aphasia_silence.wav": "I want to go to the store. The, the coffee was hot. My son drives me on Fridays.",
+ "aphasia_pink.wav": "I want to go to the store. The, the coffee was hot. My son drives me on Fridays.",
+ "aphasia_brown.wav": "I want to go to the store. The, the coffee was hot. My son drives me on Fridays.",
+ "aphasia_hum.wav": "I want to go to the store. The, the coffee was hot. My son drives me on Fridays.",
+ "aphasia_music.wav": "I want to go to the store. The, the coffee was hot. My son drives me on Fridays.",
+ "voicemail_silence.wav": "Hi, it's Dana from the pharmacy. Your prescription is ready for pickup. We close at eight tonight.",
+ "voicemail_pink.wav": "Hi, it's Dana from the pharmacy. Your prescription is ready for pickup. We close at eight tonight.",
+ "voicemail_brown.wav": "Hi, it's Dana from the pharmacy. Your prescription is ready for pickup. We close at eight tonight.",
+ "voicemail_hum.wav": "Hi, it's Dana from the pharmacy. Your prescription is ready for pickup. We close at eight tonight.",
+ "voicemail_music.wav": "Hi, it's Dana from the pharmacy. Your prescription is ready for pickup. We close at eight tonight."
+}

@@ -8,3 +8,4 @@ models/
 eval/out/
 *.aiff
 .claude/worktrees/
+eval/clips/*.wav
