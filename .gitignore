@@ -7,3 +7,4 @@ models/
 .DS_Store
 eval/out/
 *.aiff
+.claude/worktrees/
