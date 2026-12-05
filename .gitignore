@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+models/
+.env
+.claude/settings.local.json
+.DS_Store
+eval/out/
+*.aiff
