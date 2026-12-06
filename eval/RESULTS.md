@@ -36,3 +36,37 @@ Voices: Daniel (en-GB), Karen (en-AU), Moira (en-IE), Rishi (en-IN), Tessa (en-Z
 - 40 clips is small. Treat the numbers as a sanity check, not a benchmark.
 - Mishearings where one word is swapped for a similar one ("Plan" -> "Plant") mostly aren't flagged. The tool targets text with no sound behind it, not every recognition error.
 - A short invented word glued to the start of real speech (Whisper's habit of adding "The") is often marked `unclear` rather than `unheard`.
+
+## Which parts matter (ablation)
+
+`eval/ablation.py` and `eval/ablation_libri.py` compare the detector with simpler ways of doing the same job.
+
+- **whisper_vad**: Whisper's own word timestamps, flagged when the voice detector hears nobody. The obvious approach.
+- **forced**: standard forced alignment. Every word must be placed, with no skip edges or free gaps, and the same verdict rules.
+- **no_letters**: Earwitness's alignment and voice check, ignoring the per-letter evidence.
+
+Held-out synthetic clips, real Whisper output (inventions sit in long pauses):
+
+| method | caught | precision | real words wrongly flagged |
+|---|---:|---:|---:|
+| whisper_vad | 147/154 | 0.74 | 51 (4.4%) |
+| forced | 139/154 | 0.93 | 11 (1.0%) |
+| no_letters | 141/154 | 0.91 | 14 (1.2%) |
+| full | 141/154 | 0.89 | 17 (1.5%) |
+
+LibriSpeech dev-clean-2, continuous read speech with no pauses to hide in. A made-up sentence was spliced into the human transcript of 150 random clips:
+
+| method | caught | precision | real words wrongly flagged |
+|---|---:|---:|---:|
+| forced | 196/940 (21%) | 0.67 | 98 (3.5%) |
+| no_letters | 916/940 (97%) | 0.92 | 80 (2.8%) |
+| full | 916/940 (97%) | 0.92 | 75 (2.7%) |
+
+Whisper's real inventions on the same set (tiny and base, 97 invented words, mostly single words like "a" and "the"):
+
+| method | caught | real words wrongly flagged |
+|---|---:|---:|
+| forced | 26/97 | 0 |
+| full | 52/97 | 0 |
+
+What this says: when inventions sit in silence, almost any alignment finds them, and Whisper's own timestamps do too, at three times the false flags. When there is no silence, standard forced alignment smears the invented words over real speech and misses four out of five. The skip edges in the alignment graph are what make the difference. The per-letter evidence adds little on top of the voice check in these tests.
