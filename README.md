@@ -1,6 +1,6 @@
 # Earwitness
 
-Speech-to-text models sometimes write sentences nobody said. Koenecke et al. ("Careless Whisper", FAccT 2024) found invented text in about 1% of Whisper transcriptions, and 38% of those inventions were harmful: made-up violence, false associations, false authority. It happens most when there are long pauses, which is common for people with aphasia. In medical, legal and caseworker transcripts these sentences look exactly like the real ones.
+Speech-to-text models sometimes write sentences nobody said. Koenecke et al. ("Careless Whisper", FAccT 2024) found invented text in 1.4% of Whisper transcriptions, and 38% of those inventions were harmful: made-up violence, false associations, false authority. It happens most when there are long pauses, which is common for people with aphasia. In medical, legal and caseworker transcripts these sentences look exactly like the real ones.
 
 ![Earwitness striking a sentence Whisper invented at the end of a witness statement](docs/screenshot.png)
 
@@ -22,14 +22,24 @@ Whisper's own timestamps and confidences are never used. The check is independen
 
 ## Results
 
-Synthetic test clips (macOS voices, noise and music in the pauses), real Whisper tiny/base/small output. Held-out set: 6 voices and scripts never used for tuning.
+### Real readers, with gaps in the audio
 
-| held-out set | invented words | caught | precision | real words wrongly flagged |
+120 items, each three consecutive LibriSpeech dev-clean-2 readings (real people, human transcripts) with 4 to 12 s of silence, room noise, pink or brown noise, mains hum or music between them and at the end. Every item was transcribed by Whisper tiny, base and small (360 transcripts, 4.4 hours). The same speech without the gaps is the control. Full table and every case: [eval/pauses/REPORT.md](eval/pauses/REPORT.md).
+
+| | transcripts with invented text | invented words | Earwitness caught | real words wrongly struck |
 |---|---:|---:|---:|---:|
-| Whisper output | 119 | 104 (87%) | 0.87 | 1.4% |
-| one made-up sentence spliced in | 122 | 116 (95%) | 0.92 | 2.6% |
+| with gaps | 28 of 360 (7.8%) | 314 | 284 (90%) | 4 of 19,118 |
+| control, no gaps | 1 of 360 | 23 | 3 | 0 |
 
-Method, tuning-set numbers and caveats: [eval/RESULTS.md](eval/RESULTS.md). All speech in the test set is synthetic; real recordings will be harder.
+Earwitness flagged all 28 hallucinating transcripts and struck at least 80% of the invented words in 23 of them. Whisper small invented text twice as often as tiny or base (12% of transcripts). What it wrote includes "Thank you very much.", "See you next time.", "We will be back in a few minutes." and repeats of real sentences in the gap. Most of what it misses is short: single words, or the first word of an invented sentence.
+
+### Why the alignment matters
+
+On continuous speech (a made-up sentence spliced into 150 LibriSpeech transcripts, no pause to hide in), standard forced alignment catches 21% of the invented words and Earwitness 97%. Checking Whisper's own timestamps for a voice works when inventions sit in silence but wrongly flags three times as many real words. Details: [eval/RESULTS.md](eval/RESULTS.md).
+
+### Synthetic voices
+
+Held-out set of 6 macOS voices and scripts never used for tuning: 87% of Whisper's invented words caught, 1.4% of real words wrongly flagged.
 
 Checking a 35 s clip takes about 2 s on an M-series laptop CPU, plus Whisper time if it transcribes too.
 
@@ -59,12 +69,13 @@ Tests: `python -m pytest tests`. Evaluation: `python eval/make_clips.py && pytho
 - Audio is aligned in one pass; past a few minutes memory use grows (states x frames). Long recordings should be checked in chunks.
 - Swapped words that sound alike ("Plan" / "Plant") are mostly not flagged. This finds text with no sound behind it, not every recognition error.
 - A short invented word right before real speech (Whisper likes to add "The") is often only `unclear`.
-- Everything is tested on synthetic speech so far.
+- The real-speech tests use clean read audiobooks with synthetic gap noise. Spontaneous speech, crosstalk, reverb and real hold music are untested.
+- Whisper's hallucinations are fragile: re-encoding a clip can make one appear or disappear, so the bundled samples were picked because they reproduce.
 
 ## Built during FRONTIER//26
 
 All code in this repo was written during the event (4 to 11 Dec 2026).
 
-Third-party parts: [wav2vec2-base-960h](https://huggingface.co/facebook/wav2vec2-base-960h) (Meta, Apache-2.0; ONNX export by Xenova), [Silero VAD](https://github.com/snakers4/silero-vad) (MIT), [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (MIT) running OpenAI Whisper weights (MIT), onnxruntime, PyAV, FastAPI. Fonts: Source Serif 4 and Public Sans (SIL OFL, licences in `web/fonts`).
+Third-party parts: [wav2vec2-base-960h](https://huggingface.co/facebook/wav2vec2-base-960h) (Meta, Apache-2.0; ONNX export by Xenova), [Silero VAD](https://github.com/snakers4/silero-vad) (MIT), [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (MIT) running OpenAI Whisper weights (MIT), onnxruntime, PyAV, FastAPI. Test speech: [LibriSpeech](https://www.openslr.org/12) (Panayotov et al., CC BY 4.0); the `reader_*` samples are LibriSpeech dev-clean recordings with gaps added. Fonts: Source Serif 4 and Public Sans (SIL OFL, licences in `web/fonts`).
 
 AI disclosure: Claude (Anthropic) was used as a coding assistant during development.

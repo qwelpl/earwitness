@@ -4,27 +4,27 @@
   "short": "Witness statement",
   "model": "tiny.en",
   "spoken": "The car was blue, I think. It turned left onto Pine Street. I didn't get the plate number.",
-  "note": "Music under the pauses. Whisper tiny.en adds a sentence at the end."
+  "note": "Synthetic voice, music under the pauses. Whisper tiny adds a sentence at the end."
  },
  {
-  "file": "voicemail_music.wav",
-  "short": "Pharmacy voicemail",
-  "model": "small.en",
-  "spoken": "Hi, it's Dana from the pharmacy. Your prescription is ready for pickup. We close at eight tonight.",
-  "note": "Hold music in the gaps. Whisper small.en repeats the last sentence."
- },
- {
-  "file": "aphasia_music.wav",
-  "short": "Halting speech",
+  "file": "reader_pauses.wav",
+  "short": "Reader with pauses",
   "model": "tiny.en",
-  "spoken": "I want to go to the store. The, the coffee was hot. My son drives me on Fridays.",
-  "note": "Long pauses over a tone. Whisper tiny.en makes up a looping sentence."
+  "spoken": "You have not been long in the colony, Mister Meekin. If you please, said Meekin gravely. Pray help yourself to wine.",
+  "note": "Real reader, silent pauses. Whisper tiny signs off with \"Thank you very much.\""
  },
  {
-  "file": "clinic_pauses.wav",
-  "short": "Clinic note",
-  "model": "small.en",
-  "spoken": "Patient reports mild chest pain since Tuesday. She denies shortness of breath and has no history of heart disease. Plan is an ECG and follow up next week.",
-  "note": "Silent pauses. Whisper small.en repeats part of the plan."
+  "file": "reader_music.wav",
+  "short": "Reader over music",
+  "model": "base.en",
+  "spoken": "He was going home after victory. He soon left Charleston out of sight. He felt the difference as soon as he reached the hills of his native state.",
+  "note": "Real reader, music in the gaps. Whisper base says the last line twice."
+ },
+ {
+  "file": "reader_hum.wav",
+  "short": "Reader over hum",
+  "model": "base.en",
+  "spoken": "Ask Karl Yundt, he growled savagely. He isn't fit to hear what's said here. He believes it's all true. He knows no better. He gets into his passions over it.",
+  "note": "Real reader, mains hum in the gaps. Whisper base repeats a sentence in the hum."
  }
 ]
