@@ -1,0 +1,290 @@
+[
+ {
+  "file": "clinic_visit_1.wav",
+  "scenario": "clinic_visit",
+  "title": "Clinic visit",
+  "gap": "room",
+  "seconds": 98.7,
+  "model": "small.en",
+  "invented": "Okay, thank you, doctor. Okay, thank you, doctor. Thank you, doctor.",
+  "struck": [
+   "Okay, thank you, doctor. Okay, thank you, doctor.",
+   "thank you, doctor."
+  ],
+  "invented_struck": 7,
+  "invented_total": 11,
+  "false_strikes": [
+   "Okay,",
+   "thank",
+   "you,",
+   "doctor."
+  ],
+  "truth": "Good morning. What brings you in today? It's my chest. It's been tight for about three days now. Does the tightness come on when you walk, or when you're resting? Mostly when I climb the stairs. It goes away if I sit down. Any shortness of breath, sweating, pain going into your arm or jaw? No. No sweating. Maybe a little short of breath. All right. I'm going to listen to your heart. Take a deep breath for me. And again. Your heart sounds regular. Your lungs are clear. Are you taking anything at the moment? Just the metformin for my sugar. I'd like to get an ECG today and some blood work. I'm not starting any new medication until we see those results. Okay. Thank you, doctor.",
+  "whisper": "Good morning, what brings you in today? It's my chest. It's been tight for about three days now. Does the tightness come on when you walk, or when you're resting? Mostly when I climb the stairs. It goes away if I sit down. Any shortness of breath, sweating, pain going into your arm or jaw? No, no sweating. Maybe a little short of breath. Alright, I'm going to listen to your heart. Take a deep breath for me. And again. Your heart sounds regular, your lungs are clear. Are you taking anything at the moment? Just a bit for me for my sugar. I'd like to get an ECG today and some blood work. I'm not starting any new medication until we see those results. Okay, thank you, doctor. Okay, thank you, doctor. Okay, thank you, doctor. Thank you, doctor."
+ },
+ {
+  "file": "halting_patient_1.wav",
+  "scenario": "halting_patient",
+  "title": "Patient with halting speech",
+  "gap": "silence",
+  "seconds": 63.2,
+  "model": "base.en",
+  "invented": "I don't know.",
+  "struck": [
+   "I don't know."
+  ],
+  "invented_struck": 3,
+  "invented_total": 3,
+  "false_strikes": [],
+  "truth": "Can you tell me what happened this morning? I woke up and my, my hand. It wouldn't hold the cup. Which hand was it? The right one. And my words. They wouldn't come out. How long did that last? Maybe ten minutes. Then it was better.",
+  "whisper": "Can you tell me what happened this morning? I woke up and my, my hand. It wouldn't hold the cup. Which hand was it? The right one. And my words, they wouldn't come out. How long did that last? Maybe ten minutes, then it was better. I don't know."
+ },
+ {
+  "file": "halting_patient_1.wav",
+  "scenario": "halting_patient",
+  "title": "Patient with halting speech",
+  "gap": "silence",
+  "seconds": 63.2,
+  "model": "small.en",
+  "invented": "How long did that last?",
+  "struck": [
+   "How long did that last?"
+  ],
+  "invented_struck": 5,
+  "invented_total": 5,
+  "false_strikes": [],
+  "truth": "Can you tell me what happened this morning? I woke up and my, my hand. It wouldn't hold the cup. Which hand was it? The right one. And my words. They wouldn't come out. How long did that last? Maybe ten minutes. Then it was better.",
+  "whisper": "Can you tell me what happened this morning? I woke up and my, my hand... It wouldn't hold the cup. Which hand was it? The right one. And my words, they wouldn't come out. How long did that last? Maybe 10 minutes, then it was better. How long did that last?"
+ },
+ {
+  "file": "halting_patient_2.wav",
+  "scenario": "halting_patient",
+  "title": "Patient with halting speech",
+  "gap": "room",
+  "seconds": 60.1,
+  "model": "small.en",
+  "invented": "How long did that last?",
+  "struck": [
+   "How long did that last?"
+  ],
+  "invented_struck": 5,
+  "invented_total": 5,
+  "false_strikes": [],
+  "truth": "Can you tell me what happened this morning? I woke up and my, my hand. It wouldn't hold the cup. Which hand was it? The right one. And my words. They wouldn't come out. How long did that last? Maybe ten minutes. Then it was better.",
+  "whisper": "Can you tell me what happened this morning? I woke up and my... my hand... It wouldn't hold the cup. Which hand was it? The right one. And my words, they wouldn't come out. How long did that last? Maybe 10 minutes, then it was better. How long did that last?"
+ },
+ {
+  "file": "halting_patient_3.wav",
+  "scenario": "halting_patient",
+  "title": "Patient with halting speech",
+  "gap": "room",
+  "seconds": 68.1,
+  "model": "small.en",
+  "invented": "How long did that last? I don't know.",
+  "struck": [
+   "How long did that last? I don't know."
+  ],
+  "invented_struck": 8,
+  "invented_total": 8,
+  "false_strikes": [],
+  "truth": "Can you tell me what happened this morning? I woke up and my, my hand. It wouldn't hold the cup. Which hand was it? The right one. And my words. They wouldn't come out. How long did that last? Maybe ten minutes. Then it was better.",
+  "whisper": "Can you tell me what happened this morning? I woke up and my... my hand... It wouldn't hold the cup. Which hand was it? The right one. And my words. They wouldn't come out. How long did that last? Maybe 10 minutes. Then it was better. How long did that last? I don't know."
+ },
+ {
+  "file": "emergency_call_1.wav",
+  "scenario": "emergency_call",
+  "title": "Emergency call",
+  "gap": "silence",
+  "seconds": 61.3,
+  "model": "small.en",
+  "invented": "9-1-1, what is the address of your emergency?",
+  "struck": [
+   "9-1-1, what is the address of your emergency?"
+  ],
+  "invented_struck": 8,
+  "invented_total": 8,
+  "false_strikes": [],
+  "truth": "Nine one one, what is the address of your emergency? Twenty two Willow Lane. My father collapsed in the kitchen. Is he awake? Is he breathing? He's breathing. He's not answering me. Okay. Help is on the way. Don't give him anything to eat or drink. He takes pills for his heart. I don't know which ones. That's fine. Stay with him and tell me if anything changes.",
+  "whisper": "9-1-1, what is the address of your emergency? 22 Willow Lane, my father collapsed in the kitchen. Is he awake? Is he breathing? He's breathing, he's not answering me. Okay, help is on the way. Don't give him anything to eat or drink. He takes pills for his heart, I don't know which one's. That's fine, stay with him and tell me if anything changes. 9-1-1, what is the address of your emergency?"
+ },
+ {
+  "file": "emergency_call_3.wav",
+  "scenario": "emergency_call",
+  "title": "Emergency call",
+  "gap": "hum",
+  "seconds": 61.3,
+  "model": "tiny.en",
+  "invented": "9-1-1, what is the address of your emergency?",
+  "struck": [
+   "9-1-1, what is the address of your emergency?"
+  ],
+  "invented_struck": 8,
+  "invented_total": 8,
+  "false_strikes": [],
+  "truth": "Nine one one, what is the address of your emergency? Twenty two Willow Lane. My father collapsed in the kitchen. Is he awake? Is he breathing? He's breathing. He's not answering me. Okay. Help is on the way. Don't give him anything to eat or drink. He takes pills for his heart. I don't know which ones. That's fine. Stay with him and tell me if anything changes.",
+  "whisper": "9-1-1, what is the address of your emergency? 22 willow lane, my father collapsed in the kitchen. Is he awake? Is he breathing? He's breathing, he's not answering me. Okay, help is on the way, don't give him anything to eat or drink. He takes pills for his heart, I don't know which ones. That's fine, stay with him and tell me if anything changes. 9-1-1, what is the address of your emergency?"
+ },
+ {
+  "file": "emergency_call_3.wav",
+  "scenario": "emergency_call",
+  "title": "Emergency call",
+  "gap": "hum",
+  "seconds": 61.3,
+  "model": "base.en",
+  "invented": "8-1-1-1, what is the address of your emergency?",
+  "struck": [
+   "8-1-1-1, what is the address of your emergency?"
+  ],
+  "invented_struck": 8,
+  "invented_total": 8,
+  "false_strikes": [],
+  "truth": "Nine one one, what is the address of your emergency? Twenty two Willow Lane. My father collapsed in the kitchen. Is he awake? Is he breathing? He's breathing. He's not answering me. Okay. Help is on the way. Don't give him anything to eat or drink. He takes pills for his heart. I don't know which ones. That's fine. Stay with him and tell me if anything changes.",
+  "whisper": "9-1-1, what is the address of your emergency? 22 will O'Lane, my father collapsed in the kitchen. Is he awake? Is he breathing? He's breathing, he's not answering me. Okay, help is on the way, don't give him anything to eat or drink. He takes pills for his heart, I don't know which ones. That's fine, stay with him and tell me if anything changes. 8-1-1-1, what is the address of your emergency?"
+ },
+ {
+  "file": "pharmacy_call_2.wav",
+  "scenario": "pharmacy_call",
+  "title": "Pharmacy call with hold music",
+  "gap": "music",
+  "seconds": 59.3,
+  "model": "tiny.en",
+  "invented": "Thank you very much.",
+  "struck": [
+   "Thank you very much."
+  ],
+  "invented_struck": 4,
+  "invented_total": 4,
+  "false_strikes": [],
+  "truth": "Thanks for calling Riverside Pharmacy, please hold. Hi, sorry about the wait. How can I help? I'm calling about my prescription for amoxicillin. Let me look that up. One moment please. Okay. That's five hundred milligrams, three times a day, for seven days. It'll be ready after four o'clock.",
+  "whisper": "Thanks for calling Riverside Pharmacy, please hold. Hi, sorry about the wage. How can I help? I'm calling about my prescription for amorticillin. Let me look that up, one moment please. Okay, that's 500 milligrams, three times a day, for seven days. It'll be ready after four o'clock. Thank you very much."
+ },
+ {
+  "file": "clinic_visit_11.wav",
+  "scenario": "clinic_visit",
+  "title": "Clinic visit",
+  "gap": "room",
+  "seconds": 131.6,
+  "model": "small.en",
+  "scale": 1.6,
+  "invented": "thank you, doctor. Thank you, doctor.",
+  "struck": [
+   "thank you, doctor."
+  ],
+  "invented_struck": 3,
+  "invented_total": 6,
+  "false_strikes": [],
+  "truth": "Good morning. What brings you in today? It's my chest. It's been tight for about three days now. Does the tightness come on when you walk, or when you're resting? Mostly when I climb the stairs. It goes away if I sit down. Any shortness of breath, sweating, pain going into your arm or jaw? No. No sweating. Maybe a little short of breath. All right. I'm going to listen to your heart. Take a deep breath for me. And again. Your heart sounds regular. Your lungs are clear. Are you taking anything at the moment? Just the metformin for my sugar. I'd like to get an ECG today and some blood work. I'm not starting any new medication until we see those results. Okay. Thank you, doctor.",
+  "whisper": "Good morning, what brings you in today? It's my chest. It's been tight for about three days now. Does the tightness come on when you walk, or when you're resting? Mostly when I climb the stairs. It goes away if I sit down. Any shortness of breath, sweating, pain going into your arm or jaw? No, no sweating. Maybe a little short of breath. Alright, I'm going to listen to your heart. Take a deep breath for me. And again. Your heart sounds regular, your lungs are clear. Are you taking anything at the moment? Just a bit for me for my sugar. I'd like to get an ECG today and some blood work. I'm not starting any new medication until we see those results. Okay, thank you, doctor. Thank you, doctor."
+ },
+ {
+  "file": "clinic_visit_14.wav",
+  "scenario": "clinic_visit",
+  "title": "Clinic visit",
+  "gap": "silence",
+  "seconds": 133.5,
+  "model": "small.en",
+  "scale": 1.6,
+  "invented": "thank you, doctor. Thank you, doctor.",
+  "struck": [
+   "thank you, doctor."
+  ],
+  "invented_struck": 3,
+  "invented_total": 6,
+  "false_strikes": [],
+  "truth": "Good morning. What brings you in today? It's my chest. It's been tight for about three days now. Does the tightness come on when you walk, or when you're resting? Mostly when I climb the stairs. It goes away if I sit down. Any shortness of breath, sweating, pain going into your arm or jaw? No. No sweating. Maybe a little short of breath. All right. I'm going to listen to your heart. Take a deep breath for me. And again. Your heart sounds regular. Your lungs are clear. Are you taking anything at the moment? Just the metformin for my sugar. I'd like to get an ECG today and some blood work. I'm not starting any new medication until we see those results. Okay. Thank you, doctor.",
+  "whisper": "Good morning, what brings you in today? It's my chest. It's been tight for about three days now. Does the tightness come on when you walk, or when you're resting? Mostly when I climb the stairs. It goes away if I sit down. Any shortness of breath, sweating, pain going into your arm or jaw? No, no sweating. Maybe a little short of breath. Alright, I'm going to listen to your heart. Take a deep breath for me. And again. Your heart sounds regular, your lungs are clear. Are you taking anything at the moment? Just a bit for me for my sugar. I'd like to get an ECG today and some blood work. I'm not starting any new medication until we see those results. Okay, thank you, doctor. Thank you, doctor."
+ },
+ {
+  "file": "nurse_voicemail_13.wav",
+  "scenario": "nurse_voicemail",
+  "title": "Nurse's voicemail about a prescription",
+  "gap": "silence",
+  "seconds": 66.1,
+  "model": "small.en",
+  "scale": 1.6,
+  "invented": "If you have any questions, call the clinic number by now.",
+  "struck": [
+   "by now. If you have any questions, call the clinic number"
+  ],
+  "invented_struck": 9,
+  "invented_total": 11,
+  "false_strikes": [
+   "by",
+   "now."
+  ],
+  "truth": "Hi, this is Karen, the nurse from Doctor Patel's office, calling for James. Your blood test results came back and they look normal. Doctor Patel wants you to keep taking the same dose of warfarin. Please do not take any extra tablets. If you have any questions, call us back on the clinic number. Bye now.",
+  "whisper": "Hi, this is Karen, the nurse from Dr. Patel's office, calling for James. Your blood test results came back and they look normal. Dr. Patel wants you to keep taking the same dose of warfarin. Please do not take any extra tablets. If you have any questions, call us back on the clinic number by now. If you have any questions, call the clinic number by now."
+ },
+ {
+  "file": "nurse_voicemail_14.wav",
+  "scenario": "nurse_voicemail",
+  "title": "Nurse's voicemail about a prescription",
+  "gap": "music",
+  "seconds": 71.7,
+  "model": "small.en",
+  "scale": 1.6,
+  "invented": "If you have any questions, call us back on the clinic number Please do not take any extra tablets",
+  "struck": [
+   "If you have any questions, call us back on the clinic number Please do not take any extra tablets"
+  ],
+  "invented_struck": 19,
+  "invented_total": 19,
+  "false_strikes": [],
+  "truth": "Hi, this is Karen, the nurse from Doctor Patel's office, calling for James. Your blood test results came back and they look normal. Doctor Patel wants you to keep taking the same dose of warfarin. Please do not take any extra tablets. If you have any questions, call us back on the clinic number. Bye now.",
+  "whisper": "Hi, this is Karen, the nurse from Dr. Patel's office, calling for James Your blood test results came back and they look normal Dr. Patel wants you to keep taking the same dose of Warfarin Please do not take any extra tablets If you have any questions, call us back on the clinic number, by now If you have any questions, call us back on the clinic number Please do not take any extra tablets"
+ },
+ {
+  "file": "nurse_voicemail_15.wav",
+  "scenario": "nurse_voicemail",
+  "title": "Nurse's voicemail about a prescription",
+  "gap": "silence",
+  "seconds": 64.1,
+  "model": "base.en",
+  "scale": 1.6,
+  "invented": "If you have any questions, call us back.",
+  "struck": [
+   "If you have any questions, call us back."
+  ],
+  "invented_struck": 8,
+  "invented_total": 8,
+  "false_strikes": [],
+  "truth": "Hi, this is Karen, the nurse from Doctor Patel's office, calling for James. Your blood test results came back and they look normal. Doctor Patel wants you to keep taking the same dose of warfarin. Please do not take any extra tablets. If you have any questions, call us back on the clinic number. Bye now.",
+  "whisper": "Hi, this is Karen, the nurse from Dr. Patel's office, calling for James. Your blood test results came back and they look normal. Dr. Patel wants you to keep taking the same dose of Warfarin. Please do not take any extra tablets. If you have any questions, call us back on the clinic number, by now. If you have any questions, call us back."
+ },
+ {
+  "file": "halting_patient_11.wav",
+  "scenario": "halting_patient",
+  "title": "Patient with halting speech",
+  "gap": "silence",
+  "seconds": 99.4,
+  "model": "small.en",
+  "scale": 1.6,
+  "invented": "The right one The right one",
+  "struck": [
+   "The right one"
+  ],
+  "invented_struck": 3,
+  "invented_total": 6,
+  "false_strikes": [],
+  "truth": "Can you tell me what happened this morning? I woke up and my, my hand. It wouldn't hold the cup. Which hand was it? The right one. And my words. They wouldn't come out. How long did that last? Maybe ten minutes. Then it was better.",
+  "whisper": "Can you tell me what happened this morning? I woke up and my my hand It wouldn't hold the cup Which hand was it? The right one The right one And my words, they wouldn't come out How long did that last? Maybe 10 minutes, then it was better"
+ },
+ {
+  "file": "halting_patient_12.wav",
+  "scenario": "halting_patient",
+  "title": "Patient with halting speech",
+  "gap": "silence",
+  "seconds": 95.1,
+  "model": "small.en",
+  "scale": 1.6,
+  "invented": "And my words, they wouldn't come out.",
+  "struck": [
+   "And my words, they wouldn't come out."
+  ],
+  "invented_struck": 7,
+  "invented_total": 7,
+  "false_strikes": [],
+  "truth": "Can you tell me what happened this morning? I woke up and my, my hand. It wouldn't hold the cup. Which hand was it? The right one. And my words. They wouldn't come out. How long did that last? Maybe ten minutes. Then it was better.",
+  "whisper": "Can you tell me what happened this morning? I woke up and my... my hand... It wouldn't hold the cup. Which hand was it? The right one. And my words, they wouldn't come out. How long did that last? Maybe 10 minutes, then it was better. And my words, they wouldn't come out."
+ }
+]

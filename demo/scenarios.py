@@ -144,7 +144,7 @@ def build(scenario, seed, speech_cache, scale=1.0):
         parts += [speech_cache[voice, text], filler(kind, scale * rng.uniform(lo, hi), noise)]
     x = np.concatenate(parts)
     # room tone under everything, so speech and gaps don't sit on digital silence
-    x = x + filler("room", len(x) / SR, noise)[:len(x)]
+    x = x + filler("room", len(x) / SR + 0.01, noise)[:len(x)]
     truth = " ".join(t for _, t, _ in scenario["turns"])
     return x.astype(np.float32), truth, kind
 

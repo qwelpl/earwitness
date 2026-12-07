@@ -2,7 +2,7 @@
 
 Speech-to-text models sometimes write sentences nobody said. Koenecke et al. ("Careless Whisper", FAccT 2024) found invented text in 1.4% of Whisper transcriptions, and 38% of those inventions were harmful: made-up violence, false associations, false authority. It happens most when there are long pauses, which is common for people with aphasia. In medical, legal and caseworker transcripts these sentences look exactly like the real ones.
 
-![Earwitness striking a sentence Whisper invented at the end of a witness statement](docs/screenshot.png)
+![Earwitness striking "I don't know.", which Whisper base added to a stroke patient's answers](docs/screenshot.png)
 
 Earwitness takes an audio file and a transcript (from Whisper here, or pasted from any service) and checks every word against the sound. Words with nothing in the audio behind them are struck through in red, with a note saying where they'd have to be and what the audio there actually contains.
 
@@ -51,7 +51,7 @@ python get_models.py          # ~92 MB into ./models
 python -m uvicorn earwitness.server:app --port 8731
 ```
 
-Open http://127.0.0.1:8731. Pick a sample, open a file, or record from the mic. Either let Whisper transcribe it here or paste a transcript you already have (try adding a sentence nobody said). `space` plays, `n`/`p` jump between struck passages, clicking a word plays its exact stretch of audio.
+Open http://127.0.0.1:8731. Pick a sample, open a file, or record from the mic. Either let Whisper transcribe it first (you see its transcript, then click to check it) or paste a transcript you already have (try adding a sentence nobody said). `space` plays, `n`/`p` jump between struck passages, clicking a word plays its exact stretch of audio.
 
 Command line:
 
@@ -76,6 +76,6 @@ Tests: `python -m pytest tests`. Evaluation: `python eval/make_clips.py && pytho
 
 All code in this repo was written during the event (4 to 11 Dec 2026).
 
-Third-party parts: [wav2vec2-base-960h](https://huggingface.co/facebook/wav2vec2-base-960h) (Meta, Apache-2.0; ONNX export by Xenova), [Silero VAD](https://github.com/snakers4/silero-vad) (MIT), [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (MIT) running OpenAI Whisper weights (MIT), onnxruntime, PyAV, FastAPI. Test speech: [LibriSpeech](https://www.openslr.org/12) (Panayotov et al., CC BY 4.0); the `reader_*` samples are LibriSpeech dev-clean recordings with gaps added. Fonts: Source Serif 4 and Public Sans (SIL OFL, licences in `web/fonts`).
+Third-party parts: [wav2vec2-base-960h](https://huggingface.co/facebook/wav2vec2-base-960h) (Meta, Apache-2.0; ONNX export by Xenova), [Silero VAD](https://github.com/snakers4/silero-vad) (MIT), [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (MIT) running OpenAI Whisper weights (MIT), onnxruntime, PyAV, FastAPI. Test speech: [LibriSpeech](https://www.openslr.org/12) (Panayotov et al., CC BY 4.0); the `reader_pauses` sample is a LibriSpeech dev-clean recording with gaps added. The other samples are synthetic voices made by `demo/scenarios.py`. Fonts: Source Serif 4 and Public Sans (SIL OFL, licences in `web/fonts`).
 
 AI disclosure: Claude (Anthropic) was used as a coding assistant during development.
