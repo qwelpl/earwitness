@@ -58,8 +58,24 @@
     </div>
 
     <div class="go-row">
-      <button type="button" class="primary" id="go" disabled>Check transcript</button>
+      <button type="button" class="primary" id="go" disabled>Transcribe with Whisper</button>
       <span class="status" id="status" role="status"></span>
+    </div>
+  </section>
+
+  <section class="stage" id="stage" hidden>
+    <div class="source">
+      <span id="stageLine"></span>
+      <button type="button" class="link" id="back">Start over</button>
+    </div>
+    <p class="kicker"><span class="pill">Step 1</span> Whisper's transcript</p>
+    <div class="card plain">
+      <p class="prose" id="plain"></p>
+    </div>
+    <p class="hint">This is what you'd normally get back. It reads fine, and nothing on it tells you which sentences were really said.</p>
+    <div class="go-row">
+      <button type="button" class="primary" id="verify">Check it against the audio</button>
+      <span class="status" id="stageStatus" role="status"></span>
     </div>
   </section>
 
@@ -69,6 +85,7 @@
       <button type="button" class="link" id="again">Check something else</button>
     </div>
 
+    <p class="kicker step2" id="step2"><span class="pill">Step 2</span> Earwitness checks it against the audio</p>
     <h1 class="verdict" id="verdict"></h1>
     <p class="verdict-sub" id="verdictSub"></p>
 
@@ -86,11 +103,15 @@
     <div class="cols">
       <div class="card transcript">
         <div class="card-head">
-          <h3>Transcript</h3>
-          <span class="muted">Click any word to hear it</span>
+          <div class="seg small" role="radiogroup" aria-label="Transcript view">
+            <button type="button" role="radio" aria-checked="true" data-view="checked">Checked</button>
+            <button type="button" role="radio" aria-checked="false" data-view="clean">Corrected</button>
+          </div>
+          <span class="muted" id="viewHint">Click any word to hear it</span>
         </div>
         <p class="prose" id="prose"></p>
-        <p class="key">
+        <p class="prose" id="clean" hidden></p>
+        <p class="key" id="key">
           <span><span class="w unheard">struck</span> nothing in the audio</span>
           <span><span class="w unclear">dotted</span> speech is there, unclear match</span>
         </p>

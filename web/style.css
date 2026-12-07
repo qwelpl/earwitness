@@ -87,6 +87,22 @@ textarea {
 .status { color: var(--ink-2); }
 .status.err { color: var(--red); }
 
+/* whisper's transcript, before the check */
+.stage { margin: 28px 0 8px; }
+.kicker { display: flex; align-items: center; gap: 10px; font: 600 22px var(--serif); margin: 18px 0 12px; }
+.pill {
+  font: 600 12px var(--sans); text-transform: uppercase; letter-spacing: .06em;
+  background: var(--ink); color: #fff; border-radius: 99px; padding: 3px 10px;
+}
+.kicker.step2 { font-size: 16px; color: var(--ink-2); margin: 16px 0 0; }
+.plain { padding: 22px 28px; }
+.plain .prose { margin: 0; }
+.hint { color: var(--ink-2); max-width: 62ch; margin: 14px 0 0; }
+.stage .go-row { padding-top: 16px; }
+
+.seg.small button { padding: 4px 12px; font-size: 13px; }
+#clean { color: var(--ink); }
+
 /* report */
 .report { margin: 28px 0 8px; }
 .source { display: flex; gap: 16px; align-items: baseline; color: var(--ink-2); font-size: 14px; }

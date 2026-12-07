@@ -7,6 +7,7 @@ let result = null;
 let selected = -1;
 let stopAt = null;
 let flagIdx = -1;
+let whisperText = "";
 
 const sec = (t) => (t == null ? "?" : t.toFixed(1) + "s");
 const pct = (v) => Math.round(v * 100) + "%";
@@ -34,6 +35,7 @@ async function loadSamples() {
   if (query.get("sample")) {
     box.querySelector(`[data-file="${query.get("sample")}"]`)?.click();
     if (query.get("model")) $("model").value = query.get("model");
+    // run stops at Whisper's transcript; run&check goes on to the check
     if (query.has("run")) $("go").click();
   }
 }
@@ -101,13 +103,28 @@ $("rec").onclick = async () => {
   setStatus("Recording. Talk, and leave a couple of long pauses.");
 };
 
-document.querySelectorAll(".seg button").forEach((b) => {
+const sourceButtons = document.querySelectorAll("[data-src]");
+sourceButtons.forEach((b) => {
   b.onclick = () => {
     source = b.dataset.src;
-    document.querySelectorAll(".seg button").forEach((x) => x.setAttribute("aria-checked", String(x === b)));
+    sourceButtons.forEach((x) => x.setAttribute("aria-checked", String(x === b)));
     $("whisperOpt").hidden = source !== "whisper";
     $("pasteOpt").hidden = source !== "paste";
+    $("go").textContent = source === "whisper" ? "Transcribe with Whisper" : "Check transcript";
     if (source === "paste") $("paste").focus();
+  };
+});
+
+const viewButtons = document.querySelectorAll("[data-view]");
+viewButtons.forEach((b) => {
+  b.onclick = () => {
+    const clean = b.dataset.view === "clean";
+    viewButtons.forEach((x) => x.setAttribute("aria-checked", String(x === b)));
+    $("prose").hidden = clean;
+    $("key").hidden = clean;
+    $("clean").hidden = !clean;
+    $("viewHint").textContent = clean ? "Struck words removed" : "Click any word to hear it";
+    hidePop();
   };
 });
 
@@ -116,38 +133,79 @@ function setStatus(msg, err) {
   $("status").classList.toggle("err", !!err);
 }
 
-$("go").onclick = async () => {
-  if (!picked) return;
-  const text = $("paste").value.trim();
-  if (source === "paste" && !text) {
-    setStatus("Paste a transcript first, or let Whisper transcribe it.", true);
-    return;
-  }
+function audioForm() {
   const fd = new FormData();
   if (picked.blob) fd.append("audio", picked.blob, picked.file || picked.name);
   else fd.append("sample", picked.sample);
   fd.append("model", $("model").value);
-  if (source === "paste") fd.append("transcript", text);
+  return fd;
+}
 
-  $("go").disabled = true;
+async function post(url, fd, button, status, what) {
+  button.disabled = true;
   const t0 = performance.now();
-  const what = source === "paste" ? "Checking your transcript" : "Transcribing and checking";
-  const tick = setInterval(() => setStatus(`${what}… ${Math.round((performance.now() - t0) / 1000)}s`), 250);
+  const say = (msg, err) => {
+    status.textContent = msg;
+    status.classList.toggle("err", !!err);
+  };
+  const tick = setInterval(() => say(`${what}… ${Math.round((performance.now() - t0) / 1000)}s`), 250);
   try {
-    const res = await fetch("/api/check", { method: "POST", body: fd });
+    const res = await fetch(url, { method: "POST", body: fd });
     const body = await res.json();
     if (!res.ok) throw new Error(body.detail || res.statusText);
-    result = body;
-    result.label = picked.name;
-    if (source === "whisper") $("paste").value = body.transcript;
-    setStatus("");
-    showReport();
+    say("");
+    return body;
   } catch (err) {
-    setStatus("That didn't work: " + err.message, true);
+    say("That didn't work: " + err.message, true);
+    return null;
   } finally {
     clearInterval(tick);
-    $("go").disabled = false;
+    button.disabled = false;
   }
+}
+
+function modelName() {
+  return "Whisper " + $("model").value.replace(".en", "");
+}
+
+$("go").onclick = async () => {
+  if (!picked) return;
+  if (source === "paste") {
+    const text = $("paste").value.trim();
+    if (!text) return setStatus("Paste a transcript first, or let Whisper transcribe it.", true);
+    return runCheck(text, "your transcript", $("go"), $("status"));
+  }
+  const body = await post("/api/transcribe", audioForm(), $("go"), $("status"), `${modelName()} is transcribing`);
+  if (!body) return;
+  whisperText = body.transcript;
+  $("paste").value = body.transcript;
+  $("setup").hidden = true;
+  $("stage").hidden = false;
+  $("stageLine").textContent = `${picked.name} · ${body.duration.toFixed(0)} seconds · ${modelName()} took ${body.seconds}s`;
+  $("plain").textContent = body.transcript || "(Whisper heard nothing.)";
+  window.scrollTo({ top: 0 });
+  if (query.has("check")) $("verify").click();
+};
+
+$("verify").onclick = () => runCheck(whisperText, "transcribed by " + modelName(), $("verify"), $("stageStatus"));
+
+async function runCheck(text, from, button, status) {
+  const fd = audioForm();
+  fd.append("transcript", text);
+  const n = text.split(/\s+/).length;
+  const body = await post("/api/check", fd, button, status, `Earwitness is checking ${n} words against the audio`);
+  if (!body) return;
+  result = body;
+  result.label = picked.name;
+  result.from = from;
+  showReport();
+}
+
+$("back").onclick = () => {
+  audio.pause();
+  $("stage").hidden = true;
+  $("setup").hidden = false;
+  window.scrollTo({ top: 0 });
 };
 
 $("again").onclick = () => {
@@ -164,10 +222,11 @@ function showReport() {
   selected = -1;
   flagIdx = -1;
   $("setup").hidden = true;
+  $("stage").hidden = true;
   $("report").hidden = false;
-
-  const from = r.source.startsWith("whisper") ? "transcribed by Whisper " + r.source.split(" ")[1].replace(".en", "") : "your transcript";
-  $("sourceLine").textContent = `${r.label} · ${r.duration.toFixed(0)} seconds · ${from}`;
+  viewButtons[0].click();
+  $("sourceLine").textContent = `${r.label} · ${r.duration.toFixed(0)} seconds · ${r.from}`;
+  $("step2").hidden = !r.from.startsWith("transcribed");
 
   const bad = r.words.filter((w) => w.verdict === "unheard").length;
   const unclear = r.words.filter((w) => w.verdict === "unclear").length;
@@ -188,6 +247,7 @@ function showReport() {
   }
 
   renderProse();
+  renderClean();
   renderFindings();
   drawAxis();
   draw();
@@ -226,6 +286,11 @@ function renderProse() {
     }
     box.appendChild(s);
   });
+}
+
+function renderClean() {
+  const kept = result.words.filter((w) => w.verdict !== "unheard").map((w) => w.word);
+  $("clean").textContent = kept.join(" ");
 }
 
 function whatsThere(c) {

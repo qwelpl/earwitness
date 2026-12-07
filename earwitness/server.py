@@ -1,13 +1,15 @@
 import io
 import json
 import threading
+import time
 from pathlib import Path
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from .check import check, acoustic, vad
+from .audio import SR, load
+from .check import acoustic, check, vad, whisper_transcribe
 
 ROOT = Path(__file__).resolve().parent.parent
 SAMPLES = ROOT / "samples"
@@ -38,6 +40,41 @@ def sample_file(name: str):
     return FileResponse(p)
 
 
+def audio_source(audio, sample):
+    if audio is not None:
+        return io.BytesIO(audio.file.read()), audio.filename or "upload"
+    if sample:
+        p = (SAMPLES / sample).resolve()
+        if p.parent != SAMPLES or not p.exists():
+            raise HTTPException(404, "no such sample")
+        return str(p), sample
+    raise HTTPException(400, "send an audio file or pick a sample")
+
+
+def check_model(model):
+    if model not in MODELS:
+        raise HTTPException(400, f"model must be one of {MODELS}")
+
+
+@app.post("/api/transcribe")
+def run_transcribe(
+    audio: UploadFile | None = File(None),
+    sample: str = Form(""),
+    model: str = Form("base.en"),
+):
+    check_model(model)
+    src, name = audio_source(audio, sample)
+    with lock:
+        try:
+            x = load(src)
+        except ValueError as e:
+            raise HTTPException(422, str(e))
+        t = time.time()
+        text = whisper_transcribe(x, model)
+    return {"name": name, "model": model, "transcript": text,
+            "duration": round(len(x) / SR, 3), "seconds": round(time.time() - t, 2)}
+
+
 @app.post("/api/check")
 def run_check(
     audio: UploadFile | None = File(None),
@@ -45,20 +82,8 @@ def run_check(
     transcript: str = Form(""),
     model: str = Form("base.en"),
 ):
-    if model not in MODELS:
-        raise HTTPException(400, f"model must be one of {MODELS}")
-    if audio is not None:
-        src = io.BytesIO(audio.file.read())
-        name = audio.filename or "upload"
-    elif sample:
-        p = (SAMPLES / sample).resolve()
-        if p.parent != SAMPLES or not p.exists():
-            raise HTTPException(404, "no such sample")
-        src = str(p)
-        name = sample
-    else:
-        raise HTTPException(400, "send an audio file or pick a sample")
-
+    check_model(model)
+    src, name = audio_source(audio, sample)
     with lock:
         try:
             r = check(src, transcript.strip() or None, model)
