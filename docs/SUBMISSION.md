@@ -1,0 +1,113 @@
+# Earwitness
+
+**Finds the sentences in a transcript that nobody said.**
+
+## Inspiration
+
+Speech-to-text is now in clinics, call centres, courtrooms and newsrooms, and most of it runs on OpenAI's Whisper. Whisper has a failure that's easy to miss: when the audio goes quiet, it sometimes keeps writing. The sentences it invents are fluent, correctly punctuated, and look exactly like the real ones.
+
+Researchers at Cornell ("Careless Whisper", ACM FAccT 2024) found invented text in 1.4% of Whisper transcriptions, and 38% of those inventions were harmful: made-up violence, false associations, false authority. It happened more for people with aphasia, who pause longer when they speak.
+
+A doctor signing an AI-written visit note, or a lawyer reading an interview transcript, has no way to tell which sentences came from the audio without listening to the whole recording again. That defeats the point of a transcript. We wanted a tool that checks every word against the sound and points at the ones with nothing behind them.
+
+## What it does
+
+Upload a recording (or record one in the browser). Whisper transcribes it, and you see its transcript as you normally would: clean and confident. Then Earwitness checks it against the audio.
+
+- Words with no sound behind them are struck through in red.
+- A list of "what to check" gives each invented passage, its time, and what's actually there ("Nobody is talking there").
+- Click any word to hear its exact slice of audio and see the evidence: whether a voice was detected, what an independent speech model heard, and how well each letter matched.
+- A corrected view shows the transcript with the invented text removed.
+
+It also works on transcripts from any other service: paste the text instead of using Whisper.
+
+In our stroke-patient demo, Whisper puts "I don't know." into the patient's answers. The patient never says it. Earwitness strikes it, and playing that moment gives you silence.
+
+## Impact, measured
+
+We didn't want to rely on one hand-picked example, so we measured how often this happens and how much Earwitness catches.
+
+**Real voices with pauses.** We took 120 recordings of real people reading (LibriSpeech, with human-checked transcripts) and put 4 to 12 seconds of silence, room noise, hum or music between their sentences, the way real conversations, voicemails and dictations have gaps. Every recording was transcribed by Whisper tiny, base and small: 360 transcripts, 4.4 hours of audio. The same speech without the gaps was the control.
+
+| | Transcripts where Whisper invented text | Invented words | Caught by Earwitness | Real words wrongly struck |
+|---|---:|---:|---:|---:|
+| With pauses | **28 of 360 (7.8%)** | 314 | **284 (90%)** | **4 of 19,118** |
+| No pauses (control) | 1 of 360 | 23 | 3 | 0 |
+
+- Pauses are what trigger it: 28 hallucinating transcripts with gaps, 1 without.
+- Bigger isn't safer. Whisper small, the most accurate of the three, invented text most often (12% of transcripts).
+- Earwitness flagged all 28 hallucinating transcripts. In 23 of them it struck at least 80% of the invented words.
+- Whisper's inventions included "Thank you very much.", "See you next time.", "We will be back in a few minutes." and whole repeated sentences.
+
+**Medical and emergency scenarios.** We scripted one- to two-minute clinic visits, a stroke patient with halting speech, a nurse's voicemail about warfarin, a 911 call and a pharmacy call, with realistic pauses. Whisper invented text in 14 of 48 clips: an "I don't know." in a stroke patient's answers, a repeated "Please do not take any extra tablets", a repeated dispatcher line. Earwitness flagged every one of them.
+
+## How we built it
+
+Everything that does the checking was written from scratch during the event. We used three pretrained models as building blocks and wrote the algorithm that connects them.
+
+1. **A second, independent listener.** wav2vec2 (a character-level speech model, 4-bit ONNX on CPU) listens to the audio 50 times a second and gives letter probabilities. It never sees the transcript, so it can't be talked into agreeing with it.
+2. **An alignment that is allowed to give up.** This is the core, and we wrote it from scratch: a Viterbi aligner over the speech model's output that places every letter of the transcript on the audio timeline. Standard forced alignment has to place every word somewhere, so an invented sentence gets spread across real speech and looks "heard". Ours has two additions:
+   - **skip edges**: any word can be left out, at a cost that grows with its length. Real words are cheap to place, so they get placed. Invented words would have to be forced onto silence or someone else's speech, which costs more than skipping, so they get skipped and nothing else moves.
+   - **gap states** between words that absorb audio the transcript doesn't mention, so real words don't get pulled out of place.
+3. **A voice check.** Silero VAD says whether anyone is talking where each word landed.
+4. **The verdict.** A word is struck if the aligner skipped it and nothing in that stretch of audio is left unexplained, or if it landed where nobody is talking. Weak letters on clear speech only mark a word "unclear", because the speech model spells badly (it hears "eight" as "AY").
+
+Earwitness never uses Whisper's own timestamps or confidence scores. The check is independent of the model that wrote the transcript, which is also why it works on transcripts from any service.
+
+Stack: Python, onnxruntime, PyAV, FastAPI, faster-whisper; plain HTML, CSS and JavaScript with a canvas waveform. Runs on a laptop CPU: checking a 35-second clip takes about 2 seconds.
+
+## Why not just use Whisper's timestamps?
+
+The obvious way to build this is to take Whisper's word timestamps and flag any word where the voice detector hears nobody. We measured it against Earwitness on held-out clips (six voices, scripts we never tuned on, real Whisper output):
+
+| Method | Invented words caught | Real words wrongly flagged |
+|---|---:|---:|
+| Whisper's timestamps + voice check | 147 of 154 | **51 (4.4%)** |
+| Earwitness | 141 of 154 | **17 (1.5%)** |
+
+The shortcut catches about as much, but wrongly flags **three times as many real words**. Whisper's timestamps come from the same model that wrote the text, so they aren't independent evidence of what's in the audio. A checker that cries wolf on every page gets ignored.
+
+We also tested standard forced alignment, without our skip edges, on continuous speech where an invented sentence has no pause to hide in (a made-up sentence spliced into 150 real recordings):
+
+| Method | Invented words caught |
+|---|---:|
+| Standard forced alignment | **21%** |
+| Earwitness | **97%** |
+
+Standard alignment spreads the invented words over the real speech around them and calls them heard. Letting the aligner leave a word out is what makes the difference.
+
+## Challenges
+
+- **Forced alignment lies politely.** Our first version used plain forced alignment, which shoved real words out of place to make room for invented ones. Getting skip costs that keep real words placed but let invented ones go took many rounds of tuning.
+- **Spelling isn't sound.** The speech model writes "8" as "AY", and Whisper writes "Mr." for "mister". We had to convert numbers, acronyms and times into spoken form, and only trust missing letters when there's also no voice.
+- **The voice detector reacts late.** Silero fires a fraction of a second after speech starts, which made the first word of every sentence look unspoken until we corrected for the lag.
+- **Hallucinations are fragile.** Re-encoding a clip can make Whisper's invention appear or disappear, so every demo clip was re-checked through the real upload path.
+
+## Accomplishments
+
+- An evaluation we'd trust: a tuning set, a held-out set, real human voices, a no-pause control, and an ablation against simpler methods. Every number above can be regenerated with the scripts in `eval/`.
+- 4 real words wrongly struck out of 19,118, while catching 90% of what Whisper made up.
+- A demo that makes the problem visible in five seconds: a clean-looking transcript, one click, and a struck sentence sitting on silence.
+
+## What we learned
+
+The hard part wasn't detecting silence. It was making sure the evidence for each word is really that word's evidence. Most of the accuracy came from changing what the aligner is allowed to do, not from adding models.
+
+## Limits
+
+- English only.
+- The real-voice tests use read speech with added gaps. Spontaneous conversation, crosstalk and real hold music still need testing.
+- It finds text with no sound behind it, not every recognition error. Sound-alike swaps ("Euston" written as "Houston") aren't flagged.
+- Very long recordings need to be checked in chunks.
+
+## What's next
+
+- Checking long recordings (hour-long visits and hearings) in chunks.
+- Flagging likely mishearings where the independent listener hears something different.
+- Running the whole check in the browser, so medical audio never leaves the device.
+
+## Built with
+
+python, onnxruntime, wav2vec2, silero-vad, faster-whisper, fastapi, pyav, javascript, html, css
+
+AI disclosure: Claude (Anthropic) was used as a coding assistant. LibriSpeech (CC BY 4.0) was used for test speech.
