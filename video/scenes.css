@@ -1,0 +1,47 @@
+@font-face { font-family: "Source Serif"; src: url(../web/fonts/SourceSerif4-var.ttf); font-weight: 200 900; }
+@font-face { font-family: "Public Sans"; src: url(../web/fonts/PublicSans-var.ttf); font-weight: 100 900; }
+
+:root {
+  --bg: #f6f5f1;
+  --card: #fff;
+  --ink: #1b1a18;
+  --ink-2: #63615b;
+  --line: #e3e0d8;
+  --quiet: #cfcbc1;
+  --red: #c0331f;
+  --red-bg: #fbe4df;
+  --blue: #2b5c8e;
+  --serif: "Source Serif", Georgia, serif;
+  --sans: "Public Sans", Arial, sans-serif;
+  --mono: Menlo, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1600px; height: 900px; overflow: hidden; background: var(--bg); }
+body { font-family: var(--sans); color: var(--ink); }
+
+#stage { position: relative; width: 1600px; height: 900px; overflow: hidden; }
+.abs { position: absolute; }
+
+.head { font: 600 64px/1.08 var(--serif); letter-spacing: -.01em; }
+.sub { font-size: 26px; line-height: 1.45; color: var(--ink-2); }
+.small { font-size: 17px; line-height: 1.5; color: var(--ink-2); }
+.big { font: 600 150px/.95 var(--serif); letter-spacing: -.02em; }
+.label { font: 600 17px var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2); }
+.red { color: var(--red); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+
+.prose { font: 30px/1.6 var(--serif); }
+.prose span { opacity: 0; transition: none; }
+.prose .bad { border-radius: 3px; }
+
+.step { display: inline-block; font: 600 15px var(--sans); text-transform: uppercase; letter-spacing: .06em;
+  background: var(--ink); color: #fff; border-radius: 99px; padding: 4px 12px; margin-bottom: 18px; }
+
+.bar-row { position: absolute; left: 0; height: 64px; }
+.bar-row .name { position: absolute; left: 0; top: 14px; width: 330px; font-size: 22px; line-height: 1.25; }
+.bar-row .bar { position: absolute; left: 350px; top: 8px; height: 48px; border-radius: 4px; }
+.bar-row .val { position: absolute; top: 6px; font: 600 40px var(--serif); white-space: nowrap; }
+
+.rowlab { position: absolute; font: 600 15px var(--mono); color: var(--ink-2); width: 24px; text-align: center; }
+.wordlab { position: absolute; font: 600 18px var(--serif); text-align: right; width: 150px; }

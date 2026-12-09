@@ -1,0 +1,73 @@
+// What to say over the video. Times are seconds into each part, so re-recording a part
+// only shifts its own lines. `screen` is what the viewer sees at that point.
+// The app recordings have the clip's own audio in them; the gaps here leave room for it.
+export const lines = [
+  { part: 'title', from: 0.3, to: 4.4, screen: 'Title card',
+    say: 'This is Earwitness. It finds words in a transcript that nobody said.' },
+
+  { part: 'problem', from: 0.4, to: 7.2, screen: 'AI writes down what people say',
+    say: "AI writes down what people say: in clinics, emergency calls, interviews. Much of it runs on OpenAI's Whisper." },
+  { part: 'problem', from: 7.8, to: 14, screen: 'Waveform plays, transcript types along',
+    say: 'Here, a patient describes stroke symptoms, with long pauses. Whisper writes it down as it goes.' },
+  { part: 'problem', from: 14.6, to: 19, screen: 'Speech ends, text keeps coming',
+    say: "The patient stops talking. Whisper doesn't." },
+  { part: 'problem', from: 19.8, to: 25.4, screen: '"I don\'t know." turns red',
+    say: "It adds 'I don't know.' Nobody said it, but on the page it looks real." },
+  { part: 'problem', from: 25.9, to: 32.6, screen: '1.4% and 38%',
+    say: 'Researchers found invented text in 1.4 percent of Whisper transcripts. Over a third of it was harmful.' },
+
+  { part: 'transcribe', from: 0.3, to: 2.6, screen: 'The app, stroke patient selected',
+    say: "Here's that recording in Earwitness." },
+  { part: 'transcribe', from: 11, to: 15.6, screen: 'Whisper transcribes',
+    say: "First, Whisper transcribes it. This is what you'd normally get back." },
+  { part: 'transcribe', from: 16.2, to: 21.4, screen: "Zoom on Whisper's transcript",
+    say: 'It reads fine. Nothing tells you which sentences were really said.' },
+
+  { part: 'check', from: 0.3, to: 3.6, screen: 'Click "Check it against the audio"',
+    say: 'Now Earwitness checks it against the audio.' },
+  { part: 'check', from: 6.2, to: 10.4, screen: 'One passage has no sound behind it',
+    say: "One passage has no sound behind it: 'I don't know.'" },
+  { part: 'check', from: 11, to: 12.9, screen: 'Click the flagged passage',
+    say: "Here's what's behind it." },
+  { part: 'check', from: 15.2, to: 18.4, screen: 'Word card: voice 0%, silence plays',
+    say: 'Silence. No voice, and none of the letters match.' },
+  { part: 'check', from: 21.6, to: 25.4, screen: 'A real word, "cup"',
+    say: 'A word the patient really said: voice detected, letters heard.' },
+  { part: 'check', from: 26.6, to: 31.4, screen: 'Corrected view',
+    say: 'The corrected view takes the invented text out.' },
+
+  { part: 'how', from: 0.6, to: 8.4, screen: 'Letter probabilities fill in',
+    say: 'How does it work? A second speech model listens to the audio on its own, letter by letter, fifty times a second.' },
+  { part: 'how', from: 9.2, to: 15.2, screen: 'The blue path walks the letters',
+    say: "Then an alignment algorithm we wrote from scratch walks the transcript's letters across the sound." },
+  { part: 'how', from: 15.8, to: 23.4, screen: 'Red dashed skip over "I don\'t know"',
+    say: "When it reaches 'I don't know', there's nothing to match. So instead of forcing it onto silence, it skips it." },
+  { part: 'how', from: 23.8, to: 26.6, screen: 'Skipped words struck',
+    say: 'Skipped words get struck.' },
+
+  { part: 'versus', from: 0.3, to: 6.6, screen: '51 vs 17 false flags',
+    say: "Why not use Whisper's own timestamps? We tested that. It wrongly flags three times as many real words." },
+  { part: 'versus', from: 7.2, to: 13.4, screen: '21% vs 97%',
+    say: 'And standard alignment, which must place every word, catches 21 percent of invented words. Ours catches 97.' },
+
+  { part: 'results', from: 0.4, to: 5, screen: '360 dots appear',
+    say: 'We measured it on 360 Whisper transcripts of real people, with pauses.' },
+  { part: 'results', from: 5.6, to: 9.6, screen: '28 dots turn red',
+    say: 'Whisper invented text in 28 of them.' },
+  { part: 'results', from: 10.4, to: 13.6, screen: 'All 28 circled',
+    say: 'Earwitness flagged all 28.' },
+  { part: 'results', from: 14.2, to: 22, screen: '90%, 4 of 19,118',
+    say: 'It struck 90 percent of the invented words, and wrongly struck only 4 of more than 19,000 real ones.' },
+
+  { part: 'real', from: 0.2, to: 2.4, screen: 'Real reader sample',
+    say: "This one's a real reader." },
+  { part: 'real', from: 10, to: 14, screen: "Whisper tiny's transcript, zoomed",
+    say: "Whisper adds 'Thank you very much.' The reader never said it." },
+  { part: 'real', from: 19.4, to: 24, screen: 'Struck, voice 0%',
+    say: 'Earwitness strikes it. Nobody is talking there.' },
+
+  { part: 'end', from: 0.3, to: 3.2, screen: 'End card',
+    say: 'Whisper tells you what was said.' },
+  { part: 'end', from: 3.4, to: 6.6, screen: 'End card',
+    say: "Earwitness tells you what wasn't." },
+]
