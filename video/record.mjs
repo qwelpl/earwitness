@@ -151,6 +151,7 @@ if (want('scenes') || want('clips') || SCENES.some(want) || Object.keys(clips).s
         await page.goto(`http://127.0.0.1:8732/video/scenes.html?scene=${name}`, { waitUntil: 'networkidle' })
         await page.evaluate(() => window.ready)
         const dur = await page.evaluate(() => window.sceneDuration)
+        const audio = await page.evaluate(() => window.sceneAudio)
         const ff = encoder(out + name + '.mp4', ['-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-'])
         for (let i = 0; i < dur * FPS; i++) {
           await page.evaluate(t => window.render(t), i / FPS)
@@ -160,6 +161,8 @@ if (want('scenes') || want('clips') || SCENES.some(want) || Object.keys(clips).s
         ff.stdin.end()
         await ff.done
         await page.close()
+        info[name] = { secs: dur, audio }
+        writeFileSync(out + 'clips.json', JSON.stringify(info, null, 2))
         console.log(`scene ${name}: ${dur}s`)
       }
     } finally {
@@ -208,7 +211,7 @@ if (want('stitch')) {
   parts.forEach((p, i) => {
     for (const a of info[p.name]?.audio || []) {
       if (a.dur < 0.05) continue
-      const file = root + 'samples/' + decodeURIComponent(new URL(a.src).pathname.split('/').pop())
+      const file = root + 'samples/' + decodeURIComponent(a.src.split(/[?#]/)[0].split('/').pop())
       segs.push({ file, from: a.from, dur: a.dur, at: starts[i] + a.at })
     }
   })
@@ -220,7 +223,7 @@ if (want('stitch')) {
       filter += `[${n + j}:a]atrim=start=${s.from.toFixed(3)}:duration=${s.dur.toFixed(3)},asetpts=PTS-STARTPTS,` +
         `aresample=48000,afade=t=in:d=0.05,afade=t=out:st=${Math.max(0, s.dur - 0.08).toFixed(3)}:d=0.08,adelay=${ms}|${ms}[a${j}];`
     })
-    filter += segs.map((_, j) => `[a${j}]`).join('') + `amix=inputs=${segs.length}:normalize=0,apad,atrim=0:${total.toFixed(3)},volume=1.6[a]`
+    filter += segs.map((_, j) => `[a${j}]`).join('') + `amix=inputs=${segs.length}:normalize=0,apad,atrim=0:${total.toFixed(3)},volume=1.6,alimiter=limit=0.89:level=false[a]`
   } else {
     filter += `anullsrc=r=48000:cl=mono,atrim=0:${total.toFixed(3)}[a]`
   }

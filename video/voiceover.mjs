@@ -7,13 +7,13 @@ export const lines = [
 
   { part: 'problem', from: 0.4, to: 7.2, screen: 'AI writes down what people say',
     say: "AI writes down what people say: in clinics, emergency calls, interviews. Much of it runs on OpenAI's Whisper." },
-  { part: 'problem', from: 7.8, to: 14, screen: 'Waveform plays, transcript types along',
-    say: 'Here, a patient describes stroke symptoms, with long pauses. Whisper writes it down as it goes.' },
-  { part: 'problem', from: 14.6, to: 19, screen: 'Speech ends, text keeps coming',
+  { part: 'problem', from: 7.8, to: 10.8, screen: 'Stroke patient waveform appears',
+    say: 'A patient describes a stroke. Whisper writes it down.' },
+  { part: 'problem', from: 27.6, to: 30.9, screen: 'Silence after the last sentence, "I don\'t know." appears',
     say: "The patient stops talking. Whisper doesn't." },
-  { part: 'problem', from: 19.8, to: 25.4, screen: '"I don\'t know." turns red',
+  { part: 'problem', from: 32, to: 37.4, screen: '"I don\'t know." turns red',
     say: "It adds 'I don't know.' Nobody said it, but on the page it looks real." },
-  { part: 'problem', from: 25.9, to: 32.6, screen: '1.4% and 38%',
+  { part: 'problem', from: 38.4, to: 45.2, screen: '1.4% and 38%',
     say: 'Researchers found invented text in 1.4 percent of Whisper transcripts. Over a third of it was harmful.' },
 
   { part: 'transcribe', from: 0.3, to: 2.6, screen: 'The app, stroke patient selected',

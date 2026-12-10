@@ -87,8 +87,22 @@ scenes.title = {
   },
 }
 
+// scene time -> clip time: [scene from, scene to, clip from, clip to]
+const PLAY = [[11, 18.4, 0, 7.4], [18.4, 20.4, 7.4, 44.2], [20.4, 31.2, 44.2, 55]]
+const clipAt = t => {
+  if (t <= PLAY[0][0]) return 0
+  for (const [a, b, c, d] of PLAY) if (t <= b) return c + (d - c) * ((t - a) / (b - a))
+  return PLAY[PLAY.length - 1][3]
+}
+const mmss = x => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`
+
 scenes.problem = {
-  duration: 33,
+  duration: 46,
+  // the stretches that play in real time, for the stitch step to lay under the video
+  audio: [
+    { at: 11, src: 'stroke_patient.wav', from: 0, dur: 7.4 },
+    { at: 20.4, src: 'stroke_patient.wav', from: 44.2, dur: 10.8 },
+  ],
   setup() {
     this.h1 = el(`<div class="head" style="font-size:76px">AI writes down<br>what people say.</div>`, 'left:110px;top:150px')
     const uses = ["Doctor's visits", 'Emergency calls', 'Police interviews', 'Voicemails']
@@ -99,6 +113,8 @@ scenes.problem = {
     this.h3 = el(`<div class="head" style="font-size:46px">It kept writing after the patient stopped.<br><span class="sub" style="font-size:26px">Nobody said "I don't know."</span></div>`, 'left:90px;top:56px')
     this.box = el('', 'left:90px;top:200px;width:1420px;height:190px;background:#fff;border:1px solid var(--line);border-radius:10px')
     this.wave = canvas(110, 215, 1380, 160)
+    this.clock = el('', 'left:1360px;top:160px;width:150px;text-align:right;font:600 20px var(--mono);color:var(--ink-2)')
+    this.ff = el('<div style="font:600 20px var(--sans);background:var(--ink);color:#fff;border-radius:99px;padding:6px 16px">skipping ahead 37 s</div>', 'left:690px;top:278px')
     this.textCard = el('<p class="prose"></p>', 'left:90px;top:420px;width:1420px;padding:28px 36px;background:#fff;border:1px solid var(--line);border-radius:10px')
     const p = this.textCard.firstChild
     this.spans = data.stroke.words.map((w, i) => {
@@ -120,16 +136,20 @@ scenes.problem = {
     show(this.whisper, t, 3.8, 7)
 
     const D = data.stroke.duration
-    const head = D * lin(t, 8.6, 18.4)
-    show(this.h2, t, 7.6, 19.2)
-    show(this.h3, t, 19.6, 25.6)
-    for (const n of [this.box, this.textCard]) show(n, t, 7.8, 25.6, 16)
+    const head = clipAt(t)
+    show(this.h2, t, 7.6, 31.2)
+    show(this.h3, t, 31.6, 37.8)
+    for (const n of [this.box, this.textCard]) show(n, t, 7.8, 37.8, 16)
     this.wave.c.style.opacity = this.box.style.opacity
-    drawWave(this.wave, head, { band: span(t, 19.8, 20.8), playhead: t < 19.4 ? head : null })
-    const strike = span(t, 19.8, 20.8)
+    const strike = span(t, 31.8, 32.8)
+    drawWave(this.wave, t > 31.4 ? D : head, { band: strike, playhead: t < 31.4 ? head : null })
+    this.clock.textContent = `${mmss(head)} / ${mmss(D)}`
+    this.clock.style.opacity = t < 31.4 ? this.box.style.opacity : 1 - span(t, 31.4, 31.9)
+    this.ff.style.opacity = span(t, 18.3, 18.6) * (1 - span(t, 20.2, 20.5))
     data.stroke.words.forEach((w, i) => {
       const s = this.spans[i]
-      s.style.opacity = head >= (w.a ?? 0) ? 1 : 0
+      // Whisper's invented words land in the silence, a moment after the patient stops
+      s.style.opacity = head >= (w.v === 'unheard' ? 52 : w.a ?? 0) ? 1 : 0
       if (w.v === 'unheard') {
         s.style.color = strike > 0.5 ? RED : INK
         s.style.background = `rgba(251,228,223,${strike})`
@@ -137,9 +157,9 @@ scenes.problem = {
       }
     })
 
-    show(this.stat1, t, 26)
-    show(this.stat2, t, 27.2)
-    show(this.src, t, 28.2)
+    show(this.stat1, t, 38.2)
+    show(this.stat2, t, 39.4)
+    show(this.src, t, 40.4)
   },
 }
 
@@ -376,6 +396,7 @@ scenes.end = {
 const name = new URLSearchParams(location.search).get('scene') || 'title'
 const scene = scenes[name]
 window.sceneDuration = scene.duration
+window.sceneAudio = scene.audio || []
 window.ready = (async () => {
   await scene.setup()
   await document.fonts.ready

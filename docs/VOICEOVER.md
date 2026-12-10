@@ -1,38 +1,38 @@
 # Voiceover script
 
-`video/out/earwitness-demo.mp4` (3:11.7) has the app's own audio (the patient, the silence) but no narration. Read each line when its time comes up. `video/out/earwitness-demo-guide.mp4` is the same video with these lines as captions, so you can read along while you record.
+`video/out/earwitness-demo.mp4` (3:24.7) has the app's own audio (the patient, the silence) but no narration. Read each line when its time comes up. `video/out/earwitness-demo-guide.mp4` is the same video with these lines as captions, so you can read along while you record.
 
 | Time | On screen | Say |
 |---|---|---|
 | 0:00.3 to 0:04.4 | Title card | This is Earwitness. It finds words in a transcript that nobody said. |
 | 0:05.0 to 0:11.8 | AI writes down what people say | AI writes down what people say: in clinics, emergency calls, interviews. Much of it runs on OpenAI's Whisper. |
-| 0:12.4 to 0:18.6 | Waveform plays, transcript types along | Here, a patient describes stroke symptoms, with long pauses. Whisper writes it down as it goes. |
-| 0:19.2 to 0:23.6 | Speech ends, text keeps coming | The patient stops talking. Whisper doesn't. |
-| 0:24.4 to 0:30.0 | "I don't know." turns red | It adds 'I don't know.' Nobody said it, but on the page it looks real. |
-| 0:30.5 to 0:37.2 | 1.4% and 38% | Researchers found invented text in 1.4 percent of Whisper transcripts. Over a third of it was harmful. |
-| 0:37.4 to 0:39.7 | The app, stroke patient selected | Here's that recording in Earwitness. |
-| 0:48.1 to 0:52.7 | Whisper transcribes | First, Whisper transcribes it. This is what you'd normally get back. |
-| 0:53.3 to 0:58.5 | Zoom on Whisper's transcript | It reads fine. Nothing tells you which sentences were really said. |
-| 1:00.3 to 1:03.6 | Click "Check it against the audio" | Now Earwitness checks it against the audio. |
-| 1:06.2 to 1:10.4 | One passage has no sound behind it | One passage has no sound behind it: 'I don't know.' |
-| 1:11.0 to 1:12.9 | Click the flagged passage | Here's what's behind it. |
-| 1:15.2 to 1:18.4 | Word card: voice 0%, silence plays | Silence. No voice, and none of the letters match. |
-| 1:21.6 to 1:25.4 | A real word, "cup" | A word the patient really said: voice detected, letters heard. |
-| 1:26.6 to 1:31.4 | Corrected view | The corrected view takes the invented text out. |
-| 1:33.7 to 1:41.5 | Letter probabilities fill in | How does it work? A second speech model listens to the audio on its own, letter by letter, fifty times a second. |
-| 1:42.3 to 1:48.3 | The blue path walks the letters | Then an alignment algorithm we wrote from scratch walks the transcript's letters across the sound. |
-| 1:48.9 to 1:56.5 | Red dashed skip over "I don't know" | When it reaches 'I don't know', there's nothing to match. So instead of forcing it onto silence, it skips it. |
-| 1:56.9 to 1:59.7 | Skipped words struck | Skipped words get struck. |
-| 2:00.0 to 2:06.3 | 51 vs 17 false flags | Why not use Whisper's own timestamps? We tested that. It wrongly flags three times as many real words. |
-| 2:06.9 to 2:13.1 | 21% vs 97% | And standard alignment, which must place every word, catches 21 percent of invented words. Ours catches 97. |
-| 2:16.7 to 2:21.3 | 360 dots appear | We measured it on 360 Whisper transcripts of real people, with pauses. |
-| 2:21.9 to 2:25.9 | 28 dots turn red | Whisper invented text in 28 of them. |
-| 2:26.7 to 2:29.9 | All 28 circled | Earwitness flagged all 28. |
-| 2:30.5 to 2:38.3 | 90%, 4 of 19,118 | It struck 90 percent of the invented words, and wrongly struck only 4 of more than 19,000 real ones. |
-| 2:39.0 to 2:41.2 | Real reader sample | This one's a real reader. |
-| 2:48.8 to 2:52.8 | Whisper tiny's transcript, zoomed | Whisper adds 'Thank you very much.' The reader never said it. |
-| 2:58.2 to 3:02.8 | Struck, voice 0% | Earwitness strikes it. Nobody is talking there. |
-| 3:04.0 to 3:06.9 | End card | Whisper tells you what was said. |
-| 3:07.1 to 3:10.3 | End card | Earwitness tells you what wasn't. |
+| 0:12.4 to 0:15.4 | Stroke patient waveform appears | A patient describes a stroke. Whisper writes it down. |
+| 0:32.2 to 0:35.5 | Silence after the last sentence, "I don't know." appears | The patient stops talking. Whisper doesn't. |
+| 0:36.6 to 0:42.0 | "I don't know." turns red | It adds 'I don't know.' Nobody said it, but on the page it looks real. |
+| 0:43.0 to 0:49.8 | 1.4% and 38% | Researchers found invented text in 1.4 percent of Whisper transcripts. Over a third of it was harmful. |
+| 0:50.4 to 0:52.7 | The app, stroke patient selected | Here's that recording in Earwitness. |
+| 1:01.1 to 1:05.7 | Whisper transcribes | First, Whisper transcribes it. This is what you'd normally get back. |
+| 1:06.3 to 1:11.5 | Zoom on Whisper's transcript | It reads fine. Nothing tells you which sentences were really said. |
+| 1:13.3 to 1:16.6 | Click "Check it against the audio" | Now Earwitness checks it against the audio. |
+| 1:19.2 to 1:23.4 | One passage has no sound behind it | One passage has no sound behind it: 'I don't know.' |
+| 1:24.0 to 1:25.9 | Click the flagged passage | Here's what's behind it. |
+| 1:28.2 to 1:31.4 | Word card: voice 0%, silence plays | Silence. No voice, and none of the letters match. |
+| 1:34.6 to 1:38.4 | A real word, "cup" | A word the patient really said: voice detected, letters heard. |
+| 1:39.6 to 1:44.4 | Corrected view | The corrected view takes the invented text out. |
+| 1:46.7 to 1:54.5 | Letter probabilities fill in | How does it work? A second speech model listens to the audio on its own, letter by letter, fifty times a second. |
+| 1:55.3 to 2:01.3 | The blue path walks the letters | Then an alignment algorithm we wrote from scratch walks the transcript's letters across the sound. |
+| 2:01.9 to 2:09.5 | Red dashed skip over "I don't know" | When it reaches 'I don't know', there's nothing to match. So instead of forcing it onto silence, it skips it. |
+| 2:09.9 to 2:12.7 | Skipped words struck | Skipped words get struck. |
+| 2:13.0 to 2:19.3 | 51 vs 17 false flags | Why not use Whisper's own timestamps? We tested that. It wrongly flags three times as many real words. |
+| 2:19.9 to 2:26.1 | 21% vs 97% | And standard alignment, which must place every word, catches 21 percent of invented words. Ours catches 97. |
+| 2:29.7 to 2:34.3 | 360 dots appear | We measured it on 360 Whisper transcripts of real people, with pauses. |
+| 2:34.9 to 2:38.9 | 28 dots turn red | Whisper invented text in 28 of them. |
+| 2:39.7 to 2:42.9 | All 28 circled | Earwitness flagged all 28. |
+| 2:43.5 to 2:51.3 | 90%, 4 of 19,118 | It struck 90 percent of the invented words, and wrongly struck only 4 of more than 19,000 real ones. |
+| 2:52.0 to 2:54.2 | Real reader sample | This one's a real reader. |
+| 3:01.8 to 3:05.8 | Whisper tiny's transcript, zoomed | Whisper adds 'Thank you very much.' The reader never said it. |
+| 3:11.2 to 3:15.8 | Struck, voice 0% | Earwitness strikes it. Nobody is talking there. |
+| 3:17.0 to 3:19.9 | End card | Whisper tells you what was said. |
+| 3:20.1 to 3:23.3 | End card | Earwitness tells you what wasn't. |
 
 Generated by `node video/record.mjs guide` from `video/voiceover.mjs`.
