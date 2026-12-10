@@ -2,7 +2,7 @@
 
 python video/assets.py
 
-- the stroke patient sample: waveform, voice track, Whisper base's words with
+- the child's dose sample: waveform, voice track, Whisper tiny's words with
   Earwitness's verdicts and times
 - the end of that clip as the aligner sees it: letter probabilities from
   wav2vec2 and the path the aligner takes, including the skip over the
@@ -25,15 +25,16 @@ from earwitness.check import acoustic, check  # noqa: E402
 from earwitness.text import tokenize  # noqa: E402
 from pauses import invented_words, strict_label  # noqa: E402
 
-SAMPLE = ROOT / "samples" / "stroke_patient.wav"
-# Whisper base's transcript of the sample, fixed so the video doesn't depend on a rerun
-TRANSCRIPT = (ROOT / "video" / "assets" / "stroke_whisper.txt")
+SAMPLE = ROOT / "samples" / "child_dose.wav"
+MODEL = "tiny.en"
+# Whisper's transcript of the sample, fixed so the video doesn't depend on a rerun
+TRANSCRIPT = (ROOT / "video" / "assets" / "main_whisper.txt")
 
 
-def stroke():
+def main_sample():
     x = load(str(SAMPLE))
     if not TRANSCRIPT.exists():
-        r = check(x, None, "base.en")
+        r = check(x, None, MODEL)
         TRANSCRIPT.write_text(r["transcript"])
     text = TRANSCRIPT.read_text().strip()
     r = check(x, text)
@@ -87,12 +88,11 @@ def dots():
 
 def main():
     (ROOT / "video" / "assets").mkdir(exist_ok=True)
-    x, text, s = stroke()
-    # start the lattice at "then", two words before the invented "I don't know."
-    toks = tokenize(text)
-    first = max(i for i, w in enumerate(toks) if w.lower().startswith("then"))
+    x, text, s = main_sample()
+    # start the lattice three words before the first invented one
+    first = next(i for i, w in enumerate(s["words"]) if w["v"] == "unheard") - 3
     lat = lattice(x, text, first, seconds_after=3.0)
-    data = {"stroke": s, "lattice": lat, "dots": dots()}
+    data = {"main": s, "lattice": lat, "dots": dots()}
     (ROOT / "video" / "assets" / "data.js").write_text("export default " + json.dumps(data) + "\n")
     print("transcript:", text)
     print("lattice rows:", "".join(r["ch"] for r in lat["rows"]), "frames:", len(lat["path"]))

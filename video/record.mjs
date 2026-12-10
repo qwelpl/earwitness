@@ -39,15 +39,15 @@ async function open(browser, query, ready) {
 }
 
 const clips = {
-  // pick the stroke patient, hear the start of it, let Whisper transcribe
+  // pick the pharmacy call, hear the start of it, let Whisper transcribe
   transcribe: {
-    query: 'sample=stroke_patient.wav&model=base.en',
+    query: 'sample=child_dose.wav&model=tiny.en',
     async run(page) {
       await page.waitForTimeout(800)
-      await clickOn(page, '.sample[data-file="stroke_patient.wav"]', { ms: 900 })
+      await clickOn(page, '.sample[data-file="child_dose.wav"]', { ms: 900 })
       await page.waitForTimeout(500)
       await clickOn(page, '#preview')
-      await page.waitForTimeout(7000)
+      await page.waitForTimeout(2800)
       await clickOn(page, '#preview', { ms: 300 })
       await page.waitForTimeout(500)
       await clickOn(page, '#go', { ms: 900 })
@@ -63,7 +63,7 @@ const clips = {
 
   // check it: the struck passage, the silence behind it, a real word, the corrected text
   check: {
-    query: 'sample=stroke_patient.wav&model=base.en&run',
+    query: 'sample=child_dose.wav&model=tiny.en&run',
     ready: page => visible(page, 'stage'),
     async run(page) {
       await page.waitForTimeout(700)
@@ -84,8 +84,8 @@ const clips = {
       await page.waitForTimeout(3600)
       await pause(page)
       await zoomOut(page)
-      // a word the patient really said
-      const cup = await page.$$eval('.w', ws => ws.findIndex(w => w.textContent.startsWith('cup')))
+      // a word the pharmacist really said
+      const cup = await page.$$eval('.w', ws => ws.findIndex(w => w.textContent.startsWith('hours')))
       await clickOn(page, `.w[data-i="${cup}"]`, { ms: 900 })
       await page.waitForTimeout(400)
       const w = await box(page, `.w[data-i="${cup}"]`)

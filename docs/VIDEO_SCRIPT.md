@@ -1,3 +1,5 @@
+> The generated video (`video/`, narration in `docs/VOICEOVER.md`) now leads with the child's dose sample. This script is the older live-recording plan.
+
 # Demo video script (about 2 minutes)
 
 Check the FRONTIER//26 rules for a length limit before recording; this runs about 2:00 and can drop scene 5 to get to 1:30.

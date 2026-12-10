@@ -1,24 +1,24 @@
 [
  {
+  "file": "child_dose.wav",
+  "short": "Child's dose",
+  "model": "tiny.en",
+  "spoken": "Riverside Pharmacy, please hold. Thanks for waiting. Your son's ibuprofen is ready. How much do I give him? Five milliliters, every six hours. No more than four doses in a day.",
+  "note": "64 s pharmacy call, hold silence. Whisper tiny adds a dose: \"5 milliliters in a day.\""
+ },
+ {
+  "file": "morphine_order.wav",
+  "short": "Morphine order",
+  "model": "tiny.en",
+  "spoken": "Bed four is a seventy two year old man with chest pain. Get an ECG and a troponin. His pain is eight out of ten. Give morphine, four milligrams, IV.",
+  "note": "55 s ER verbal orders. Whisper tiny invents four more \"5 milligrams\" doses."
+ },
+ {
   "file": "stroke_patient.wav",
   "short": "Stroke patient",
   "model": "base.en",
   "spoken": "Can you tell me what happened this morning? I woke up and my, my hand. It wouldn't hold the cup. Which hand was it? The right one. And my words. They wouldn't come out. How long did that last? Maybe ten minutes. Then it was better.",
   "note": "1 min, halting speech. Whisper base puts \"I don't know.\" in the patient's mouth."
- },
- {
-  "file": "nurse_voicemail.wav",
-  "short": "Nurse's voicemail",
-  "model": "small.en",
-  "spoken": "Hi, this is Karen, the nurse from Doctor Patel's office, calling for James. Your blood test results came back and they look normal. Doctor Patel wants you to keep taking the same dose of warfarin. Please do not take any extra tablets. If you have any questions, call us back on the clinic number. Bye now.",
-  "note": "72 s, hold music in the gaps. Whisper small repeats the dosing instruction."
- },
- {
-  "file": "emergency_call.wav",
-  "short": "911 call",
-  "model": "tiny.en",
-  "spoken": "Nine one one, what is the address of your emergency? Twenty two Willow Lane. My father collapsed in the kitchen. Is he awake? Is he breathing? He's breathing. He's not answering me. Okay. Help is on the way. Don't give him anything to eat or drink. He takes pills for his heart. I don't know which ones. That's fine. Stay with him and tell me if anything changes.",
-  "note": "1 min, mains hum. Whisper tiny repeats the dispatcher's opening line."
  },
  {
   "file": "reader_pauses.wav",

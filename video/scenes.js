@@ -37,9 +37,9 @@ function canvas(left, top, w, h) {
   return { c, g, w, h }
 }
 
-// the stroke patient's waveform: dark where someone is talking, pale where not
+// the main sample's waveform: dark where someone is talking, pale where not
 function drawWave({ g, w, h }, upto, { band = 0, playhead = null } = {}) {
-  const s = data.stroke
+  const s = data.main
   g.clearRect(0, 0, w, h)
   const x = t => (t / s.duration) * w
   if (band > 0) {
@@ -81,43 +81,48 @@ scenes.title = {
   },
   render(t) {
     show(this.name, t, 0.2)
-    drawWave(this.wave, data.stroke.duration * span(t, 0.5, 2.6))
+    drawWave(this.wave, data.main.duration * span(t, 0.5, 2.6))
     show(this.sub, t, 1.4)
     show(this.event, t, 2)
   },
 }
 
-// scene time -> clip time: [scene from, scene to, clip from, clip to]
-const PLAY = [[11, 18.4, 0, 7.4], [18.4, 20.4, 7.4, 44.2], [20.4, 31.2, 44.2, 55]]
+// scene time -> clip time: [scene from, scene to, clip from, clip to]. Stretches where
+// both spans match play in real time; the rest fast-forwards through hold silence.
+const PLAY = [[11, 13.4, 0, 2.4], [13.4, 15.4, 2.4, 16.9], [15.4, 29.5, 16.9, 31], [29.5, 31, 31, 41.8], [31, 37, 41.8, 47.8]]
 const clipAt = t => {
   if (t <= PLAY[0][0]) return 0
   for (const [a, b, c, d] of PLAY) if (t <= b) return c + (d - c) * ((t - a) / (b - a))
   return PLAY[PLAY.length - 1][3]
 }
+const skipping = t => PLAY.find(([a, b, c, d]) => t > a && t <= b && d - c > (b - a) * 1.5)
 const mmss = x => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`
+// Whisper's invented words appear in the silence, a moment after the pharmacist stops
+const INVENTED_AT = 45
 
 scenes.problem = {
-  duration: 46,
+  duration: 52,
   // the stretches that play in real time, for the stitch step to lay under the video
   audio: [
-    { at: 11, src: 'stroke_patient.wav', from: 0, dur: 7.4 },
-    { at: 20.4, src: 'stroke_patient.wav', from: 44.2, dur: 10.8 },
+    { at: 11, src: 'child_dose.wav', from: 0, dur: 2.4 },
+    { at: 15.4, src: 'child_dose.wav', from: 16.9, dur: 14.1 },
+    { at: 31, src: 'child_dose.wav', from: 41.8, dur: 6 },
   ],
   setup() {
     this.h1 = el(`<div class="head" style="font-size:76px">AI writes down<br>what people say.</div>`, 'left:110px;top:150px')
-    const uses = ["Doctor's visits", 'Emergency calls', 'Police interviews', 'Voicemails']
+    const uses = ["Doctor's visits", 'Emergency calls', 'Pharmacy calls', 'Voicemails']
     this.uses = uses.map((u, i) => el(`<div style="font:500 38px var(--serif)">${u}</div>`, `left:900px;top:${170 + i * 80}px`))
     this.whisper = el(`<div class="sub" style="font-size:30px">Much of it runs on OpenAI's <b style="color:var(--ink)">Whisper</b>.</div>`, 'left:112px;top:540px')
 
-    this.h2 = el(`<div class="head" style="font-size:46px">A patient describes stroke symptoms.<br><span class="sub" style="font-size:26px">Whisper writes it down.</span></div>`, 'left:90px;top:56px')
-    this.h3 = el(`<div class="head" style="font-size:46px">It kept writing after the patient stopped.<br><span class="sub" style="font-size:26px">Nobody said "I don't know."</span></div>`, 'left:90px;top:56px')
+    this.h2 = el(`<div class="head" style="font-size:46px">A parent calls the pharmacy about their son's ibuprofen.<br><span class="sub" style="font-size:26px">Whisper writes the call down.</span></div>`, 'left:90px;top:56px')
+    this.h3 = el(`<div class="head" style="font-size:46px">Whisper wrote a dose nobody gave.<br><span class="sub" style="font-size:26px">The pharmacist said 5 ml every 6 hours. Nobody said "5 milliliters in a day."</span></div>`, 'left:90px;top:56px')
     this.box = el('', 'left:90px;top:200px;width:1420px;height:190px;background:#fff;border:1px solid var(--line);border-radius:10px')
     this.wave = canvas(110, 215, 1380, 160)
     this.clock = el('', 'left:1360px;top:160px;width:150px;text-align:right;font:600 20px var(--mono);color:var(--ink-2)')
-    this.ff = el('<div style="font:600 20px var(--sans);background:var(--ink);color:#fff;border-radius:99px;padding:6px 16px">skipping ahead 37 s</div>', 'left:690px;top:278px')
+    this.ff = el('<div style="font:600 20px var(--sans);background:var(--ink);color:#fff;border-radius:99px;padding:6px 16px"></div>', 'left:650px;top:278px')
     this.textCard = el('<p class="prose"></p>', 'left:90px;top:420px;width:1420px;padding:28px 36px;background:#fff;border:1px solid var(--line);border-radius:10px')
     const p = this.textCard.firstChild
-    this.spans = data.stroke.words.map((w, i) => {
+    this.spans = data.main.words.map((w, i) => {
       const s = document.createElement('span')
       s.textContent = w.w
       if (w.v === 'unheard') s.className = 'bad'
@@ -125,6 +130,7 @@ scenes.problem = {
       p.appendChild(s)
       return s
     })
+    this.honest = el(`<div class="small">Voices are synthetic. Whisper tiny's transcript is real and unedited.</div>`, 'left:92px;top:590px')
 
     this.stat1 = el(`<div class="big">1.4%</div><p class="sub" style="font-size:30px;margin-top:18px;color:var(--ink)">of Whisper transcripts<br>contained text nobody said</p>`, 'left:110px;top:220px')
     this.stat2 = el(`<div class="big red">38%</div><p class="sub" style="font-size:30px;margin-top:18px;color:var(--ink)">of those inventions were harmful:<br>made-up violence, false associations,<br>false authority</p>`, 'left:800px;top:220px')
@@ -135,21 +141,23 @@ scenes.problem = {
     this.uses.forEach((u, i) => show(u, t, 1.2 + i * 0.5, 7))
     show(this.whisper, t, 3.8, 7)
 
-    const D = data.stroke.duration
+    const D = data.main.duration
     const head = clipAt(t)
-    show(this.h2, t, 7.6, 31.2)
-    show(this.h3, t, 31.6, 37.8)
-    for (const n of [this.box, this.textCard]) show(n, t, 7.8, 37.8, 16)
+    show(this.h2, t, 7.6, 37)
+    show(this.h3, t, 37.4, 43.6)
+    for (const n of [this.box, this.textCard, this.honest]) show(n, t, 7.8, 43.6, 16)
     this.wave.c.style.opacity = this.box.style.opacity
-    const strike = span(t, 31.8, 32.8)
-    drawWave(this.wave, t > 31.4 ? D : head, { band: strike, playhead: t < 31.4 ? head : null })
+    const strike = span(t, 37.6, 38.6)
+    drawWave(this.wave, t > 37.2 ? D : head, { band: strike, playhead: t < 37.2 ? head : null })
     this.clock.textContent = `${mmss(head)} / ${mmss(D)}`
-    this.clock.style.opacity = t < 31.4 ? this.box.style.opacity : 1 - span(t, 31.4, 31.9)
-    this.ff.style.opacity = span(t, 18.3, 18.6) * (1 - span(t, 20.2, 20.5))
-    data.stroke.words.forEach((w, i) => {
+    this.clock.style.opacity = t < 37.2 ? this.box.style.opacity : 1 - span(t, 37.2, 37.7)
+    const ff = skipping(t)
+    if (ff) this.ff.firstChild.textContent = `skipping ${Math.round(ff[3] - ff[2])} s of silence`
+    this.ff.style.opacity = PLAY.filter(([a, b, c, d]) => d - c > (b - a) * 1.5)
+      .reduce((k, [a, b]) => Math.max(k, span(t, a - 0.1, a + 0.2) * (1 - span(t, b - 0.2, b + 0.1))), 0)
+    data.main.words.forEach((w, i) => {
       const s = this.spans[i]
-      // Whisper's invented words land in the silence, a moment after the patient stops
-      s.style.opacity = head >= (w.v === 'unheard' ? 52 : w.a ?? 0) ? 1 : 0
+      s.style.opacity = head >= (w.v === 'unheard' ? INVENTED_AT : w.a ?? 0) ? 1 : 0
       if (w.v === 'unheard') {
         s.style.color = strike > 0.5 ? RED : INK
         s.style.background = `rgba(251,228,223,${strike})`
@@ -157,9 +165,9 @@ scenes.problem = {
       }
     })
 
-    show(this.stat1, t, 38.2)
-    show(this.stat2, t, 39.4)
-    show(this.src, t, 40.4)
+    show(this.stat1, t, 44)
+    show(this.stat2, t, 45.2)
+    show(this.src, t, 46.2)
   },
 }
 
@@ -186,7 +194,7 @@ scenes.how = {
     this.axis2 = el(`<div class="small" style="font-size:15px">${(L.t0 + this.F * L.frame).toFixed(1)} s</div>`, `left:${this.gx + this.gw - 50}px;top:${this.gy + this.gh + 10}px`)
     this.timeLab = el('<div class="small" style="font-size:15px">audio, 20 ms per column</div>', `left:${this.gx + this.gw / 2 - 90}px;top:${this.gy + this.gh + 10}px`)
 
-    const words = data.stroke.words
+    const words = data.main.words
     this.bad = new Set(Object.keys(L.words).map(Number).filter(i => words[i].v === 'unheard'))
     this.letters = L.rows.map((r, i) => el(r.ch, `left:${this.gx - 32}px;top:${this.gy + i * this.ch + this.ch / 2 - 10}px`))
     this.letters.forEach(n => (n.className = 'abs rowlab'))
@@ -199,7 +207,7 @@ scenes.how = {
       n.dataset.w = wi
       return n
     })
-    this.note = el(`<div style="font:600 22px var(--sans);color:var(--red);width:330px;line-height:1.35">No sound matches these letters. The aligner skips them.</div>`, `left:${this.gx + this.gw - 360}px;top:${this.gy + this.gh * 0.38}px`)
+    this.note = el(`<div style="font:600 22px var(--sans);color:var(--red);width:330px;line-height:1.35">No sound matches these letters. The aligner skips them.</div>`, `left:${this.gx + this.gw * 0.3}px;top:${this.gy + this.gh * 0.72}px`)
   },
   render(t) {
     const L = data.lattice

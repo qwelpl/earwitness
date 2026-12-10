@@ -123,6 +123,61 @@ SCENARIOS = {
             (NURSE, "It'll be ready after four o'clock.", (8, 12)),
         ],
     },
+    # Whisper tends to repeat the line before a long pause. These put dosing
+    # instructions right before the pauses, where a repeat changes the order.
+    "er_orders": {
+        "title": "ER doctor giving verbal orders",
+        "gap": ["room", "hum", "silence"],
+        "turns": [
+            (PT2, "Bed four is a seventy two year old man with chest pain.", (2, 3)),
+            (PT2, "Give aspirin, three hundred milligrams, by mouth.", (5, 9)),
+            (PT2, "Give morphine, four milligrams, IV.", (7, 12)),
+            (PT2, "Get an ECG and a troponin.", (3, 5)),
+            (PT2, "Give another four milligrams of morphine if his pain is still above six.", (8, 13)),
+        ],
+    },
+    "insulin_voicemail": {
+        "title": "Clinic voicemail about insulin",
+        "gap": ["silence", "music", "room"],
+        "turns": [
+            (NURSE, "Hi Maria, this is Karen from the diabetes clinic.", (2, 4)),
+            (NURSE, "Your sugars have been running high in the evenings.", (3, 5)),
+            (NURSE, "Doctor Patel wants you to increase your night time insulin by four units.", (6, 10)),
+            (NURSE, "Start that tonight.", (4, 7)),
+            (NURSE, "If your sugar goes below seventy, eat something and call us.", (8, 13)),
+        ],
+    },
+    "child_dose_call": {
+        "title": "Pharmacist on the phone about a child's dose",
+        "gap": ["music", "silence"],
+        "turns": [
+            (NURSE, "Riverside Pharmacy, please hold.", (7, 11)),
+            (NURSE, "Thanks for waiting. Your son's ibuprofen is ready.", (2, 3)),
+            (CALLER, "How much do I give him?", (2, 3)),
+            (NURSE, "Five milliliters, every six hours.", (6, 10)),
+            (NURSE, "No more than four doses in a day.", (8, 13)),
+        ],
+    },
+    # the dose order is the last thing said, where Whisper most often repeats
+    "morphine_order": {
+        "title": "ER doctor ordering morphine",
+        "gap": ["room", "hum", "silence"],
+        "turns": [
+            (PT2, "Bed four is a seventy two year old man with chest pain.", (2, 3)),
+            (PT2, "Get an ECG and a troponin.", (5, 9)),
+            (PT2, "His pain is eight out of ten.", (4, 7)),
+            (PT2, "Give morphine, four milligrams, IV.", (9, 14)),
+        ],
+    },
+    "insulin_order": {
+        "title": "Doctor ordering insulin on the ward",
+        "gap": ["room", "silence"],
+        "turns": [
+            (DOC, "Mister Lewis in room twelve, his sugar is three hundred and ten.", (2, 3)),
+            (DOC, "He hasn't eaten since lunch.", (4, 7)),
+            (DOC, "Give ten units of rapid acting insulin now.", (9, 14)),
+        ],
+    },
 }
 
 
