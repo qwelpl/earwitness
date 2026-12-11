@@ -327,7 +327,7 @@ scenes.problem = {
     this.silent = splitWords(el(`<div class="head" style="font-size:40px">The pharmacist has stopped talking. <span class="red">Whisper hasn't.</span></div>`, 'left:92px;top:640px'))
 
     this.stat1 = el(`<div class="big">1.4%</div><p class="sub" style="font-size:30px;margin-top:18px;color:var(--ink)">of Whisper transcripts<br>contained text nobody said</p>`, 'left:110px;top:220px')
-    this.stat2 = el(`<div class="big red">38%</div><p class="sub" style="font-size:30px;margin-top:18px;color:var(--ink)">of those hallucinations were harmful:<br>made-up violence, false associations,<br>false authority</p>`, 'left:800px;top:220px')
+    this.stat2 = el(`<div class="big red">38%</div><p class="sub" style="font-size:30px;margin-top:18px;color:var(--ink)">of those hallucinations<br>were harmful</p>`, 'left:800px;top:220px')
     this.src = el(`<div class="small">Koenecke et al., "Careless Whisper: Speech-to-Text Hallucination Harms", ACM FAccT 2024</div>`, 'left:112px;top:720px')
   },
   focus() {
@@ -450,37 +450,42 @@ scenes.landscape = {
   duration: 19,
   setup() {
     this.h = splitWords(el(`<div class="head" style="font-size:58px">Why isn't this solved already?</div>`, 'left:110px;top:70px'))
-    const cards = [
-      ['Cut the silence first', 'Voice detection before transcribing, as in WhisperX.', 'Prevents some hallucinations. Can\'t check a transcript you already have.'],
-      ['Retrain or steer Whisper', 'Fine-tuning and probing the model\'s insides. Active research.', 'Fixes one model in a lab, not the transcript in front of you.'],
-      ['Trust the confidence score', 'Whisper rates its own words.', 'The score comes from the same model that invented the words.'],
-      ['Standard forced alignment', 'Line the transcript up with the audio.', 'Has to place every word somewhere. Caught 21% of invented words in my test.'],
-      ['Someone re-listens', 'A person checks the whole recording.', 'Works, but takes as long as the recording, every time.'],
+    this.lab = el(`<div class="label">What people try today, and the catch</div>`, 'left:112px;top:170px')
+    const rows = [
+      ['Cut silence before transcribing', "Can't check a transcript you already have"],
+      ['Retrain Whisper', "Still research. Doesn't check your transcript"],
+      ["Trust Whisper's own confidence", 'Same model that made the mistake'],
+      ['Standard alignment tools', 'Missed 79% of hallucinated words in my test'],
+      ['Have a person re-listen', 'Takes as long as the recording, every time'],
     ]
-    this.cards = cards.map(([h, what, gap], i) => el(`
-      <div style="font:600 28px/1.2 var(--serif)">${h}</div>
-      <p class="small" style="font-size:17px;margin-top:8px">${what}</p>
-      <p style="font:500 18px/1.4 var(--sans);margin-top:12px;color:var(--red)">${gap}</p>`,
-      `left:${110 + (i % 3) * 470}px;top:${190 + Math.floor(i / 3) * 250}px;width:440px;height:220px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:10px`))
+    this.rows = rows.map(([name, catchLine], i) => {
+      const r = el(`
+        <div style="position:absolute;left:0;top:0;width:560px;font:500 30px/1.2 var(--serif)">${name}</div>
+        <div class="catch" style="position:absolute;left:600px;top:2px;width:780px;font:500 27px/1.2 var(--sans);color:var(--red)"><span style="font-weight:700;margin-right:14px">&times;</span>${catchLine}</div>`,
+        `left:112px;top:${215 + i * 74}px;width:1400px;height:60px;border-bottom:1px solid var(--line)`)
+      return r
+    })
     this.ours = el(`
-      <div style="font:700 30px/1.2 var(--serif)">Earwitness</div>
-      <p style="font:500 18px/1.45 var(--sans);margin-top:10px;color:#e9e6de">Checks a finished transcript, from Whisper or any other service, against its own audio, word by word, with a second model and an aligner allowed to skip. Every flagged word comes with the silence you can play.</p>`,
-      'left:1050px;top:440px;width:440px;height:220px;padding:24px;background:var(--ink);color:#fff;border-radius:10px')
-    this.foot = el(`<div class="small" style="font-size:15px">I searched papers, GitHub and vendor docs in December 2026. Detecting these hallucinations is active research (decoder probing, confidence classifiers, steering); I found no product that checks a finished transcript against its audio.</div>`, 'left:112px;top:720px;width:1380px')
+      <div style="font:700 34px/1.2 var(--serif)">Earwitness</div>
+      <p style="font:500 26px/1.4 var(--sans);margin-top:10px;color:#ecebe6">Checks any finished transcript against its own audio, and points to the exact words nobody said.</p>`,
+      'left:110px;top:610px;width:1380px;padding:26px 32px;background:var(--ink);color:#fff;border-radius:12px')
+    this.foot = el(`<div class="small" style="font-size:15px">From a search of papers, GitHub and products, December 2026.</div>`, 'left:112px;top:800px')
   },
   render(t) {
     camera(t, drift(t, 19, 0.03))
     words(this.h, t, 0.2)
-    this.cards.forEach((c, i) => {
-      show(c, t, 1 + i * 1.5)
-      // the gap line lands a beat after its card
-      const gap = c.lastElementChild
-      const k = span(t, 1.7 + i * 1.5, 2.3 + i * 1.5)
-      gap.style.opacity = k
-      gap.style.transform = `translateX(${(1 - k) * -16}px)`
+    show(this.lab, t, 0.8)
+    const dim = span(t, 9.4, 10.2)
+    this.rows.forEach((r, i) => {
+      show(r, t, 1.2 + i * 1.4, 1e9, 16)
+      r.style.opacity = +r.style.opacity * (1 - 0.45 * dim)
+      const c = r.querySelector('.catch')
+      const k = span(t, 1.8 + i * 1.4, 2.3 + i * 1.4)
+      c.style.opacity = k
+      c.style.transform = `translateX(${(1 - k) * -18}px)`
     })
-    show(this.ours, t, 9.6)
-    this.ours.style.transform += ` scale(${0.94 + 0.06 * pop(t, 9.6, 0.8)})`
+    show(this.ours, t, 9.6, 1e9, 30)
+    this.ours.style.transform += ` scale(${0.96 + 0.04 * pop(t, 9.6, 0.8)})`
     show(this.foot, t, 11)
   },
 }
