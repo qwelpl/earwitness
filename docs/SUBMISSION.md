@@ -84,6 +84,18 @@ We also tested standard forced alignment, without our skip edges, on continuous 
 
 Standard alignment spreads the invented words over the real speech around them and calls them heard. Letting the aligner leave a word out is what makes the difference.
 
+## What already exists
+
+We searched papers, GitHub and vendor documentation in December 2026. Whisper's inventions are an active research topic, but what's out there either works before the transcript exists or asks the same model to vouch for itself:
+
+- **Cutting silence before transcribing** (voice detection, as in WhisperX) prevents some inventions. It can't check a transcript you already have, and research on non-speech hallucinations reports it doesn't remove them all.
+- **Retraining or steering Whisper** (fine-tuning, steering its internal states, probing its decoder) reduces the rate in research settings. It changes one model; it doesn't tell you which lines of a given transcript to distrust.
+- **Confidence-based classifiers** score Whisper's words with Whisper's own probabilities and timestamps. As our timestamp comparison above shows, the writer's own evidence isn't independent.
+- **Re-transcribing and comparing**, as the Careless Whisper authors did, needs the original model and several runs, and invented text sometimes repeats.
+- **A person re-listening** works, but takes as long as the recording every time.
+
+We found no product that takes a finished transcript, from any service, and marks the words with no sound behind them, with the stretch of audio you can play to confirm it. Earwitness does that with a second, independent speech model and an aligner that's allowed to skip.
+
 ## Challenges
 
 - **Forced alignment lies politely.** Our first version used plain forced alignment, which shoved real words out of place to make room for invented ones. Getting skip costs that keep real words placed but let invented ones go took many rounds of tuning.

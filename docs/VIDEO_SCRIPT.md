@@ -1,4 +1,4 @@
-> The generated video (`video/`, narration in `docs/VOICEOVER.md`) now leads with the child's dose sample. This script is the older live-recording plan.
+> The generated video (`node video/record.mjs`, output in `video/out/earwitness-demo.mp4`) needs no narration: captions explain each step and `video/music.py` writes an original score under it. It leads with the child's dose sample. This script is the older live-recording plan.
 
 # Demo video script (about 2 minutes)
 

@@ -1,11 +1,11 @@
 // Builds the demo video: animated scenes, recordings of the app, then one file.
 // Needs the app running on :8731 (python -m uvicorn earwitness.server:app --port 8731).
 // Usage: node video/record.mjs [step or part ...]
-//   steps: scenes clips stitch guide (default: all); a part name runs just that part
+//   steps: scenes clips stitch (default: all), guide (narration script, on request); a part name runs just that part
 import { writeFileSync, readFileSync, existsSync, mkdirSync } from 'node:fs'
 import { execFileSync, spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
-import { launch, newPage, CURSOR, AUDIO_LOG, pointAt, clickOn, zoomTo, zoomOut, recordLive, encoder, BASE, FPS } from './browser.mjs'
+import { launch, newPage, CURSOR, CAPTION, AUDIO_LOG, say, clickOn, zoomTo, zoomOut, recordLive, encoder, BASE, FPS } from './browser.mjs'
 
 const dir = fileURLToPath(new URL('.', import.meta.url))
 const root = dir + '../'
@@ -18,24 +18,35 @@ const only = names => {
   return picked.length ? picked : names
 }
 
-const ORDER = ['title', 'problem', 'transcribe', 'check', 'how', 'versus', 'results', 'real', 'end']
-const SCENES = ['title', 'problem', 'how', 'versus', 'results', 'end']
+const ORDER = ['cold', 'title', 'problem', 'stakes', 'landscape', 'transcribe', 'check', 'how', 'versus', 'results', 'real', 'end']
+const SCENES = ['cold', 'title', 'problem', 'stakes', 'landscape', 'how', 'versus', 'results', 'end']
 
 const box = (page, sel) => page.locator(sel).first().boundingBox()
 const visible = (page, id) => page.waitForSelector(`#${id}:not([hidden])`, { timeout: 120000 })
 const pause = page => page.evaluate(() => document.getElementById('audio').pause())
+const wait = (page, ms) => page.waitForTimeout(ms)
 
 async function open(browser, query, ready) {
   const page = await newPage(browser)
   await page.addInitScript(CURSOR)
+  await page.addInitScript(CAPTION)
   await page.addInitScript(AUDIO_LOG)
   await page.goto(`${BASE}/?${query}`)
   await page.waitForSelector('.sample')
   if (ready) await ready(page)
   await page.mouse.move(1100, 650)
   page._cursor = { x: 1100, y: 650 }
-  await page.waitForTimeout(600)
+  await wait(page, 600)
   return page
+}
+
+// zoom so that every box in `boxes` fits, with some room around them
+async function zoomAround(page, boxes, pad = 40, ms = 1100) {
+  const x0 = Math.min(...boxes.map(b => b.x)) - pad
+  const y0 = Math.min(...boxes.map(b => b.y)) - pad
+  const x1 = Math.max(...boxes.map(b => b.x + b.width)) + pad
+  const y1 = Math.max(...boxes.map(b => b.y + b.height)) + pad + 90 // leave the caption room
+  await zoomTo(page, { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }, ms)
 }
 
 const clips = {
@@ -43,76 +54,80 @@ const clips = {
   transcribe: {
     query: 'sample=child_dose.wav&model=tiny.en',
     async run(page) {
-      await page.waitForTimeout(800)
+      await say(page, 'This is the app. Here is that same pharmacy call.')
+      await wait(page, 900)
       await clickOn(page, '.sample[data-file="child_dose.wav"]', { ms: 900 })
-      await page.waitForTimeout(500)
+      await wait(page, 500)
       await clickOn(page, '#preview')
-      await page.waitForTimeout(2800)
+      await wait(page, 2800)
       await clickOn(page, '#preview', { ms: 300 })
-      await page.waitForTimeout(500)
+      await say(page, '<b>Step 1.</b> Whisper transcribes the recording.')
+      await wait(page, 700)
       await clickOn(page, '#go', { ms: 900 })
       await visible(page, 'stage')
-      await page.waitForTimeout(900)
-      const p = await box(page, '.plain')
-      await zoomTo(page, { x: p.x - 40, y: p.y - 110, w: p.width + 80, h: p.height + 220 }, 1300)
-      await page.waitForTimeout(5200)
+      await wait(page, 700)
+      await zoomAround(page, [await box(page, '.plain')], 60, 1300)
+      await say(page, 'A normal-looking transcript. Nothing marks the line nobody said.')
+      await wait(page, 5000)
+      await say(page)
       await zoomOut(page)
-      await page.waitForTimeout(400)
+      await wait(page, 300)
     },
   },
 
-  // check it: the struck passage, the silence behind it, a real word, the corrected text
+  // check it: the struck passage, the silence behind it, a real word, the drug name, the corrected text
   check: {
     query: 'sample=child_dose.wav&model=tiny.en&run',
     ready: page => visible(page, 'stage'),
     async run(page) {
-      await page.waitForTimeout(700)
+      await say(page, '<b>Step 2.</b> Earwitness checks every word against the audio.')
+      await wait(page, 1200)
       await clickOn(page, '#verify', { ms: 900 })
       await visible(page, 'report')
-      await page.waitForTimeout(700)
+      await wait(page, 600)
       const v = await box(page, '#verdict')
-      await zoomTo(page, { x: v.x - 30, y: v.y - 70, w: 1000, h: 330 }, 1200)
-      await page.waitForTimeout(2600)
+      await zoomTo(page, { x: v.x - 30, y: v.y - 70, w: 1000, h: 380 }, 1200)
+      await say(page, 'One passage has no sound behind it: the invented dose.')
+      await wait(page, 3000)
       await zoomOut(page)
-      await page.waitForTimeout(300)
+      await say(page, 'Play it, and you hear what is really there.')
+      await wait(page, 300)
       await clickOn(page, '.finding', { ms: 900 })
-      await page.waitForTimeout(400)
-      const f = await box(page, '.finding')
-      const pop = await box(page, '#pop')
-      const x0 = Math.min(f.x, pop.x) - 40, y0 = Math.min(f.y, pop.y) - 120
-      await zoomTo(page, { x: x0, y: y0, w: Math.max(f.x + f.width, pop.x + pop.width) - x0 + 40, h: Math.max(f.y + f.height, pop.y + pop.height) - y0 + 40 }, 1200)
-      await page.waitForTimeout(3600)
+      await wait(page, 400)
+      await zoomAround(page, [await box(page, '.finding'), await box(page, '#pop')], 40, 1200)
+      await say(page, 'Silence. Voice detected: <b>0%</b>. None of the letters match.')
+      await wait(page, 4200)
       await pause(page)
       await zoomOut(page)
       // a word the pharmacist really said
-      const cup = await page.$$eval('.w', ws => ws.findIndex(w => w.textContent.startsWith('hours')))
-      await clickOn(page, `.w[data-i="${cup}"]`, { ms: 900 })
-      await page.waitForTimeout(400)
-      const w = await box(page, `.w[data-i="${cup}"]`)
-      const pop2 = await box(page, '#pop')
-      await zoomTo(page, { x: w.x - 300, y: w.y - 120, w: 900, h: pop2.y + pop2.height - w.y + 160 }, 1100)
-      await page.waitForTimeout(2800)
+      const hours = await page.$$eval('.w', ws => ws.findIndex(w => w.textContent.startsWith('hours')))
+      await say(page, 'Compare a word the pharmacist really said.')
+      await clickOn(page, `.w[data-i="${hours}"]`, { ms: 900 })
+      await wait(page, 400)
+      await zoomAround(page, [await box(page, `.w[data-i="${hours}"]`), await box(page, '#pop')], 60, 1100)
+      await say(page, '"hours": voice <b>100%</b>, every letter heard.')
+      await wait(page, 3200)
       await pause(page)
       await zoomOut(page)
       // the misspelt medicine: speech is there, but "eye-guprofen" isn't a word
+      await say(page, 'It also catches the misspelt medicine.')
       await clickOn(page, '.finding.drug', { ms: 900 })
-      await page.waitForTimeout(400)
-      const d = await box(page, '.finding.drug')
+      await wait(page, 400)
       const di = await page.$eval('.finding.drug', b => b.dataset.i)
-      const dw = await box(page, `.w[data-i="${di}"]`)
-      const pop3 = await box(page, '#pop')
-      const x1 = Math.min(dw.x, pop3.x) - 40, y1 = Math.min(dw.y, d.y) - 60
-      await zoomTo(page, { x: x1, y: y1, w: Math.max(d.x + d.width, pop3.x + pop3.width) - x1 + 40, h: Math.max(d.y + d.height, pop3.y + pop3.height) - y1 + 40 }, 1100)
-      await page.waitForTimeout(3800)
+      await zoomAround(page, [await box(page, '.finding.drug'), await box(page, `.w[data-i="${di}"]`), await box(page, '#pop')], 40, 1100)
+      await say(page, '"eye-guprofen" isn\'t a word. <b>Ibuprofen</b> fits the sound better.')
+      await wait(page, 4200)
       await pause(page)
       await zoomOut(page)
+      await say(page, 'The corrected view.')
       await clickOn(page, '[data-view="clean"]', { ms: 800 })
-      await page.waitForTimeout(500)
-      const c = await box(page, '#clean')
-      await zoomTo(page, { x: c.x - 30, y: c.y - 30, w: c.width + 60, h: c.height + 60 }, 1100)
-      await page.waitForTimeout(3400)
+      await wait(page, 500)
+      await zoomAround(page, [await box(page, '#clean')], 40, 1100)
+      await say(page, 'Invented dose removed. Medicine name fixed.')
+      await wait(page, 3800)
+      await say(page)
       await zoomOut(page)
-      await page.waitForTimeout(300)
+      await wait(page, 300)
     },
   },
 
@@ -120,31 +135,32 @@ const clips = {
   real: {
     query: 'sample=reader_pauses.wav&model=tiny.en',
     async run(page) {
-      await page.waitForTimeout(600)
+      await say(page, 'Not just synthetic voices. This is a real person reading (LibriSpeech).')
+      await wait(page, 800)
       await clickOn(page, '.sample[data-file="reader_pauses.wav"]', { ms: 800 })
       await clickOn(page, '#preview', { ms: 500 })
-      await page.waitForTimeout(4200)
+      await wait(page, 4200)
       await clickOn(page, '#preview', { ms: 300 })
       await clickOn(page, '#go', { ms: 800 })
       await visible(page, 'stage')
-      await page.waitForTimeout(400)
-      const p = await box(page, '.plain')
-      await zoomTo(page, { x: p.x - 40, y: p.y - 80, w: p.width + 80, h: p.height + 160 }, 1000)
-      await page.waitForTimeout(2600)
+      await wait(page, 400)
+      await zoomAround(page, [await box(page, '.plain')], 60, 1000)
+      await say(page, 'Whisper tiny ends with "Thank you very much." The reader never said it.')
+      await wait(page, 3600)
       await zoomOut(page, 800)
+      await say(page)
       await clickOn(page, '#verify', { ms: 800 })
       await visible(page, 'report')
-      await page.waitForTimeout(700)
+      await wait(page, 700)
       await clickOn(page, '.finding', { ms: 800 })
-      await page.waitForTimeout(300)
-      const t = await box(page, '#prose')
-      const pop = await box(page, '#pop')
-      const x0 = t.x - 30, y0 = t.y - 60
-      await zoomTo(page, { x: x0, y: y0, w: Math.max(t.x + t.width, pop.x + pop.width) - x0 + 30, h: Math.max(t.y + t.height, pop.y + pop.height) - y0 + 30 }, 1100)
-      await page.waitForTimeout(3400)
+      await wait(page, 300)
+      await zoomAround(page, [await box(page, '#prose'), await box(page, '#pop')], 30, 1100)
+      await say(page, 'Struck. Voice detected there: <b>0%</b>.')
+      await wait(page, 3600)
       await pause(page)
+      await say(page)
       await zoomOut(page)
-      await page.waitForTimeout(400)
+      await wait(page, 400)
     },
   },
 }
@@ -202,6 +218,7 @@ const probe = f => +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'fo
 
 if (want('stitch')) {
   const X = 0.4
+  const MUSIC_GAIN = 0.7
   const parts = ORDER.map(n => ({ name: n, file: out + n + '.mp4', dur: probe(out + n + '.mp4') }))
   const args = ['-y', '-loglevel', 'error']
   for (const p of parts) args.push('-i', p.file)
@@ -228,30 +245,37 @@ if (want('stitch')) {
       segs.push({ file, from: a.from, dur: a.dur, at: starts[i] + a.at })
     }
   })
+  // the score is written to fit, so it needs to know where everything lands
+  const timing = parts.map((p, i) => ({ part: p.name, start: +starts[i].toFixed(2), end: +(starts[i] + p.dur).toFixed(2) }))
+  writeFileSync(out + 'timing.json', JSON.stringify(timing, null, 2))
+  writeFileSync(out + 'segs.json', JSON.stringify(segs, null, 2))
+  execFileSync('python3', [dir + 'music.py'], { stdio: 'inherit' })
   let n = parts.length
   for (const s of segs) args.push('-i', s.file)
+  args.push('-i', out + 'music.wav')
+  const music = n + segs.length
   if (segs.length) {
     segs.forEach((s, j) => {
       const ms = Math.round(s.at * 1000)
       filter += `[${n + j}:a]atrim=start=${s.from.toFixed(3)}:duration=${s.dur.toFixed(3)},asetpts=PTS-STARTPTS,` +
         `aresample=48000,afade=t=in:d=0.05,afade=t=out:st=${Math.max(0, s.dur - 0.08).toFixed(3)}:d=0.08,adelay=${ms}|${ms}[a${j}];`
     })
-    filter += segs.map((_, j) => `[a${j}]`).join('') + `amix=inputs=${segs.length}:normalize=0,apad,atrim=0:${total.toFixed(3)},volume=1.6,alimiter=limit=0.89:level=false[a]`
+    filter += segs.map((_, j) => `[a${j}]`).join('') + `amix=inputs=${segs.length}:normalize=0,apad,atrim=0:${total.toFixed(3)},volume=1.6,aformat=channel_layouts=stereo[app];`
   } else {
-    filter += `anullsrc=r=48000:cl=mono,atrim=0:${total.toFixed(3)}[a]`
+    filter += `anullsrc=r=48000:cl=stereo,atrim=0:${total.toFixed(3)}[app];`
   }
+  filter += `[${music}:a]volume=${MUSIC_GAIN}[m];[app][m]amix=inputs=2:normalize=0,alimiter=limit=0.89:level=false[a]`
   args.push('-filter_complex', filter, '-map', '[v]', '-map', '[a]',
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-pix_fmt', 'yuv420p',
     '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
     '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', out + 'earwitness-demo.mp4')
   execFileSync('ffmpeg', args, { stdio: 'inherit' })
-  const timing = parts.map((p, i) => ({ part: p.name, start: +starts[i].toFixed(2), end: +(starts[i] + p.dur).toFixed(2) }))
-  writeFileSync(out + 'timing.json', JSON.stringify(timing, null, 2))
   console.log(timing.map(p => `${p.part.padEnd(11)} ${p.start.toFixed(1).padStart(6)} - ${p.end.toFixed(1)}`).join('\n'))
   console.log('total', probe(out + 'earwitness-demo.mp4').toFixed(1), 's')
 }
 
-if (want('guide')) {
+// only on request: the video is captioned and needs no narration
+if (steps.includes('guide')) {
   // voiceover script, captions, and a practice copy of the video with the lines on screen
   const { lines } = await import('./voiceover.mjs')
   const timing = JSON.parse(readFileSync(out + 'timing.json', 'utf8'))

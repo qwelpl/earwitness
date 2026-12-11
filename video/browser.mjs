@@ -42,6 +42,26 @@ addEventListener('DOMContentLoaded', () => {
   }, true)
 })`
 
+// On-screen captions in place of narration. The bar hangs off <html>, outside the
+// body, so the zoom (a transform on the body) doesn't move or scale it.
+export const CAPTION = `
+addEventListener('DOMContentLoaded', () => {
+  const c = document.createElement('div')
+  c.id = 'video-caption'
+  c.style.cssText = 'position:fixed;left:50%;bottom:44px;z-index:99998;max-width:1180px;padding:16px 28px;border-radius:12px;' +
+    'background:rgba(27,26,24,.93);color:#fff;font:500 27px/1.35 "Public Sans",Arial,sans-serif;text-align:center;' +
+    'box-shadow:0 10px 30px rgba(0,0,0,.18);opacity:0;transform:translate(-50%,16px);transition:opacity .35s,transform .35s;pointer-events:none'
+  document.documentElement.appendChild(c)
+  window.__say = text => {
+    if (!text) { c.style.opacity = 0; c.style.transform = 'translate(-50%,16px)'; return }
+    c.style.opacity = 0
+    c.style.transform = 'translate(-50%,10px)'
+    setTimeout(() => { c.innerHTML = text; c.style.opacity = 1; c.style.transform = 'translate(-50%,0)' }, c.innerHTML ? 180 : 0)
+  }
+})`
+
+export const say = (page, text = '') => page.evaluate(t => window.__say(t), text)
+
 // Headless playback is muted, so note what the page plays and when; the
 // stitch step lays the same stretch of the sample file under the video.
 export const AUDIO_LOG = `
