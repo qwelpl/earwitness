@@ -1,6 +1,6 @@
 # Voiceover script
 
-`video/out/earwitness-demo.mp4` (3:28.7) has the app's own audio (the patient, the silence) but no narration. Read each line when its time comes up. `video/out/earwitness-demo-guide.mp4` is the same video with these lines as captions, so you can read along while you record.
+`video/out/earwitness-demo.mp4` (3:34.6) has the app's own audio (the patient, the silence) but no narration. Read each line when its time comes up. `video/out/earwitness-demo-guide.mp4` is the same video with these lines as captions, so you can read along while you record.
 
 | Time | On screen | Say |
 |---|---|---|
@@ -14,25 +14,26 @@
 | 1:03.7 to 1:06.1 | Whisper transcribes | First, Whisper transcribes it. |
 | 1:06.9 to 1:12.5 | Zoom on Whisper's transcript | It reads like a normal transcript. Nothing marks the line nobody said. |
 | 1:15.1 to 1:18.4 | Click "Check it against the audio" | Now Earwitness checks it against the audio. |
-| 1:23.1 to 1:27.3 | One passage has no sound behind it | One passage has no sound behind it: the invented dose. |
-| 1:27.9 to 1:29.8 | Click the flagged passage | Here's what's behind it. |
-| 1:32.1 to 1:35.3 | Word card: voice 0%, silence plays | Silence. No voice, and none of the letters match. |
-| 1:38.5 to 1:42.3 | A real word, "hours" | A word the pharmacist really said: voice detected, letters heard. |
-| 1:43.5 to 1:48.3 | Corrected view | The corrected view takes the invented dose out. |
-| 1:50.7 to 1:58.5 | Letter probabilities fill in | How does it work? A second speech model listens to the audio on its own, letter by letter, fifty times a second. |
-| 1:59.3 to 2:05.3 | The blue path walks the letters | Then an alignment algorithm we wrote from scratch walks the transcript's letters across the sound. |
-| 2:05.9 to 2:13.5 | Red dashed skip over the invented dose | When it reaches 'five milliliters in a day', there's nothing to match. So instead of forcing it onto silence, it skips it. |
-| 2:13.9 to 2:16.7 | Skipped words struck | Skipped words get struck. |
-| 2:17.0 to 2:23.3 | 51 vs 17 false flags | Why not use Whisper's own timestamps? We tested that. It wrongly flags three times as many real words. |
-| 2:23.9 to 2:30.1 | 21% vs 97% | And standard alignment, which must place every word, catches 21 percent of invented words. Ours catches 97. |
-| 2:33.7 to 2:38.3 | 360 dots appear | We measured it on 360 Whisper transcripts of real people, with pauses. |
-| 2:38.9 to 2:42.9 | 28 dots turn red | Whisper invented text in 28 of them. |
-| 2:43.7 to 2:46.9 | All 28 circled | Earwitness flagged all 28. |
-| 2:47.5 to 2:55.3 | 90%, 4 of 19,118 | It struck 90 percent of the invented words, and wrongly struck only 4 of more than 19,000 real ones. |
-| 2:56.0 to 2:58.2 | Real reader sample | This one's a real reader. |
-| 3:05.8 to 3:09.8 | Whisper tiny's transcript, zoomed | Whisper adds 'Thank you very much.' The reader never said it. |
-| 3:15.2 to 3:19.8 | Struck, voice 0% | Earwitness strikes it. Nobody is talking there. |
-| 3:21.0 to 3:23.9 | End card | Whisper tells you what was said. |
-| 3:24.1 to 3:27.3 | End card | Earwitness tells you what wasn't. |
+| 1:21.0 to 1:25.2 | One passage has no sound behind it | One passage has no sound behind it: the invented dose. |
+| 1:25.8 to 1:27.7 | Click the flagged passage | Here's what's behind it. |
+| 1:30.0 to 1:33.2 | Word card: voice 0%, silence plays | Silence. No voice, and none of the letters match. |
+| 1:36.6 to 1:40.4 | A real word, "hours" | A word the pharmacist really said: voice detected, letters heard. |
+| 1:43.8 to 1:48.0 | "eye-guprofen" is probably ibuprofen | And 'eye-guprofen' isn't a word. Ibuprofen fits the sound better. |
+| 1:49.8 to 1:54.8 | Corrected view | The corrected view drops the invented dose and fixes the medicine name. |
+| 1:56.6 to 2:04.4 | Letter probabilities fill in | How does it work? A second speech model listens to the audio on its own, letter by letter, fifty times a second. |
+| 2:05.2 to 2:11.2 | The blue path walks the letters | Then an alignment algorithm we wrote from scratch walks the transcript's letters across the sound. |
+| 2:11.8 to 2:19.4 | Red dashed skip over the invented dose | When it reaches 'five milliliters in a day', there's nothing to match. So instead of forcing it onto silence, it skips it. |
+| 2:19.8 to 2:22.6 | Skipped words struck | Skipped words get struck. |
+| 2:22.9 to 2:29.2 | 51 vs 17 false flags | Why not use Whisper's own timestamps? We tested that. It wrongly flags three times as many real words. |
+| 2:29.8 to 2:36.0 | 21% vs 97% | And standard alignment, which must place every word, catches 21 percent of invented words. Ours catches 97. |
+| 2:39.5 to 2:44.1 | 360 dots appear | We measured it on 360 Whisper transcripts of real people, with pauses. |
+| 2:44.7 to 2:48.7 | 28 dots turn red | Whisper invented text in 28 of them. |
+| 2:49.5 to 2:52.7 | All 28 circled | Earwitness flagged all 28. |
+| 2:53.3 to 3:01.1 | 90%, 4 of 19,118 | It struck 90 percent of the invented words, and wrongly struck only 4 of more than 19,000 real ones. |
+| 3:01.9 to 3:04.1 | Real reader sample | This one's a real reader. |
+| 3:11.7 to 3:15.7 | Whisper tiny's transcript, zoomed | Whisper adds 'Thank you very much.' The reader never said it. |
+| 3:21.1 to 3:25.7 | Struck, voice 0% | Earwitness strikes it. Nobody is talking there. |
+| 3:26.9 to 3:29.8 | End card | Whisper tells you what was said. |
+| 3:30.0 to 3:33.2 | End card | Earwitness tells you what wasn't. |
 
 Generated by `node video/record.mjs guide` from `video/voiceover.mjs`.

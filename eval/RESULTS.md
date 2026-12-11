@@ -75,7 +75,7 @@ What this says: when inventions sit in silence, almost any alignment finds them,
 
 `python eval/terms.py`
 
-A transcript word that is not English and looks like a drug name (`earwitness/drugs.txt`, 200 common generics) is rescored against the audio: Earwitness suggests the drug only if its spelling fits the same stretch of sound at least 3 nats better than the transcript's word.
+A transcript word that is not English and looks like a drug name (`earwitness/drugs.txt`, 197 common generics) is rescored against the audio: Earwitness suggests the drug only if its spelling fits the same stretch of sound at least 3 nats better than the transcript's word.
 
 - Child's dose sample: Whisper tiny writes "eye-guprofen". "IBUPROFEN" scores -24.2 over that audio, "EYEGUPROFEN" -36.4, the next closest drugs -68 or worse. Suggested: ibuprofen.
 - False alarms on LibriSpeech (no medicine names): 2,178 Whisper transcripts, 40,340 words. 106 words in 100 transcripts were close enough to a drug name to be rescored; 0 got a drug suggested.

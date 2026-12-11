@@ -18,6 +18,7 @@ Upload a recording (or record one in the browser). Whisper transcribes it, and y
 - A list of "what to check" gives each invented passage, its time, and what's actually there ("Nobody is talking there").
 - Click any word to hear its exact slice of audio and see the evidence: whether a voice was detected, what an independent speech model heard, and how well each letter matched.
 - A corrected view shows the transcript with the invented text removed.
+- Misspelt medicine names get caught too. Whisper tiny writes "eye-guprofen"; it isn't a word, and scoring "ibuprofen" against the same stretch of audio fits far better, so Earwitness suggests it. On 40,340 words of LibriSpeech it suggested a drug 0 times.
 
 It also works on transcripts from any other service: paste the text instead of using Whisper.
 

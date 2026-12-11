@@ -123,7 +123,8 @@ viewButtons.forEach((b) => {
     $("prose").hidden = clean;
     $("key").hidden = clean;
     $("clean").hidden = !clean;
-    $("viewHint").textContent = clean ? "Struck words removed" : "Click any word to hear it";
+    const fixed = clean && result?.words.some((w) => w.suggest);
+    $("viewHint").textContent = clean ? (fixed ? "Struck words removed, medicine names fixed" : "Struck words removed") : "Click any word to hear it";
     hidePop();
   };
 });
