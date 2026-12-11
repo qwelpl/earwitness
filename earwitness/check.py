@@ -5,6 +5,7 @@ import numpy as np
 from .align import score_words, FRAME_S
 from .audio import load, peaks, SR
 from .models import Acoustic, Vad
+from .terms import suggest
 from .text import tokenize
 
 # The character model spells badly ("eight" comes out as "AY"), so weak letters
@@ -145,6 +146,11 @@ def check(audio, transcript=None, model="base.en"):
         for k in ("support", "speech", "start", "end"):
             if w[k] is not None:
                 w[k] = round(w[k], 3)
+
+    suggest([w for w in words if w["verdict"] in ("heard", "unclear")], lp, ac.vocab, ac.blank)
+    for w in words:
+        if w.get("suggest"):
+            w["verdict"] = "unclear"
 
     found = claims(words)
     for c in found:
