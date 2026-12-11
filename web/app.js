@@ -26,7 +26,7 @@ async function loadSamples() {
     b.innerHTML = `<b>${esc(s.short)}</b><span>${esc(s.note)}</span>`;
     b.onclick = () => {
       pressSample(b);
-      pick({ sample: s.file, name: s.short, note: "suggested: Whisper " + s.model.replace(".en", "") }, "/samples/" + s.file);
+      pick({ sample: s.file, name: s.short }, "/samples/" + s.file);
       $("model").value = s.model;
     };
     box.appendChild(b);

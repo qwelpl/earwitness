@@ -49,6 +49,8 @@ We didn't want to rely on one hand-picked example, so we measured how often this
 
 Both reproduce every time through the app, and Earwitness caught every invented word in both and flagged no real words. The other ten repeated a dosing line, or put "For more information visit www.beadaholique.com" into an ER doctor's orders; Earwitness flagged all of them. The voices in these clips are synthetic (macOS voices); every transcript is real, unedited Whisper output.
 
+**A real consultation.** To check this isn't just synthetic voices, we took real GP consultations from PriMock57 (real clinicians, staff playing patients, CC BY 4.0) and added pauses between turns. In one, the patient says "I take the pill, Microgynon." once; after the doctor's next question Whisper writes "I take the pill micro-gion on a regular basis." again, into silence. It reproduces every time, and Earwitness flags the whole sentence. Real conversation is harder: it also flagged 3 single real words in that clip, which is why it says where to listen rather than deleting anything on its own.
+
 ## How we built it
 
 Everything that does the checking was written from scratch during the event. We used three pretrained models as building blocks and wrote the algorithm that connects them.
@@ -130,4 +132,4 @@ The hard part wasn't detecting silence. It was making sure the evidence for each
 
 python, onnxruntime, wav2vec2, silero-vad, faster-whisper, fastapi, pyav, javascript, html, css
 
-AI disclosure: Claude (Anthropic) was used as a coding assistant. LibriSpeech (CC BY 4.0) was used for test speech.
+AI disclosure: Claude (Anthropic) was used as a coding assistant. LibriSpeech and PriMock57 (both CC BY 4.0) were used for test speech.

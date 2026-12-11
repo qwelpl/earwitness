@@ -131,13 +131,13 @@ const clips = {
     },
   },
 
-  // a real human voice: Whisper signs off with "Thank you very much."
+  // real doctor and patient (PriMock57): Whisper writes the patient's answer a second time, into silence
   real: {
-    query: 'sample=reader_pauses.wav&model=tiny.en',
+    query: 'sample=clinic_history.wav&model=base.en',
     async run(page) {
-      await say(page, 'Not just synthetic voices. This is a real person reading (LibriSpeech).')
-      await wait(page, 800)
-      await clickOn(page, '.sample[data-file="reader_pauses.wav"]', { ms: 800 })
+      await say(page, 'Now a real doctor and patient: a recorded GP consultation (PriMock57), with pauses added.')
+      await wait(page, 900)
+      await clickOn(page, '.sample[data-file="clinic_history.wav"]', { ms: 800 })
       await clickOn(page, '#preview', { ms: 500 })
       await wait(page, 4200)
       await clickOn(page, '#preview', { ms: 300 })
@@ -145,21 +145,28 @@ const clips = {
       await visible(page, 'stage')
       await wait(page, 400)
       await zoomAround(page, [await box(page, '.plain')], 60, 1000)
-      await say(page, 'Whisper ends with "Thank you very much." The reader never said it.')
-      await wait(page, 3600)
+      await say(page, 'The patient said once: "I take the pill." Whisper writes it twice.')
+      await wait(page, 4200)
       await zoomOut(page, 800)
       await say(page)
       await clickOn(page, '#verify', { ms: 800 })
       await visible(page, 'report')
       await wait(page, 700)
-      await clickOn(page, '.finding', { ms: 800 })
+      const sel = await page.$$eval('.finding', fs => {
+        fs.find(f => f.textContent.includes('regular basis')).id = 'vtarget'
+        return '#vtarget'
+      })
+      await clickOn(page, sel, { ms: 800 })
+      await page.waitForSelector('#pop', { state: 'visible', timeout: 5000 })
       await wait(page, 300)
-      await zoomAround(page, [await box(page, '#prose'), await box(page, '#pop')], 30, 1100)
-      await say(page, 'Crossed out. Voice detected there: <b>0%</b>.')
-      await wait(page, 3600)
+      await zoomAround(page, [await box(page, sel), await box(page, '#pop')], 40, 1100)
+      await say(page, 'The second time, nobody is talking. Voice detected: <b>0%</b>.')
+      await wait(page, 4000)
       await pause(page)
-      await say(page)
       await zoomOut(page)
+      await say(page, 'Real conversation is harder: 3 real words get flagged here too. Earwitness tells you where to listen.')
+      await wait(page, 4200)
+      await say(page)
       await wait(page, 400)
     },
   },

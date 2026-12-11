@@ -72,7 +72,13 @@ addEventListener('pause', e => window.__audio.push({ ev: 'pause', t: Date.now() 
 
 // glide the pointer to an element, the way a person would
 export async function pointAt(page, selector, { dx = 0, dy = 0, ms = 700 } = {}) {
-  const box = await page.locator(selector).first().boundingBox()
+  let box = await page.locator(selector).first().boundingBox()
+  if (box && (box.y < 0 || box.y + box.height > H)) {
+    // off screen: glide the page there first
+    await page.locator(selector).first().evaluate(n => n.scrollIntoView({ behavior: 'smooth', block: 'center' }))
+    await page.waitForTimeout(900)
+    box = await page.locator(selector).first().boundingBox()
+  }
   const to = { x: box.x + box.width / 2 + dx, y: box.y + box.height / 2 + dy }
   const from = page._cursor || { x: W * 0.55, y: H * 0.7 }
   const steps = Math.max(10, Math.round(ms / 16))
@@ -97,9 +103,11 @@ export async function zoomTo(page, { x, y, w, h }, ms = 1200) {
   await page.evaluate(([x, y, w, h, ms, W, H]) => {
     const s = Math.min(W / w, H / h)
     const b = document.body
+    // x and y are on screen; the transform works in page coordinates, so allow for scrolling
+    const sx = window.scrollX, sy = window.scrollY
     b.style.transformOrigin = '0 0'
     b.style.transition = `transform ${ms}ms cubic-bezier(.65,0,.35,1)`
-    b.style.transform = `translate(${W / 2 - (x + w / 2) * s}px, ${H / 2 - (y + h / 2) * s}px) scale(${s})`
+    b.style.transform = `translate(${W / 2 + sx - (x + sx + w / 2) * s}px, ${H / 2 + sy - (y + sy + h / 2) * s}px) scale(${s})`
   }, [x, y, w, h, ms, W, H])
   await page.waitForTimeout(ms)
 }
