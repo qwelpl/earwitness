@@ -194,7 +194,7 @@ scenes.title = {
     this.letters = [...word.querySelectorAll('.wd')]
     this.wave = canvas(156, 450, 1290, 90)
     this.sub = splitWords(el('<div class="sub" style="font-size:36px;color:var(--ink)">Finds the words in a transcript that nobody said.</div>', 'left:156px;top:580px'))
-    this.event = el('<div class="label" style="font-size:20px">FRONTIER//26 · SHIP track</div>', 'left:158px;top:670px')
+    this.event = el('<div class="label" style="font-size:20px">FRONTIER//26, SHIP track</div>', 'left:158px;top:670px')
   },
   render(t) {
     camera(t, drift(t, 6, 0.04))
@@ -396,7 +396,7 @@ scenes.landscape = {
       `left:${110 + (i % 3) * 470}px;top:${190 + Math.floor(i / 3) * 250}px;width:440px;height:220px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:10px`))
     this.ours = el(`
       <div style="font:700 30px/1.2 var(--serif)">Earwitness</div>
-      <p style="font:500 18px/1.45 var(--sans);margin-top:10px;color:#e9e6de">Checks a finished transcript, from Whisper or any other service, against its own audio, word by word, with a second model and an aligner allowed to skip. Every struck word comes with the silence you can play.</p>`,
+      <p style="font:500 18px/1.45 var(--sans);margin-top:10px;color:#e9e6de">Checks a finished transcript, from Whisper or any other service, against its own audio, word by word, with a second model and an aligner allowed to skip. Every flagged word comes with the silence you can play.</p>`,
       'left:1050px;top:440px;width:440px;height:220px;padding:24px;background:var(--ink);color:#fff;border-radius:10px')
     this.foot = el(`<div class="small" style="font-size:15px">We searched papers, GitHub and vendor docs in December 2026. Detecting these inventions is active research (decoder probing, confidence classifiers, steering); we found no product that checks a finished transcript against its audio.</div>`, 'left:112px;top:720px;width:1380px')
   },
@@ -426,7 +426,7 @@ scenes.how = {
       'left:70px;top:120px;width:340px;padding:20px;background:rgba(246,245,241,.94);border-radius:10px', hud)
     this.s1 = step('Step 1', 'A second listener', 'A separate speech model hears the audio 50 times a second, letter by letter. It never sees the transcript.')
     this.s2 = step('Step 2', 'Line up every letter', "An alignment algorithm we wrote walks the transcript's letters across the sound.")
-    this.s3 = step('Step 3', 'Skip what isn\'t there', 'Letters with no sound behind them get skipped instead of being forced onto silence. Skipped words are struck.')
+    this.s3 = step('Step 3', 'Skip what isn\'t there', 'Letters with no sound behind them get skipped instead of being forced onto silence. Skipped words get crossed out.')
 
     this.R = L.rows.length
     this.F = L.path.length
@@ -587,11 +587,11 @@ scenes.versus = {
   duration: 17,
   setup() {
     this.h = splitWords(el(`<div class="head" style="font-size:54px">Why not just check Whisper's own timestamps?</div>`, 'left:110px;top:70px'))
-    this.l1 = el('<div class="label">Real words wrongly flagged · held-out clips</div>', 'left:112px;top:205px')
+    this.l1 = el('<div class="label">Real words wrongly flagged, held-out clips</div>', 'left:112px;top:205px')
     this.a1 = barRow(245, "Whisper's timestamps<br>+ voice check", '#9a968c')
     this.a2 = barRow(320, 'Earwitness', INK)
     this.callout = el(`<div class="big" style="font-size:110px;transform-origin:0 70%">3&times;</div><div class="sub" style="color:var(--ink)">fewer false alarms</div>`, 'left:1290px;top:225px')
-    this.l2 = el(`<div class="label">Invented words caught · no pause to hide in</div>`, 'left:112px;top:480px')
+    this.l2 = el(`<div class="label">Invented words caught, no pause to hide in</div>`, 'left:112px;top:480px')
     this.b1 = barRow(520, 'Standard forced<br>alignment', '#9a968c')
     this.b2 = barRow(595, 'Earwitness', INK)
     this.foot = el(`<div class="small">Held-out set: 6 voices, scripts never tuned on, real Whisper output. Bottom: a made-up sentence spliced into 150 real LibriSpeech recordings. Full method in eval/RESULTS.md.</div>`, 'left:112px;top:760px;width:1380px')
@@ -625,8 +625,8 @@ scenes.results = {
     this.dots = canvas(780, 110, 760, 480)
     this.legend = el(`<div class="small" style="font-size:16px">each dot is one transcript</div>`, 'left:780px;top:600px')
     this.row = el(`<div style="display:flex;gap:80px">
-      <div><div class="big" style="font-size:64px">90%</div><p class="sub" style="font-size:21px">of invented words struck</p></div>
-      <div><div class="big" style="font-size:64px">4 <span style="font-size:36px">of 19,118</span></div><p class="sub" style="font-size:21px">real words wrongly struck</p></div>
+      <div><div class="big" style="font-size:64px">90%</div><p class="sub" style="font-size:21px">of invented words caught</p></div>
+      <div><div class="big" style="font-size:64px">4 <span style="font-size:36px">of 19,118</span></div><p class="sub" style="font-size:21px">real words wrongly flagged</p></div>
       <div><div class="big" style="font-size:64px">1 <span style="font-size:36px">of 360</span></div><p class="sub" style="font-size:21px">invented text without the pauses</p></div>
     </div>`, 'left:112px;top:680px')
     this.order = data.dots
@@ -687,7 +687,7 @@ scenes.end = {
     this.a = splitWords(el(`<div class="head" style="font-size:72px">Whisper tells you what was said.</div>`, 'left:150px;top:250px'))
     this.b = splitWords(el(`<div class="head red" style="font-size:72px">Earwitness tells you what wasn't.</div>`, 'left:150px;top:350px'))
     this.name = el(`<div style="font:700 52px var(--serif)">Earwitness</div><div class="uline"></div><p class="sub" style="margin-top:14px">Works on any transcript. Runs on a laptop. Audio never leaves it.</p>`, 'left:152px;top:560px')
-    this.event = el('<div class="label">FRONTIER//26 · SHIP track</div>', 'left:154px;top:710px')
+    this.event = el('<div class="label">FRONTIER//26, SHIP track</div>', 'left:154px;top:710px')
   },
   render(t) {
     camera(t, drift(t, 9, 0.05))

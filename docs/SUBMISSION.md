@@ -14,7 +14,7 @@ A doctor signing an AI-written visit note, or a lawyer reading an interview tran
 
 Upload a recording (or record one in the browser). Whisper transcribes it, and you see its transcript as you normally would: clean and confident. Then Earwitness checks it against the audio.
 
-- Words with no sound behind them are struck through in red.
+- Words with no sound behind them are crossed out in red.
 - A list of "what to check" gives each invented passage, its time, and what's actually there ("Nobody is talking there").
 - Click any word to hear its exact slice of audio and see the evidence: whether a voice was detected, what an independent speech model heard, and how well each letter matched.
 - A corrected view shows the transcript with the invented text removed.
@@ -22,7 +22,7 @@ Upload a recording (or record one in the browser). Whisper transcribes it, and y
 
 It also works on transcripts from any other service: paste the text instead of using Whisper.
 
-In our main demo, a pharmacist tells a parent how to give their son ibuprofen: "Five milliliters, every six hours. No more than four doses in a day." Whisper tiny adds "5 milliliters in a day." Nobody said it, and it contradicts the real dose. Earwitness strikes it, and playing that moment gives you silence.
+In our main demo, a pharmacist tells a parent how to give their son ibuprofen: "Five milliliters, every six hours. No more than four doses in a day." Whisper tiny adds "5 milliliters in a day." Nobody said it, and it contradicts the real dose. Earwitness crosses it out, and playing that moment gives you silence.
 
 ## Impact, measured
 
@@ -30,14 +30,14 @@ We didn't want to rely on one hand-picked example, so we measured how often this
 
 **Real voices with pauses.** We took 120 recordings of real people reading (LibriSpeech, with human-checked transcripts) and put 4 to 12 seconds of silence, room noise, hum or music between their sentences, the way real conversations, voicemails and dictations have gaps. Every recording was transcribed by Whisper tiny, base and small: 360 transcripts, 4.4 hours of audio. The same speech without the gaps was the control.
 
-| | Transcripts where Whisper invented text | Invented words | Caught by Earwitness | Real words wrongly struck |
+| | Transcripts where Whisper invented text | Invented words | Caught by Earwitness | Real words wrongly flagged |
 |---|---:|---:|---:|---:|
 | With pauses | **28 of 360 (7.8%)** | 314 | **284 (90%)** | **4 of 19,118** |
 | No pauses (control) | 1 of 360 | 23 | 3 | 0 |
 
 - Pauses are what trigger it: 28 hallucinating transcripts with gaps, 1 without.
 - Bigger isn't safer. Whisper small, the most accurate of the three, invented text most often (12% of transcripts).
-- Earwitness flagged all 28 hallucinating transcripts. In 23 of them it struck at least 80% of the invented words.
+- Earwitness flagged all 28 hallucinating transcripts. In 23 of them it caught at least 80% of the invented words.
 - Whisper's inventions included "Thank you very much.", "See you next time.", "We will be back in a few minutes." and whole repeated sentences.
 
 **Medical and emergency scenarios.** We scripted one- to two-minute clinic visits, a stroke patient with halting speech, a nurse's voicemail about warfarin, a 911 call and a pharmacy call, with realistic pauses. Whisper invented text in 14 of 48 clips: an "I don't know." in a stroke patient's answers, a repeated "Please do not take any extra tablets", a repeated dispatcher line. Earwitness flagged every one of them.
@@ -47,7 +47,7 @@ We didn't want to rely on one hand-picked example, so we measured how often this
 - On the pharmacy call, after "5 milliliters, every 6 hours. No more than 4 doses in a day.", Whisper tiny wrote "5 milliliters in a day."
 - After "Give morphine, 4 milligrams, IV." for a 72-year-old, Whisper tiny wrote "4 milligrams, 5 milligrams, 5 milligrams, 5 milligrams, 5 milligrams".
 
-Both reproduce every time through the app, and Earwitness struck every invented word in both with no real words struck. The other ten repeated a dosing line, or put "For more information visit www.beadaholique.com" into an ER doctor's orders; Earwitness flagged all of them. The voices in these clips are synthetic (macOS voices); every transcript is real, unedited Whisper output.
+Both reproduce every time through the app, and Earwitness caught every invented word in both and flagged no real words. The other ten repeated a dosing line, or put "For more information visit www.beadaholique.com" into an ER doctor's orders; Earwitness flagged all of them. The voices in these clips are synthetic (macOS voices); every transcript is real, unedited Whisper output.
 
 ## How we built it
 
@@ -58,7 +58,7 @@ Everything that does the checking was written from scratch during the event. We 
    - **skip edges**: any word can be left out, at a cost that grows with its length. Real words are cheap to place, so they get placed. Invented words would have to be forced onto silence or someone else's speech, which costs more than skipping, so they get skipped and nothing else moves.
    - **gap states** between words that absorb audio the transcript doesn't mention, so real words don't get pulled out of place.
 3. **A voice check.** Silero VAD says whether anyone is talking where each word landed.
-4. **The verdict.** A word is struck if the aligner skipped it and nothing in that stretch of audio is left unexplained, or if it landed where nobody is talking. Weak letters on clear speech only mark a word "unclear", because the speech model spells badly (it hears "eight" as "AY").
+4. **The verdict.** A word is crossed out if the aligner skipped it and nothing in that stretch of audio is left unexplained, or if it landed where nobody is talking. Weak letters on clear speech only mark a word "unclear", because the speech model spells badly (it hears "eight" as "AY").
 
 Earwitness never uses Whisper's own timestamps or confidence scores. The check is independent of the model that wrote the transcript, which is also why it works on transcripts from any service.
 
@@ -106,8 +106,8 @@ We found no product that takes a finished transcript, from any service, and mark
 ## Accomplishments
 
 - An evaluation we'd trust: a tuning set, a held-out set, real human voices, a no-pause control, and an ablation against simpler methods. Every number above can be regenerated with the scripts in `eval/`.
-- 4 real words wrongly struck out of 19,118, while catching 90% of what Whisper made up.
-- A demo that makes the problem visible in five seconds: a clean-looking transcript, one click, and a struck sentence sitting on silence.
+- 4 real words wrongly flagged out of 19,118, while catching 90% of what Whisper made up.
+- A demo that makes the problem visible in five seconds: a clean-looking transcript, one click, and a crossed-out sentence sitting on silence.
 
 ## What we learned
 

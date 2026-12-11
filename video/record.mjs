@@ -155,7 +155,7 @@ const clips = {
       await clickOn(page, '.finding', { ms: 800 })
       await wait(page, 300)
       await zoomAround(page, [await box(page, '#prose'), await box(page, '#pop')], 30, 1100)
-      await say(page, 'Struck. Voice detected there: <b>0%</b>.')
+      await say(page, 'Crossed out. Voice detected there: <b>0%</b>.')
       await wait(page, 3600)
       await pause(page)
       await say(page)

@@ -112,7 +112,7 @@
         <p class="prose" id="prose"></p>
         <p class="prose" id="clean" hidden></p>
         <p class="key" id="key">
-          <span><span class="w unheard">struck</span> nothing in the audio</span>
+          <span><span class="w unheard">crossed out</span> nothing in the audio</span>
           <span><span class="w unclear">dotted</span> speech is there, unclear match</span>
         </p>
       </div>
@@ -130,9 +130,9 @@
       <li><b>A second listener.</b> A separate speech model (wav2vec2) listens to the audio on its own, 50 times a second, without seeing the transcript.</li>
       <li><b>Line every word up.</b> Each word of the transcript is placed on that timeline letter by letter. A word nobody said has nowhere to go, so the aligner leaves it out instead of shoving real words aside.</li>
       <li><b>Check for a voice.</b> A voice detector (Silero) says whether anyone is talking where each word landed.</li>
-      <li><b>Flag what's left.</b> Words with no place in the audio, or sitting on silence and music, get struck through.</li>
+      <li><b>Flag what's left.</b> Words with no place in the audio, or sitting on silence and music, get crossed out.</li>
     </ol>
-    <p class="muted">On 360 Whisper transcripts of real readers with pauses, noise or music in the gaps, Whisper made up text in 28. Earwitness flagged all 28, struck 90% of the invented words, and wrongly struck 4 of about 19,000 real ones. Everything runs on this computer; audio isn't sent anywhere.</p>
+    <p class="muted">On 360 Whisper transcripts of real readers with pauses, noise or music in the gaps, Whisper made up text in 28. Earwitness flagged all 28, caught 90% of the invented words, and wrongly flagged 4 of about 19,000 real ones. Everything runs on this computer; audio isn't sent anywhere.</p>
   </section>
 </main>
 

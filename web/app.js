@@ -124,7 +124,7 @@ viewButtons.forEach((b) => {
     $("key").hidden = clean;
     $("clean").hidden = !clean;
     const fixed = clean && result?.words.some((w) => w.suggest);
-    $("viewHint").textContent = clean ? (fixed ? "Struck words removed, medicine names fixed" : "Struck words removed") : "Click any word to hear it";
+    $("viewHint").textContent = clean ? (fixed ? "Made-up words removed, medicine names fixed" : "Made-up words removed") : "Click any word to hear it";
     hidePop();
   };
 });
@@ -182,7 +182,7 @@ $("go").onclick = async () => {
   $("paste").value = body.transcript;
   $("setup").hidden = true;
   $("stage").hidden = false;
-  $("stageLine").textContent = `${picked.name} · ${body.duration.toFixed(0)} seconds · ${modelName()} took ${body.seconds}s`;
+  $("stageLine").textContent = `${picked.name}, ${body.duration.toFixed(0)} seconds. ${modelName()} took ${body.seconds}s`;
   $("plain").textContent = body.transcript || "(Whisper heard nothing.)";
   window.scrollTo({ top: 0 });
   if (query.has("check")) $("verify").click();
@@ -226,7 +226,7 @@ function showReport() {
   $("stage").hidden = true;
   $("report").hidden = false;
   viewButtons[0].click();
-  $("sourceLine").textContent = `${r.label} · ${r.duration.toFixed(0)} seconds · ${r.from}`;
+  $("sourceLine").textContent = `${r.label}, ${r.duration.toFixed(0)} seconds, ${r.from}`;
   $("step2").hidden = !r.from.startsWith("transcribed");
 
   const bad = r.words.filter((w) => w.verdict === "unheard").length;

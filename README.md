@@ -4,7 +4,7 @@ Speech-to-text models sometimes write sentences nobody said. Koenecke et al. ("C
 
 ![Earwitness striking "I don't know.", which Whisper base added to a stroke patient's answers](docs/screenshot.png)
 
-Earwitness takes an audio file and a transcript (from Whisper here, or pasted from any service) and checks every word against the sound. Words with nothing in the audio behind them are struck through in red, with a note saying where they'd have to be and what the audio there actually contains.
+Earwitness takes an audio file and a transcript (from Whisper here, or pasted from any service) and checks every word against the sound. Words with nothing in the audio behind them are crossed out in red, with a note saying where they'd have to be and what the audio there actually contains.
 
 FRONTIER//26, SHIP track.
 
@@ -26,12 +26,12 @@ Whisper's own timestamps and confidences are never used. The check is independen
 
 120 items, each three consecutive LibriSpeech dev-clean-2 readings (real people, human transcripts) with 4 to 12 s of silence, room noise, pink or brown noise, mains hum or music between them and at the end. Every item was transcribed by Whisper tiny, base and small (360 transcripts, 4.4 hours). The same speech without the gaps is the control. Full table and every case: [eval/pauses/REPORT.md](eval/pauses/REPORT.md).
 
-| | transcripts with invented text | invented words | Earwitness caught | real words wrongly struck |
+| | transcripts with invented text | invented words | Earwitness caught | real words wrongly flagged |
 |---|---:|---:|---:|---:|
 | with gaps | 28 of 360 (7.8%) | 314 | 284 (90%) | 4 of 19,118 |
 | control, no gaps | 1 of 360 | 23 | 3 | 0 |
 
-Earwitness flagged all 28 hallucinating transcripts and struck at least 80% of the invented words in 23 of them. Whisper small invented text twice as often as tiny or base (12% of transcripts). What it wrote includes "Thank you very much.", "See you next time.", "We will be back in a few minutes." and repeats of real sentences in the gap. Most of what it misses is short: single words, or the first word of an invented sentence.
+Earwitness flagged all 28 hallucinating transcripts and caught at least 80% of the invented words in 23 of them. Whisper small invented text twice as often as tiny or base (12% of transcripts). What it wrote includes "Thank you very much.", "See you next time.", "We will be back in a few minutes." and repeats of real sentences in the gap. Most of what it misses is short: single words, or the first word of an invented sentence.
 
 ### Why the alignment matters
 
@@ -51,7 +51,7 @@ python get_models.py          # ~92 MB into ./models
 python -m uvicorn earwitness.server:app --port 8731
 ```
 
-Open http://127.0.0.1:8731. Pick a sample, open a file, or record from the mic. Either let Whisper transcribe it first (you see its transcript, then click to check it) or paste a transcript you already have (try adding a sentence nobody said). `space` plays, `n`/`p` jump between struck passages, clicking a word plays its exact stretch of audio.
+Open http://127.0.0.1:8731. Pick a sample, open a file, or record from the mic. Either let Whisper transcribe it first (you see its transcript, then click to check it) or paste a transcript you already have (try adding a sentence nobody said). `space` plays, `n`/`p` jump between flagged passages, clicking a word plays its exact stretch of audio.
 
 Command line:
 
