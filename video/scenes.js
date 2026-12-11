@@ -386,7 +386,7 @@ scenes.landscape = {
       ['Cut the silence first', 'Voice detection before transcribing, as in WhisperX.', 'Prevents some inventions. Can\'t check a transcript you already have.'],
       ['Retrain or steer Whisper', 'Fine-tuning and probing the model\'s insides. Active research.', 'Fixes one model in a lab, not the transcript in front of you.'],
       ['Trust the confidence score', 'Whisper rates its own words.', 'The score comes from the same model that invented the words.'],
-      ['Standard forced alignment', 'Line the transcript up with the audio.', 'Has to place every word somewhere. Caught 21% of invented words in our test.'],
+      ['Standard forced alignment', 'Line the transcript up with the audio.', 'Has to place every word somewhere. Caught 21% of invented words in my test.'],
       ['Someone re-listens', 'A person checks the whole recording.', 'Works, but takes as long as the recording, every time.'],
     ]
     this.cards = cards.map(([h, what, gap], i) => el(`
@@ -398,7 +398,7 @@ scenes.landscape = {
       <div style="font:700 30px/1.2 var(--serif)">Earwitness</div>
       <p style="font:500 18px/1.45 var(--sans);margin-top:10px;color:#e9e6de">Checks a finished transcript, from Whisper or any other service, against its own audio, word by word, with a second model and an aligner allowed to skip. Every flagged word comes with the silence you can play.</p>`,
       'left:1050px;top:440px;width:440px;height:220px;padding:24px;background:var(--ink);color:#fff;border-radius:10px')
-    this.foot = el(`<div class="small" style="font-size:15px">We searched papers, GitHub and vendor docs in December 2026. Detecting these inventions is active research (decoder probing, confidence classifiers, steering); we found no product that checks a finished transcript against its audio.</div>`, 'left:112px;top:720px;width:1380px')
+    this.foot = el(`<div class="small" style="font-size:15px">I searched papers, GitHub and vendor docs in December 2026. Detecting these inventions is active research (decoder probing, confidence classifiers, steering); I found no product that checks a finished transcript against its audio.</div>`, 'left:112px;top:720px;width:1380px')
   },
   render(t) {
     camera(t, drift(t, 19, 0.03))
@@ -425,7 +425,7 @@ scenes.how = {
     const step = (n, h, s) => el(`<div class="step">${n}</div><div class="head" style="font-size:38px">${h}</div><p class="sub" style="font-size:21px;margin-top:14px">${s}</p>`,
       'left:70px;top:120px;width:340px;padding:20px;background:rgba(246,245,241,.94);border-radius:10px', hud)
     this.s1 = step('Step 1', 'A second listener', 'A separate speech model hears the audio 50 times a second, letter by letter. It never sees the transcript.')
-    this.s2 = step('Step 2', 'Line up every letter', "An alignment algorithm we wrote walks the transcript's letters across the sound.")
+    this.s2 = step('Step 2', 'Line up every letter', "An alignment algorithm I wrote walks the transcript's letters across the sound.")
     this.s3 = step('Step 3', 'Skip what isn\'t there', 'Letters with no sound behind them get skipped instead of being forced onto silence. Skipped words get crossed out.')
 
     this.R = L.rows.length
@@ -618,7 +618,7 @@ scenes.versus = {
 scenes.results = {
   duration: 23,
   setup() {
-    this.h = splitWords(el(`<div class="head" style="font-size:54px">We measured it<br>on real people.</div>`, 'left:110px;top:90px'))
+    this.h = splitWords(el(`<div class="head" style="font-size:54px">I measured it<br>on real people.</div>`, 'left:110px;top:90px'))
     this.sub = el(`<p class="sub" style="width:560px;font-size:23px">360 Whisper transcripts of LibriSpeech readers, with 4 to 12 seconds of silence, noise, hum or music between their sentences.</p>`, 'left:112px;top:240px')
     this.n1 = el(`<div class="big red" style="font-size:110px">28</div><p class="sub" style="color:var(--ink)">transcripts where<br>Whisper invented text</p>`, 'left:112px;top:420px')
     this.n2 = el(`<div class="big" style="font-size:110px">28</div><p class="sub" style="color:var(--ink)">flagged by<br>Earwitness</p>`, 'left:430px;top:420px')
