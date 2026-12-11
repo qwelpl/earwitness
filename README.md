@@ -2,7 +2,7 @@
 
 Speech-to-text models sometimes write sentences nobody said. Koenecke et al. ("Careless Whisper", FAccT 2024) found invented text in 1.4% of Whisper transcriptions, and 38% of those inventions were harmful: made-up violence, false associations, false authority. It happens most when there are long pauses, which is common for people with aphasia. In medical, legal and caseworker transcripts these sentences look exactly like the real ones.
 
-![Earwitness striking "I don't know.", which Whisper base added to a stroke patient's answers](docs/screenshot.png)
+![Earwitness striking "I don't know.", which Whisper added to a stroke patient's answers](docs/screenshot.png)
 
 Earwitness takes an audio file and a transcript (from Whisper here, or pasted from any service) and checks every word against the sound. Words with nothing in the audio behind them are crossed out in red, with a note saying where they'd have to be and what the audio there actually contains.
 

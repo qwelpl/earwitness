@@ -4,27 +4,27 @@
   "short": "Child's dose",
   "model": "tiny.en",
   "spoken": "Riverside Pharmacy, please hold. Thanks for waiting. Your son's ibuprofen is ready. How much do I give him? Five milliliters, every six hours. No more than four doses in a day.",
-  "note": "64 s pharmacy call, hold silence. Whisper tiny adds a dose: \"5 milliliters in a day.\""
+  "note": "64 s pharmacy call, hold silence. Whisper adds a dose: \"5 milliliters in a day.\""
  },
  {
   "file": "morphine_order.wav",
   "short": "Morphine order",
   "model": "tiny.en",
   "spoken": "Bed four is a seventy two year old man with chest pain. Get an ECG and a troponin. His pain is eight out of ten. Give morphine, four milligrams, IV.",
-  "note": "55 s ER verbal orders. Whisper tiny invents four more \"5 milligrams\" doses."
+  "note": "55 s ER verbal orders. Whisper invents four more \"5 milligrams\" doses."
  },
  {
   "file": "stroke_patient.wav",
   "short": "Stroke patient",
   "model": "base.en",
   "spoken": "Can you tell me what happened this morning? I woke up and my, my hand. It wouldn't hold the cup. Which hand was it? The right one. And my words. They wouldn't come out. How long did that last? Maybe ten minutes. Then it was better.",
-  "note": "1 min, halting speech. Whisper base puts \"I don't know.\" in the patient's mouth."
+  "note": "1 min, halting speech. Whisper puts \"I don't know.\" in the patient's mouth."
  },
  {
   "file": "reader_pauses.wav",
   "short": "Real reader",
   "model": "tiny.en",
   "spoken": "You have not been long in the colony, Mister Meekin. If you please, said Meekin gravely. Pray help yourself to wine.",
-  "note": "Real human voice (LibriSpeech), silent pauses. Whisper tiny adds \"Thank you very much.\""
+  "note": "Real human voice (LibriSpeech), silent pauses. Whisper adds \"Thank you very much.\""
  }
 ]

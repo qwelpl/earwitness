@@ -131,7 +131,7 @@ const clips = {
     },
   },
 
-  // a real human voice: Whisper tiny signs off with "Thank you very much."
+  // a real human voice: Whisper signs off with "Thank you very much."
   real: {
     query: 'sample=reader_pauses.wav&model=tiny.en',
     async run(page) {
@@ -145,7 +145,7 @@ const clips = {
       await visible(page, 'stage')
       await wait(page, 400)
       await zoomAround(page, [await box(page, '.plain')], 60, 1000)
-      await say(page, 'Whisper tiny ends with "Thank you very much." The reader never said it.')
+      await say(page, 'Whisper ends with "Thank you very much." The reader never said it.')
       await wait(page, 3600)
       await zoomOut(page, 800)
       await say(page)

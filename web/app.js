@@ -108,7 +108,6 @@ sourceButtons.forEach((b) => {
   b.onclick = () => {
     source = b.dataset.src;
     sourceButtons.forEach((x) => x.setAttribute("aria-checked", String(x === b)));
-    $("whisperOpt").hidden = source !== "whisper";
     $("pasteOpt").hidden = source !== "paste";
     $("go").textContent = source === "whisper" ? "Transcribe with Whisper" : "Check transcript";
     if (source === "paste") $("paste").focus();
@@ -166,7 +165,7 @@ async function post(url, fd, button, status, what) {
 }
 
 function modelName() {
-  return "Whisper " + $("model").value.replace(".en", "");
+  return "Whisper";
 }
 
 $("go").onclick = async () => {

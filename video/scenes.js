@@ -255,7 +255,7 @@ scenes.problem = {
       p.appendChild(s)
       return s
     })
-    this.honest = el(`<div class="small">Voices are synthetic. Whisper tiny's transcript is real and unedited.</div>`, 'left:92px;top:590px')
+    this.honest = el(`<div class="small">Voices are synthetic. Whisper's transcript is real and unedited.</div>`, 'left:92px;top:590px')
     this.silent = splitWords(el(`<div class="head" style="font-size:40px">The pharmacist has stopped talking. <span class="red">Whisper hasn't.</span></div>`, 'left:92px;top:640px'))
 
     this.stat1 = el(`<div class="big">1.4%</div><p class="sub" style="font-size:30px;margin-top:18px;color:var(--ink)">of Whisper transcripts<br>contained text nobody said</p>`, 'left:110px;top:220px')

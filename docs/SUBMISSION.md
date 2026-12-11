@@ -18,17 +18,17 @@ Upload a recording (or record one in the browser). Whisper transcribes it, and y
 - A list of "what to check" gives each invented passage, its time, and what's actually there ("Nobody is talking there").
 - Click any word to hear its exact slice of audio and see the evidence: whether a voice was detected, what an independent speech model heard, and how well each letter matched.
 - A corrected view shows the transcript with the invented text removed.
-- Misspelt medicine names get caught too. Whisper tiny writes "eye-guprofen"; it isn't a word, and scoring "ibuprofen" against the same stretch of audio fits far better, so Earwitness suggests it. On 40,340 words of LibriSpeech it suggested a drug 0 times.
+- Misspelt medicine names get caught too. Whisper writes "eye-guprofen"; it isn't a word, and scoring "ibuprofen" against the same stretch of audio fits far better, so Earwitness suggests it. On 40,340 words of LibriSpeech it suggested a drug 0 times.
 
 It also works on transcripts from any other service: paste the text instead of using Whisper.
 
-In our main demo, a pharmacist tells a parent how to give their son ibuprofen: "Five milliliters, every six hours. No more than four doses in a day." Whisper tiny adds "5 milliliters in a day." Nobody said it, and it contradicts the real dose. Earwitness crosses it out, and playing that moment gives you silence.
+In our main demo, a pharmacist tells a parent how to give their son ibuprofen: "Five milliliters, every six hours. No more than four doses in a day." Whisper adds "5 milliliters in a day." Nobody said it, and it contradicts the real dose. Earwitness crosses it out, and playing that moment gives you silence.
 
 ## Impact, measured
 
 We didn't want to rely on one hand-picked example, so we measured how often this happens and how much Earwitness catches.
 
-**Real voices with pauses.** We took 120 recordings of real people reading (LibriSpeech, with human-checked transcripts) and put 4 to 12 seconds of silence, room noise, hum or music between their sentences, the way real conversations, voicemails and dictations have gaps. Every recording was transcribed by Whisper tiny, base and small: 360 transcripts, 4.4 hours of audio. The same speech without the gaps was the control.
+**Real voices with pauses.** We took 120 recordings of real people reading (LibriSpeech, with human-checked transcripts) and put 4 to 12 seconds of silence, room noise, hum or music between their sentences, the way real conversations, voicemails and dictations have gaps. Every recording was transcribed by three sizes of Whisper: 360 transcripts, 4.4 hours of audio. The same speech without the gaps was the control.
 
 | | Transcripts where Whisper invented text | Invented words | Caught by Earwitness | Real words wrongly flagged |
 |---|---:|---:|---:|---:|
@@ -36,7 +36,7 @@ We didn't want to rely on one hand-picked example, so we measured how often this
 | No pauses (control) | 1 of 360 | 23 | 3 | 0 |
 
 - Pauses are what trigger it: 28 hallucinating transcripts with gaps, 1 without.
-- Bigger isn't safer. Whisper small, the most accurate of the three, invented text most often (12% of transcripts).
+- Bigger isn't safer. The most accurate Whisper we tried invented text most often (12% of transcripts).
 - Earwitness flagged all 28 hallucinating transcripts. In 23 of them it caught at least 80% of the invented words.
 - Whisper's inventions included "Thank you very much.", "See you next time.", "We will be back in a few minutes." and whole repeated sentences.
 
@@ -44,8 +44,8 @@ We didn't want to rely on one hand-picked example, so we measured how often this
 
 **Dosing instructions.** Whisper's usual failure is repeating or continuing the last thing said into a pause, so we scripted calls and verbal orders that put a dose right before one: ER orders, an insulin change, a child's ibuprofen, a morphine order. Whisper invented text in 12 of 72 clips. Two of those changed the medicine:
 
-- On the pharmacy call, after "5 milliliters, every 6 hours. No more than 4 doses in a day.", Whisper tiny wrote "5 milliliters in a day."
-- After "Give morphine, 4 milligrams, IV." for a 72-year-old, Whisper tiny wrote "4 milligrams, 5 milligrams, 5 milligrams, 5 milligrams, 5 milligrams".
+- On the pharmacy call, after "5 milliliters, every 6 hours. No more than 4 doses in a day.", Whisper wrote "5 milliliters in a day."
+- After "Give morphine, 4 milligrams, IV." for a 72-year-old, Whisper wrote "4 milligrams, 5 milligrams, 5 milligrams, 5 milligrams, 5 milligrams".
 
 Both reproduce every time through the app, and Earwitness caught every invented word in both and flagged no real words. The other ten repeated a dosing line, or put "For more information visit www.beadaholique.com" into an ER doctor's orders; Earwitness flagged all of them. The voices in these clips are synthetic (macOS voices); every transcript is real, unedited Whisper output.
 
