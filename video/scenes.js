@@ -259,7 +259,7 @@ scenes.problem = {
     this.silent = splitWords(el(`<div class="head" style="font-size:40px">The pharmacist has stopped talking. <span class="red">Whisper hasn't.</span></div>`, 'left:92px;top:640px'))
 
     this.stat1 = el(`<div class="big">1.4%</div><p class="sub" style="font-size:30px;margin-top:18px;color:var(--ink)">of Whisper transcripts<br>contained text nobody said</p>`, 'left:110px;top:220px')
-    this.stat2 = el(`<div class="big red">38%</div><p class="sub" style="font-size:30px;margin-top:18px;color:var(--ink)">of those inventions were harmful:<br>made-up violence, false associations,<br>false authority</p>`, 'left:800px;top:220px')
+    this.stat2 = el(`<div class="big red">38%</div><p class="sub" style="font-size:30px;margin-top:18px;color:var(--ink)">of those hallucinations were harmful:<br>made-up violence, false associations,<br>false authority</p>`, 'left:800px;top:220px')
     this.src = el(`<div class="small">Koenecke et al., "Careless Whisper: Speech-to-Text Hallucination Harms", ACM FAccT 2024</div>`, 'left:112px;top:720px')
   },
   focus() {
@@ -383,7 +383,7 @@ scenes.landscape = {
   setup() {
     this.h = splitWords(el(`<div class="head" style="font-size:58px">Why isn't this solved already?</div>`, 'left:110px;top:70px'))
     const cards = [
-      ['Cut the silence first', 'Voice detection before transcribing, as in WhisperX.', 'Prevents some inventions. Can\'t check a transcript you already have.'],
+      ['Cut the silence first', 'Voice detection before transcribing, as in WhisperX.', 'Prevents some hallucinations. Can\'t check a transcript you already have.'],
       ['Retrain or steer Whisper', 'Fine-tuning and probing the model\'s insides. Active research.', 'Fixes one model in a lab, not the transcript in front of you.'],
       ['Trust the confidence score', 'Whisper rates its own words.', 'The score comes from the same model that invented the words.'],
       ['Standard forced alignment', 'Line the transcript up with the audio.', 'Has to place every word somewhere. Caught 21% of invented words in my test.'],
@@ -398,7 +398,7 @@ scenes.landscape = {
       <div style="font:700 30px/1.2 var(--serif)">Earwitness</div>
       <p style="font:500 18px/1.45 var(--sans);margin-top:10px;color:#e9e6de">Checks a finished transcript, from Whisper or any other service, against its own audio, word by word, with a second model and an aligner allowed to skip. Every flagged word comes with the silence you can play.</p>`,
       'left:1050px;top:440px;width:440px;height:220px;padding:24px;background:var(--ink);color:#fff;border-radius:10px')
-    this.foot = el(`<div class="small" style="font-size:15px">I searched papers, GitHub and vendor docs in December 2026. Detecting these inventions is active research (decoder probing, confidence classifiers, steering); I found no product that checks a finished transcript against its audio.</div>`, 'left:112px;top:720px;width:1380px')
+    this.foot = el(`<div class="small" style="font-size:15px">I searched papers, GitHub and vendor docs in December 2026. Detecting these hallucinations is active research (decoder probing, confidence classifiers, steering); I found no product that checks a finished transcript against its audio.</div>`, 'left:112px;top:720px;width:1380px')
   },
   render(t) {
     camera(t, drift(t, 19, 0.03))
