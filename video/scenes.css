@@ -45,3 +45,10 @@ body { font-family: var(--sans); color: var(--ink); }
 
 .rowlab { position: absolute; font: 600 15px var(--mono); color: var(--ink-2); width: 24px; text-align: center; }
 .wordlab { position: absolute; font: 600 18px var(--serif); text-align: right; width: 150px; }
+
+#world, #hud { position: absolute; inset: 0; transform-origin: 0 0; }
+.wd { display: inline-block; will-change: transform; }
+.tick { display: inline-block; height: 4px; background: var(--red); vertical-align: middle; margin-right: 14px; border-radius: 2px; }
+.uline { height: 5px; background: var(--red); border-radius: 3px; margin-top: 6px; width: 0; }
+.caret { display: inline-block; width: 3px; height: 1em; background: var(--blue); vertical-align: -0.12em; margin-left: 2px; }
+.rowlab { transition: none; }
