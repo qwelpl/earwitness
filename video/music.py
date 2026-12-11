@@ -196,6 +196,8 @@ def main():
     timing = json.loads((OUT / "timing.json").read_text())
     segs = json.loads((OUT / "segs.json").read_text())
     start = {p["part"]: p["start"] for p in timing}
+    # hit and drop times are in scene time; slowed scenes play them later
+    slow = {p["part"]: p.get("stretch", 1) for p in timing}
     total = timing[-1]["end"]
     n = int(total * SR)
 
@@ -209,7 +211,7 @@ def main():
 
     layers = [pad(n), sub(n), arp(n), drums(n)]
     mix = sum(layer * curves[k] for k, layer in enumerate(layers))
-    mix += hit(n, [start[p] + t for p, t in HITS if p in start])
+    mix += hit(n, [start[p] + t * slow[p] for p, t in HITS if p in start])
 
     # duck under the app's audio; cut out under its silences
     gain = np.ones(n)
@@ -220,7 +222,7 @@ def main():
         gain[lo:hi] = np.minimum(gain[lo:hi], 0.0 if quiet else 0.18)
     for p, a, b in DROPS:
         if p in start:
-            gain[int((start[p] + a) * SR) : int((start[p] + b) * SR)] = 0
+            gain[int((start[p] + a * slow[p]) * SR) : int((start[p] + b * slow[p]) * SR)] = 0
     gain = smooth(gain, 0.12)
 
     fade = np.ones(n)

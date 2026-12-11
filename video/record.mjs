@@ -188,6 +188,7 @@ if (want('scenes') || want('clips') || SCENES.some(want) || Object.keys(clips).s
         await page.evaluate(() => window.ready)
         const dur = await page.evaluate(() => window.sceneDuration)
         const audio = await page.evaluate(() => window.sceneAudio)
+        const stretch = await page.evaluate(() => window.sceneStretch)
         const ff = encoder(out + name + '.mp4', ['-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-'])
         for (let i = 0; i < dur * FPS; i++) {
           await page.evaluate(t => window.render(t), i / FPS)
@@ -197,7 +198,7 @@ if (want('scenes') || want('clips') || SCENES.some(want) || Object.keys(clips).s
         ff.stdin.end()
         await ff.done
         await page.close()
-        info[name] = { secs: dur, audio }
+        info[name] = { secs: dur, audio, stretch }
         writeFileSync(out + 'clips.json', JSON.stringify(info, null, 2))
         console.log(`scene ${name}: ${dur}s`)
       }
@@ -253,7 +254,7 @@ if (want('stitch')) {
     }
   })
   // the score is written to fit, so it needs to know where everything lands
-  const timing = parts.map((p, i) => ({ part: p.name, start: +starts[i].toFixed(2), end: +(starts[i] + p.dur).toFixed(2) }))
+  const timing = parts.map((p, i) => ({ part: p.name, start: +starts[i].toFixed(2), end: +(starts[i] + p.dur).toFixed(2), stretch: info[p.name]?.stretch || 1 }))
   writeFileSync(out + 'timing.json', JSON.stringify(timing, null, 2))
   writeFileSync(out + 'segs.json', JSON.stringify(segs, null, 2))
   execFileSync('python3', [dir + 'music.py'], { stdio: 'inherit' })

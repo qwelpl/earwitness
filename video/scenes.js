@@ -769,14 +769,19 @@ scenes.end = {
 
 const name = new URLSearchParams(location.search).get('scene') || 'title'
 const scene = scenes[name]
-window.sceneDuration = scene.duration
+// slides play slower than they were timed and hold at the end, so there's time to read them.
+// Scenes with live audio can't be slowed, they only get the hold.
+const STRETCH = scene.audio ? 1 : 1.3
+const HOLD = scene.audio ? 2.5 : 1.5
+window.sceneStretch = STRETCH
+window.sceneDuration = scene.duration * STRETCH + HOLD
 window.sceneAudio = scene.audio || []
 window.ready = (async () => {
   await scene.setup()
   await document.fonts.ready
   scene.render(0)
 })()
-window.render = t => scene.render(t)
+window.render = t => scene.render(t / STRETCH)
 
 // open the page with ?scene=name&play to watch a scene loop in real time
 if (new URLSearchParams(location.search).has('play')) {
@@ -784,7 +789,7 @@ if (new URLSearchParams(location.search).has('play')) {
     const t0 = performance.now()
     const tick = () => {
       const t = (performance.now() - t0) / 1000
-      scene.render(t % scene.duration)
+      scene.render((t % window.sceneDuration) / STRETCH)
       requestAnimationFrame(tick)
     }
     tick()
