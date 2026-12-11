@@ -289,7 +289,7 @@ const clipAt = t => {
 }
 const skipping = t => PLAY.find(([a, b, c, d]) => t > a && t <= b && d - c > (b - a) * 1.5)
 const mmss = x => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`
-// Whisper's invented words appear in the silence, a moment after the pharmacist stops
+// Whisper's hallucinated words appear in the silence, a moment after the pharmacist stops
 const INVENTED_AT = 45
 const SCENE_INVENTED = 31 + (INVENTED_AT - 41.8)
 
@@ -331,14 +331,14 @@ scenes.problem = {
     this.src = el(`<div class="small">Koenecke et al., "Careless Whisper: Speech-to-Text Hallucination Harms", ACM FAccT 2024</div>`, 'left:112px;top:720px')
   },
   focus() {
-    // where the invented words sit, from layout offsets (unaffected by the camera)
+    // where the hallucinated words sit, from layout offsets (unaffected by the camera)
     if (!this._focus) {
       const bad = this.spans.filter((s, i) => data.main.words[i].v === 'unheard')
       const card = this.textCard
       const x0 = card.offsetLeft + bad[0].offsetLeft
       const x1 = card.offsetLeft + bad[bad.length - 1].offsetLeft + bad[bad.length - 1].offsetWidth
       this._focus = [(x0 + x1) / 2 - 120, card.offsetTop + bad[0].offsetTop + 90]
-      // put the "stopped talking" line right under the invented words
+      // put the "stopped talking" line right under the hallucinated words
       this.silent.style.left = `${Math.min(1520 - this.silent.offsetWidth, this._focus[0] - this.silent.offsetWidth / 2)}px`
     }
     return this._focus
@@ -596,7 +596,7 @@ scenes.how = {
       n.style.color = on ? BLUE : ''
       n.style.transform = on ? 'scale(1.5)' : 'none'
     })
-    // the skip: a dashed jump over the invented rows to the end
+    // the skip: a dashed jump over the hallucinated rows to the end
     const jump = span(t, 16, 18)
     if (last && jump > 0) {
       const badRows = [...Array(this.R).keys()].filter(r => this.bad.has(L.rows[r].word))
@@ -664,7 +664,7 @@ scenes.versus = {
     this.a1 = barRow(245, "Whisper's timestamps<br>+ voice check", '#9a968c')
     this.a2 = barRow(320, 'Earwitness', INK)
     this.callout = el(`<div class="big" style="font-size:110px;transform-origin:0 70%">3&times;</div><div class="sub" style="color:var(--ink)">fewer false alarms</div>`, 'left:1290px;top:225px')
-    this.l2 = el(`<div class="label">Invented words caught, no pause to hide in</div>`, 'left:112px;top:480px')
+    this.l2 = el(`<div class="label">Hallucinated words caught, no pause to hide in</div>`, 'left:112px;top:480px')
     this.b1 = barRow(520, 'Standard forced<br>alignment', '#9a968c')
     this.b2 = barRow(595, 'Earwitness', INK)
     this.foot = el(`<div class="small">Held-out set: 6 voices, scripts never tuned on, real Whisper output. Bottom: a made-up sentence spliced into 150 real LibriSpeech recordings. Full method in eval/RESULTS.md.</div>`, 'left:112px;top:760px;width:1380px')
@@ -693,14 +693,14 @@ scenes.results = {
   setup() {
     this.h = splitWords(el(`<div class="head" style="font-size:54px">I measured it<br>on real people.</div>`, 'left:110px;top:90px'))
     this.sub = el(`<p class="sub" style="width:560px;font-size:23px">360 Whisper transcripts of LibriSpeech readers, with 4 to 12 seconds of silence, noise, hum or music between their sentences.</p>`, 'left:112px;top:240px')
-    this.n1 = el(`<div class="big red" style="font-size:110px">28</div><p class="sub" style="color:var(--ink)">transcripts where<br>Whisper invented text</p>`, 'left:112px;top:420px')
+    this.n1 = el(`<div class="big red" style="font-size:110px">28</div><p class="sub" style="color:var(--ink)">transcripts where<br>Whisper hallucinated text</p>`, 'left:112px;top:420px')
     this.n2 = el(`<div class="big" style="font-size:110px">28</div><p class="sub" style="color:var(--ink)">flagged by<br>Earwitness</p>`, 'left:430px;top:420px')
     this.dots = canvas(780, 110, 760, 480)
     this.legend = el(`<div class="small" style="font-size:16px">each dot is one transcript</div>`, 'left:780px;top:600px')
     this.row = el(`<div style="display:flex;gap:80px">
-      <div><div class="big" style="font-size:64px">90%</div><p class="sub" style="font-size:21px">of invented words caught</p></div>
+      <div><div class="big" style="font-size:64px">90%</div><p class="sub" style="font-size:21px">of hallucinated words caught</p></div>
       <div><div class="big" style="font-size:64px">4 <span style="font-size:36px">of 19,118</span></div><p class="sub" style="font-size:21px">real words wrongly flagged</p></div>
-      <div><div class="big" style="font-size:64px">1 <span style="font-size:36px">of 360</span></div><p class="sub" style="font-size:21px">invented text without the pauses</p></div>
+      <div><div class="big" style="font-size:64px">1 <span style="font-size:36px">of 360</span></div><p class="sub" style="font-size:21px">hallucinated text without the pauses</p></div>
     </div>`, 'left:112px;top:680px')
     this.order = data.dots
     // ripple out from the middle of the grid

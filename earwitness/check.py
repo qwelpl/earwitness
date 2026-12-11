@@ -9,7 +9,7 @@ from .terms import suggest
 from .text import tokenize
 
 # The character model spells badly ("eight" comes out as "AY"), so weak letters
-# alone don't mean much. What separates an invented word from a misspelt real
+# alone don't mean much. What separates a hallucinated word from a misspelt real
 # one is whether the aligner had to skip it, or park it on audio with no voice.
 WEAK = 0.25
 FAINT = 0.5
@@ -117,7 +117,7 @@ def check(audio, transcript=None, model="base.en"):
             b = int(w["end"] / FRAME_S) + 3
             w["heard"] = ac.greedy(lp[a:b])
 
-    # A skipped run is only an invention if the stretch it would occupy has no
+    # A skipped run is only a hallucination if the stretch it would occupy has no
     # speech the transcript leaves unexplained. If the acoustic model hears
     # letters there, or the voice detector fires long enough to have said it,
     # it's a mishearing or spelling mismatch ("8" vs "AY") instead.

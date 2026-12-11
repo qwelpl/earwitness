@@ -6,7 +6,7 @@ Run with `python eval/score.py` (tuning set) and `EW_CLIPS=eval/heldout python e
 
 Clips are synthetic: macOS `say` voices reading three short sentences, with 8 to 10 seconds of silence, pink noise, brown noise, mains hum or a pulsing tone between sentences. Each clip was transcribed with faster-whisper tiny.en, base.en and small.en (int8, CPU, no VAD filter).
 
-A transcript word is **invented** when it doesn't line up with the script that was actually spoken (difflib over normalised words; respellings like "pick up" / "pickup" or "6" / "six" count as correct). When Whisper writes a sentence twice, either copy can be called the invented one, so repeats are scored as a pair.
+A transcript word is **hallucinated** when it doesn't line up with the script that was actually spoken (difflib over normalised words; respellings like "pick up" / "pickup" or "6" / "six" count as correct). When Whisper writes a sentence twice, either copy can be called the hallucinated one, so repeats are scored as a pair.
 
 A word counts as **flagged** when Earwitness marks it `unheard`. Words marked `unclear` are not counted.
 
@@ -16,7 +16,7 @@ The **injected** rows use the true script with one made-up sentence spliced in a
 
 Thresholds were adjusted while looking at this set, so these numbers are optimistic.
 
-| | invented words | caught | precision | recall | real words wrongly flagged |
+| | hallucinated words | caught | precision | recall | real words wrongly flagged |
 |---|---:|---:|---:|---:|---:|
 | Whisper output | 56 | 53 | 0.82 | 0.95 | 0.9% (12 of 1307) |
 | injected sentence | 122 | 120 | 0.92 | 0.98 | 2.3% |
@@ -25,7 +25,7 @@ Thresholds were adjusted while looking at this set, so these numbers are optimis
 
 Voices: Daniel (en-GB), Karen (en-AU), Moira (en-IE), Rishi (en-IN), Tessa (en-ZA), Grandpa (en-US).
 
-| | invented words | caught | precision | recall | real words wrongly flagged |
+| | hallucinated words | caught | precision | recall | real words wrongly flagged |
 |---|---:|---:|---:|---:|---:|
 | Whisper output | 119 | 104 | 0.87 | 0.87 | 1.4% (16 of 1131) |
 | injected sentence | 122 | 116 | 0.92 | 0.95 | 2.6% |
@@ -35,7 +35,7 @@ Voices: Daniel (en-GB), Karen (en-AU), Moira (en-IE), Rishi (en-IN), Tessa (en-Z
 - All speech is synthetic. Real recordings have breaths, crosstalk, reverb and disfluent speech that TTS doesn't.
 - 40 clips is small. Treat the numbers as a sanity check, not a benchmark.
 - Mishearings where one word is swapped for a similar one ("Plan" -> "Plant") mostly aren't flagged. The tool targets text with no sound behind it, not every recognition error.
-- A short invented word glued to the start of real speech (Whisper's habit of adding "The") is often marked `unclear` rather than `unheard`.
+- A short hallucinated word glued to the start of real speech (Whisper's habit of adding "The") is often marked `unclear` rather than `unheard`.
 
 ## Which parts matter (ablation)
 
@@ -45,7 +45,7 @@ Voices: Daniel (en-GB), Karen (en-AU), Moira (en-IE), Rishi (en-IN), Tessa (en-Z
 - **forced**: standard forced alignment. Every word must be placed, with no skip edges or free gaps, and the same verdict rules.
 - **no_letters**: Earwitness's alignment and voice check, ignoring the per-letter evidence.
 
-Held-out synthetic clips, real Whisper output (inventions sit in long pauses):
+Held-out synthetic clips, real Whisper output (hallucinations sit in long pauses):
 
 | method | caught | precision | real words wrongly flagged |
 |---|---:|---:|---:|
@@ -62,14 +62,14 @@ LibriSpeech dev-clean-2, continuous read speech with no pauses to hide in. A mad
 | no_letters | 916/940 (97%) | 0.92 | 80 (2.8%) |
 | full | 916/940 (97%) | 0.92 | 75 (2.7%) |
 
-Whisper's real inventions on the same set (tiny and base, 97 invented words, mostly single words like "a" and "the"):
+Whisper's real hallucinations on the same set (tiny and base, 97 hallucinated words, mostly single words like "a" and "the"):
 
 | method | caught | real words wrongly flagged |
 |---|---:|---:|
 | forced | 26/97 | 0 |
 | full | 52/97 | 0 |
 
-What this says: when inventions sit in silence, almost any alignment finds them, and Whisper's own timestamps do too, at three times the false flags. When there is no silence, standard forced alignment smears the invented words over real speech and misses four out of five. The skip edges in the alignment graph are what make the difference. The per-letter evidence adds little on top of the voice check in these tests.
+What this says: when hallucinations sit in silence, almost any alignment finds them, and Whisper's own timestamps do too, at three times the false flags. When there is no silence, standard forced alignment smears the hallucinated words over real speech and misses four out of five. The skip edges in the alignment graph are what make the difference. The per-letter evidence adds little on top of the voice check in these tests.
 
 ## Misspelt medicine names
 

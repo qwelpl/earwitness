@@ -11,7 +11,7 @@
   "short": "Morphine order",
   "model": "tiny.en",
   "spoken": "Bed four is a seventy two year old man with chest pain. Get an ECG and a troponin. His pain is eight out of ten. Give morphine, four milligrams, IV.",
-  "note": "55 s ER verbal orders. Whisper invents four more \"5 milligrams\" doses."
+  "note": "55 s ER verbal orders. Whisper hallucinates four more \"5 milligrams\" doses."
  },
  {
   "file": "stroke_patient.wav",

@@ -9,7 +9,7 @@ FRAME_S = 0.02
 # speech that's missing from the transcript doesn't drag real words around.
 WILDCARD = 3.0
 # Cost per letter of declaring a word absent from the audio instead of placing
-# it. A word the audio really contains costs ~0 to place, an invented word costs
+# it. A word the audio really contains costs ~0 to place, a hallucinated word costs
 # far more than this to force onto silence or someone else's speech.
 SKIP = 2.5
 SKIP_BASE = 3.0
