@@ -158,6 +158,13 @@ kbd { font: 11px var(--mono); border: 1px solid var(--line); border-bottom-width
   display: grid; place-items: center; font-size: 11px;
 }
 .finding q { font: 17px/1.35 var(--serif); quotes: "\201C" "\201D"; display: block; }
+.finding.drug { border-left-color: var(--amber); font: 17px/1.35 var(--serif); }
+.finding.drug:hover { border-color: #e3cfa6; border-left-color: var(--amber); }
+.finding.drug .pb { background: var(--amber); }
+.finding.drug q { display: inline; }
+.finding.drug .when, .finding.drug .why { font-family: var(--sans); }
+.finding.drug .when { font-family: var(--mono); }
+.pop .suggest { font-size: 14px; margin: 0 0 10px; padding: 8px 10px; background: #fbf1dc; border-radius: 4px; }
 .finding .when { font: 12px var(--mono); color: var(--ink-2); display: block; margin: 4px 0 2px; }
 .finding .why { font-size: 13px; color: var(--ink-2); display: block; }
 .none { font-size: 14px; color: var(--ink-2); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 14px; }

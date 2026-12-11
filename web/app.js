@@ -289,7 +289,7 @@ function renderProse() {
 }
 
 function renderClean() {
-  const kept = result.words.filter((w) => w.verdict !== "unheard").map((w) => w.word);
+  const kept = result.words.filter((w) => w.verdict !== "unheard").map((w) => w.suggest || w.word);
   $("clean").textContent = kept.join(" ");
 }
 
@@ -303,8 +303,9 @@ function renderFindings() {
   const box = $("findings");
   box.innerHTML = "";
   const n = result.claims.length;
-  $("findingsHead").textContent = n ? "What to check" : "Nothing flagged";
-  if (!n) {
+  const drugs = result.words.map((w, i) => [w, i]).filter(([w]) => w.suggest);
+  $("findingsHead").textContent = n || drugs.length ? "What to check" : "Nothing flagged";
+  if (!n && !drugs.length) {
     box.innerHTML = `<div class="none">No passage in this transcript is missing from the audio. Try pasting the transcript with a sentence of your own added, and check again.</div>`;
     return;
   }
@@ -320,6 +321,19 @@ function renderFindings() {
     b.onclick = () => playFlag(k);
     box.appendChild(b);
   });
+  // misspelt medicine names: speech is there, but the word isn't
+  for (const [w, i] of drugs) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "finding drug";
+    b.dataset.i = i;
+    b.innerHTML = `<span class="pb" aria-hidden="true">&#9654;</span>
+      <span><q>${esc(w.word)}</q> is probably <b>${esc(w.suggest)}</b>
+      <span class="when">${sec(w.start)}</span>
+      <span class="why">Not a word. "${esc(w.suggest)}" fits the sound better.</span></span>`;
+    b.onclick = () => selectWord(i, true);
+    box.appendChild(b);
+  }
 }
 
 function selectWord(i, play) {
@@ -358,6 +372,7 @@ function showPop(w, el) {
   pop.innerHTML = `
     <div class="pw ${w.verdict}">${esc(w.word)}</div>
     <div class="state"><span class="dot" style="background:${color}"></span>${label}</div>
+    ${w.suggest ? `<p class="suggest">Not a word. Probably <b>${esc(w.suggest)}</b>: that spelling fits the sound better than the transcript's.</p>` : ""}
     <p class="facts">${facts}</p>
     ${letters ? `<div class="letters">${letters}</div><p class="cap">How well each letter matches the sound</p>` : ""}
     ${w.start != null ? `<button type="button" class="play" id="popPlay">&#9654; Play this part</button>` : ""}`;
