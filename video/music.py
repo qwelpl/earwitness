@@ -24,6 +24,7 @@ ROOTS = [38, 34, 41, 36]
 
 # how busy the music is in each part: pad, sub, arpeggio, drums
 LEVELS = {
+    "intro": (0.8, 0.6, 0.6, 0.0),
     "cold": (0.7, 0.0, 0.0, 0.0),
     "title": (1.0, 0.8, 0.8, 0.0),
     "problem": (0.8, 0.6, 0.3, 0.0),
@@ -39,7 +40,7 @@ LEVELS = {
 }
 
 # moments that get a low hit: (part, seconds into it)
-HITS = [("cold", 6.6), ("problem", 38.6), ("stakes", 5.2), ("how", 18.0)]
+HITS = [("intro", 9.7), ("cold", 6.6), ("problem", 38.6), ("stakes", 5.2), ("how", 18.0)]
 # where the music cuts out entirely: the invented line appearing in the problem scene
 DROPS = [("problem", 33.6, 38.5)]
 

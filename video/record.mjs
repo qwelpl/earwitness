@@ -18,8 +18,8 @@ const only = names => {
   return picked.length ? picked : names
 }
 
-const ORDER = ['cold', 'title', 'problem', 'stakes', 'landscape', 'transcribe', 'check', 'how', 'versus', 'results', 'real', 'end']
-const SCENES = ['cold', 'title', 'problem', 'stakes', 'landscape', 'how', 'versus', 'results', 'end']
+const ORDER = ['intro', 'cold', 'title', 'problem', 'stakes', 'landscape', 'transcribe', 'check', 'how', 'versus', 'results', 'real', 'end']
+const SCENES = ['intro', 'cold', 'title', 'problem', 'stakes', 'landscape', 'how', 'versus', 'results', 'end']
 
 const box = (page, sel) => page.locator(sel).first().boundingBox()
 const visible = (page, id) => page.waitForSelector(`#${id}:not([hidden])`, { timeout: 120000 })

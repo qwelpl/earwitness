@@ -150,6 +150,74 @@ function drawWave({ g, w, h }, upto, { band = 0, playhead = null, glow = 0 } = {
 
 const scenes = {}
 
+// before anything: what Whisper is, what it's used for, and that it hallucinates
+scenes.intro = {
+  duration: 19,
+  setup() {
+    this.name = splitWords(el(`<div class="head" style="font-size:96px">OpenAI's Whisper</div>`, 'left:110px;top:120px'))
+    this.what = el(`<p class="sub" style="font-size:30px;color:var(--ink);width:1100px">A speech-to-text AI. It listens to audio and writes down what was said.</p>`, 'left:114px;top:255px')
+    this.facts = el(`<div class="small" style="font-size:19px">Released by OpenAI in 2022, free and open source. Trained on 680,000 hours of audio.</div>`, 'left:114px;top:320px')
+    this.wave = canvas(114, 420, 560, 140)
+    this.arrow = el(`<div style="font:400 60px var(--sans);color:var(--quiet)">&rarr;</div>`, 'left:700px;top:448px')
+    this.typed = el(`<p class="prose" style="font-size:30px;line-height:1.45"><span class="t"></span><span class="caret"></span></p>`,
+      'left:790px;top:430px;width:700px;padding:22px 28px;background:#fff;border:1px solid var(--line);border-radius:10px')
+    this.t = this.typed.querySelector('.t')
+    this.t.style.opacity = 1
+    this.caret = this.typed.querySelector('.caret')
+    this.line = '"Take two tablets every six hours."'
+
+    const uses = ['Captions', 'Meeting notes', 'Voicemails', "Doctor's visits"]
+    this.usesHead = el(`<div class="label">What it's used for</div>`, 'left:114px;top:640px')
+    this.uses = uses.map((u, i) => el(`<div style="font:500 26px var(--sans);padding:10px 20px;border:1.5px solid ${i === 3 ? 'var(--red)' : 'var(--line)'};border-radius:99px;background:#fff;color:${i === 3 ? 'var(--red)' : 'var(--ink)'}">${u}</div>`,
+      `left:${114 + [0, 170, 395, 590][i]}px;top:680px`))
+    this.nabla = el(`<p class="sub" style="font-size:21px;width:1100px">One Whisper-based tool for doctors' notes was used by <b style="color:var(--ink)">over 30,000 clinicians</b>, on about <b style="color:var(--ink)">7 million</b> medical visits.<br><span class="small">AP News, October 2024</span></p>`, 'left:114px;top:750px')
+
+    this.prob = splitWords(el(`<div class="head" style="font-size:104px">It <span class="red">hallucinates.</span></div>`, 'left:110px;top:150px'))
+    this.probSub = el(`<p class="sub" style="font-size:32px;color:var(--ink);width:1200px">When the audio goes quiet, Whisper can write whole sentences that nobody said. They look exactly like the real ones.</p>`, 'left:114px;top:300px')
+    this.s1 = el(`<div class="big red" style="font-size:120px">8 in 10</div><p class="sub" style="font-size:24px;color:var(--ink);margin-top:10px">public-meeting transcripts had hallucinations,<br>in one researcher's check</p>`, 'left:114px;top:450px')
+    this.s2 = el(`<div style="font:500 40px/1.3 var(--serif);width:600px">"decision-making contexts"</div><p class="sub" style="font-size:24px;color:var(--ink);margin-top:14px">are where OpenAI itself says<br>not to use Whisper</p>`, 'left:860px;top:470px')
+    this.src = el(`<div class="small" style="font-size:15px">Sources: OpenAI (2022); AP News, "Researchers say an AI-powered transcription tool used in hospitals invents things no one ever said" (Oct 2024).</div>`, 'left:114px;top:800px;width:1380px')
+  },
+  render(t) {
+    camera(t, [[0, 800, 450, 1.04], [9.4, 800, 450, 1], [9.8, 800, 450, 1.06], [19, 800, 450, 1]])
+    const A = 9.6
+    words(this.name, t, 0.2, A)
+    show(this.what, t, 1.0, A)
+    show(this.facts, t, 1.6, A)
+    for (const n of [this.arrow, this.typed]) show(n, t, 2.4, A, 14)
+    // a voice turning into words
+    const { g, w, h } = this.wave
+    g.clearRect(0, 0, w, h)
+    const k = span(t, 2.2, 2.8) * (1 - span(t, A, A + 0.5))
+    if (k > 0) {
+      g.fillStyle = INK
+      g.globalAlpha = k
+      for (let i = 0; i < 70; i++) {
+        const x = i * 8
+        const env = Math.max(0, Math.sin(i * 0.21 + 0.4)) * (0.35 + 0.65 * Math.abs(Math.sin(i * 1.7 + t * 6)))
+        const amp = (h / 2 - 8) * env * (t < 5.6 ? 1 : 0.15)
+        g.fillRect(x, h / 2 - amp, 5, Math.max(2, amp * 2))
+      }
+      g.globalAlpha = 1
+    }
+    this.t.textContent = this.line.slice(0, Math.floor(this.line.length * lin(t, 2.8, 5.4)))
+    this.caret.style.opacity = t < 6 && Math.floor(t * 2.2) % 2 === 0 ? 1 : 0
+    show(this.usesHead, t, 5.6, A)
+    this.uses.forEach((u, i) => {
+      show(u, t, 5.8 + i * 0.3, A, 18)
+      if (t < A) u.style.transform += ` scale(${Math.max(0.01, pop(t, 5.8 + i * 0.3, 0.6))})`
+    })
+    show(this.nabla, t, 7.2, A)
+
+    words(this.prob, t, A + 0.2, 1e9, 0.12)
+    show(this.probSub, t, A + 1.2)
+    show(this.s1, t, A + 3)
+    this.s1.querySelector('.big').textContent = `${Math.round(8 * span(t, A + 3, A + 4.2))} in 10`
+    show(this.s2, t, A + 4.6)
+    show(this.src, t, A + 5.4)
+  },
+}
+
 // cold open: the transcript, then the line nobody said, struck
 scenes.cold = {
   duration: 10,
