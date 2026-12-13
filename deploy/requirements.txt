@@ -1,0 +1,10 @@
+# Dependencies for the hosted demo on Vercel (see deploy/vercel.sh). Leaves out
+# PyAV: the browser sends 16 kHz WAV, and faster-whisper is vendored without it.
+numpy>=1.26
+onnxruntime>=1.17
+ctranslate2>=4.0,<5
+tokenizers>=0.13,<1
+tqdm
+fastapi>=0.110
+python-multipart>=0.0.9
+huggingface_hub>=0.21

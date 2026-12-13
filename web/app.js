@@ -14,6 +14,11 @@ const pct = (v) => Math.round(v * 100) + "%";
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const query = new URLSearchParams(location.search);
 
+async function loadModels() {
+  const have = await (await fetch("/api/models")).json();
+  for (const o of [...$("model").options]) if (!have.includes(o.value)) o.remove();
+}
+
 async function loadSamples() {
   const list = await (await fetch("/api/samples")).json();
   const box = $("samples");
@@ -133,10 +138,41 @@ function setStatus(msg, err) {
   $("status").classList.toggle("err", !!err);
 }
 
-function audioForm() {
+// Decode uploads and recordings in the browser and send 16 kHz mono WAV, so the
+// server never needs ffmpeg. Falls back to the original file if decoding fails.
+async function toWav(blob) {
+  try {
+    const ctx = new AudioContext();
+    const decoded = await ctx.decodeAudioData(await blob.arrayBuffer());
+    ctx.close();
+    const n = Math.ceil(decoded.duration * 16000);
+    const off = new OfflineAudioContext(1, n, 16000);
+    const src = off.createBufferSource();
+    src.buffer = decoded;
+    src.connect(off.destination);
+    src.start();
+    const x = (await off.startRendering()).getChannelData(0);
+    const out = new DataView(new ArrayBuffer(44 + x.length * 2));
+    const str = (o, t) => [...t].forEach((c, i) => out.setUint8(o + i, c.charCodeAt(0)));
+    str(0, "RIFF"); out.setUint32(4, 36 + x.length * 2, true); str(8, "WAVEfmt ");
+    out.setUint32(16, 16, true); out.setUint16(20, 1, true); out.setUint16(22, 1, true);
+    out.setUint32(24, 16000, true); out.setUint32(28, 32000, true);
+    out.setUint16(32, 2, true); out.setUint16(34, 16, true);
+    str(36, "data"); out.setUint32(40, x.length * 2, true);
+    x.forEach((v, i) => out.setInt16(44 + i * 2, Math.max(-1, Math.min(1, v)) * 32767, true));
+    return new Blob([out], { type: "audio/wav" });
+  } catch {
+    return blob;
+  }
+}
+
+async function audioForm() {
   const fd = new FormData();
-  if (picked.blob) fd.append("audio", picked.blob, picked.file || picked.name);
-  else fd.append("sample", picked.sample);
+  if (picked.blob) {
+    picked.wav ??= await toWav(picked.blob);
+    const name = picked.wav === picked.blob ? picked.file || picked.name : "upload.wav";
+    fd.append("audio", picked.wav, name);
+  } else fd.append("sample", picked.sample);
   fd.append("model", $("model").value);
   return fd;
 }
@@ -175,7 +211,7 @@ $("go").onclick = async () => {
     if (!text) return setStatus("Paste a transcript first, or let Whisper transcribe it.", true);
     return runCheck(text, "your transcript", $("go"), $("status"));
   }
-  const body = await post("/api/transcribe", audioForm(), $("go"), $("status"), `${modelName()} is transcribing`);
+  const body = await post("/api/transcribe", await audioForm(), $("go"), $("status"), `${modelName()} is transcribing`);
   if (!body) return;
   whisperText = body.transcript;
   $("paste").value = body.transcript;
@@ -190,7 +226,7 @@ $("go").onclick = async () => {
 $("verify").onclick = () => runCheck(whisperText, "transcribed by " + modelName(), $("verify"), $("stageStatus"));
 
 async function runCheck(text, from, button, status) {
-  const fd = audioForm();
+  const fd = await audioForm();
   fd.append("transcript", text);
   const n = text.split(/\s+/).length;
   const body = await post("/api/check", fd, button, status, `Earwitness is checking ${n} words against the audio`);
@@ -535,4 +571,5 @@ window.addEventListener("resize", () => {
   const el = document.querySelector(`.w[data-i="${selected}"]`);
   if (el && !$("pop").hidden) showPop(result.words[selected], el);
 });
+loadModels();
 loadSamples();
