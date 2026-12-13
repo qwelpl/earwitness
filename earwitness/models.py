@@ -1,14 +1,38 @@
 import json
+import os
+import shutil
 from pathlib import Path
 
 import numpy as np
 import onnxruntime as ort
 
-MODELS = Path(__file__).resolve().parent.parent / "models"
+MODELS = Path(os.environ.get("EARWITNESS_MODELS", Path(__file__).resolve().parent.parent / "models"))
 FRAME = 320  # wav2vec2 hop, 20 ms at 16 kHz
+
+FILES = [
+    ("Xenova/wav2vec2-base-960h", "onnx/model_q4.onnx", "wav2vec2_q4.onnx"),
+    ("Xenova/wav2vec2-base-960h", "vocab.json", "vocab.json"),
+    ("onnx-community/silero-vad", "onnx/model.onnx", "silero_vad.onnx"),
+]
+
+
+def fetch(verbose=False):
+    """Downloads the two ONNX models (about 92 MB) into MODELS if missing."""
+    from huggingface_hub import hf_hub_download
+    MODELS.mkdir(parents=True, exist_ok=True)
+    for repo, name, dst in FILES:
+        if (MODELS / dst).exists():
+            if verbose:
+                print("have", dst)
+            continue
+        shutil.copy(hf_hub_download(repo, name), MODELS / dst)
+        if verbose:
+            print("got", dst)
 
 
 def _session(name):
+    if not (MODELS / name).exists():
+        fetch()
     opts = ort.SessionOptions()
     opts.log_severity_level = 3
     return ort.InferenceSession(str(MODELS / name), opts, providers=["CPUExecutionProvider"])

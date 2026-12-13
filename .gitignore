@@ -12,3 +12,4 @@ eval/clips/*.wav
 eval/heldout/*.wav
 eval/pauses/clips/
 demo/out/
+.vercel

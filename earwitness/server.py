@@ -1,5 +1,6 @@
 import io
 import json
+import os
 import threading
 import time
 from pathlib import Path
@@ -14,7 +15,8 @@ from .check import acoustic, check, vad, whisper_transcribe
 ROOT = Path(__file__).resolve().parent.parent
 SAMPLES = ROOT / "samples"
 WEB = ROOT / "web"
-MODELS = ["tiny.en", "base.en", "small.en"]
+# The hosted demo leaves out small.en: it would not fit in the function's /tmp.
+MODELS = os.environ.get("EARWITNESS_WHISPER", "tiny.en,base.en,small.en").split(",")
 
 app = FastAPI()
 lock = threading.Lock()
@@ -22,8 +24,16 @@ lock = threading.Lock()
 
 @app.on_event("startup")
 def warm():
+    # On Vercel the models are downloaded on first use instead, so startup stays short.
+    if os.environ.get("EARWITNESS_LAZY"):
+        return
     acoustic()
     vad()
+
+
+@app.get("/api/models")
+def models():
+    return MODELS
 
 
 @app.get("/api/samples")

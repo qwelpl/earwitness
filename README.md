@@ -1,5 +1,7 @@
 # Earwitness
 
+**[Try the live demo →](https://earwitness-ten.vercel.app)**
+
 Speech-to-text models sometimes write sentences nobody said. Koenecke et al. ("Careless Whisper", FAccT 2024) found hallucinated text in 1.4% of Whisper transcriptions, and 38% of those hallucinations were harmful: made-up violence, false associations, false authority. It happens most when there are long pauses, which is common for people with aphasia. In medical, legal and caseworker transcripts these sentences look exactly like the real ones.
 
 ## Demo videos
@@ -61,6 +63,10 @@ Checking a 35 s clip takes about 2 s on an M-series laptop CPU, plus Whisper tim
 
 ## Run it
 
+The [live demo](https://earwitness-ten.vercel.app) offers Whisper tiny and base only, and runs on a shared CPU, so a check takes about 20 s, longer after it has been idle. Whisper's output also varies by machine: some samples that hallucinate on a Mac come back clean there.
+
+Locally:
+
 ```
 pip install -r requirements.txt
 python get_models.py          # ~92 MB into ./models
@@ -76,6 +82,8 @@ python -m earwitness clip.wav                      # transcribe with whisper bas
 python -m earwitness clip.wav -m small.en
 python -m earwitness clip.wav -t @transcript.txt   # check an existing transcript
 ```
+
+Hosted demo: `deploy/vercel.sh` builds a slim copy (models bundled, no PyAV; the browser sends 16 kHz WAV) and deploys it with the Vercel CLI.
 
 Tests: `python -m pytest tests`. Evaluation: `python eval/make_clips.py && python eval/whisper_runs.py tiny.en base.en small.en && python eval/score.py` (needs macOS for `say`).
 
