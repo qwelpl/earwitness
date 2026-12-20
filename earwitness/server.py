@@ -3,6 +3,7 @@ import json
 import os
 import threading
 import time
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
@@ -18,17 +19,18 @@ WEB = ROOT / "web"
 # The hosted demo leaves out small.en: it would not fit in the function's /tmp.
 MODELS = os.environ.get("EARWITNESS_WHISPER", "tiny.en,base.en,small.en").split(",")
 
-app = FastAPI()
-lock = threading.Lock()
 
-
-@app.on_event("startup")
-def warm():
+@asynccontextmanager
+async def warm(app):
     # On Vercel the models are downloaded on first use instead, so startup stays short.
-    if os.environ.get("EARWITNESS_LAZY"):
-        return
-    acoustic()
-    vad()
+    if not os.environ.get("EARWITNESS_LAZY"):
+        acoustic()
+        vad()
+    yield
+
+
+app = FastAPI(lifespan=warm)
+lock = threading.Lock()
 
 
 @app.get("/api/models")
