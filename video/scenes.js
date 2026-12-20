@@ -761,24 +761,23 @@ scenes.models = {
   duration: 5.5,
   setup() {
     this.h = splitWords(el(`<div class="head" style="font-size:54px">Not just Whisper.</div>`, 'left:110px;top:90px'))
-    this.sub = el(`<p class="sub" style="font-size:23px">The same recordings, transcribed by two other speech models.</p>`, 'left:112px;top:180px')
+    this.sub = el(`<p class="sub" style="font-size:23px">The same recordings, run through 9 other speech-to-text setups, with long noisy gaps.</p>`, 'left:112px;top:180px')
     const row = (top, name, made, flagged, wrong, red) => el(`<div style="display:grid;grid-template-columns:360px 330px 300px 420px;align-items:baseline;font:500 30px var(--sans);color:var(--ink)">
       <div style="font:600 32px var(--serif)">${name}</div><div${red ? ' class="red"' : ''}>${made}</div><div>${flagged}</div><div>${wrong}</div></div>`, `left:112px;top:${top}px`)
     this.head = el(`<div style="display:grid;grid-template-columns:360px 330px 300px 420px" class="label">
       <div>model</div><div>made up text in</div><div>flagged by Earwitness</div><div>real words wrongly flagged</div></div>`, 'left:112px;top:290px')
     this.rows = [
       row(350, 'Whisper', '28 of 360', 'all 28', '4 of 19,118', true),
-      row(440, 'Vosk', '4 of 120', 'all 4', '6 of 6,295', true),
-      row(530, 'Moonshine', '0 of 240', 'nothing to flag', '3 of 12,022', false),
+      row(450, '9 other models', '85 of 1,380', '83', '295 of 69,455', true),
     ]
-    this.foot = el(`<p class="sub" style="width:1300px;font-size:23px">Moonshine drops words instead of inventing them, so there Earwitness has to stay quiet. It does.</p>`, 'left:112px;top:660px')
+    this.foot = el(`<p class="sub" style="width:1300px;font-size:23px">Moonshine, Vosk, Parakeet, Canary, Conformer, Zipformer. They make up filler and loops, not sentences; Earwitness struck 3,681 of the 3,689 words they made up in the gaps.</p>`, 'left:112px;top:660px')
   },
   render(t) {
     camera(t, drift(t, 5.5, 0.03))
     words(this.h, t, 0.2)
     show(this.sub, t, 0.6)
     show(this.head, t, 1.0)
-    this.rows.forEach((r, i) => show(r, t, 1.3 + i * 0.5))
+    this.rows.forEach((r, i) => show(r, t, 1.3 + i * 0.7))
     show(this.foot, t, 3.2)
   },
 }
@@ -788,7 +787,7 @@ scenes.end = {
   setup() {
     this.a = splitWords(el(`<div class="head" style="font-size:72px">Speech-to-text tells you what was said.</div>`, 'left:150px;top:250px'))
     this.b = splitWords(el(`<div class="head red" style="font-size:72px">Earwitness tells you what wasn't.</div>`, 'left:150px;top:350px'))
-    this.name = el(`<div style="font:700 52px var(--serif)">Earwitness</div><div class="uline"></div><p class="sub" style="margin-top:14px">For anyone reading a transcript they can't re-listen to. Tested on Whisper, Vosk and Moonshine.</p>`, 'left:152px;top:560px')
+    this.name = el(`<div style="font:700 52px var(--serif)">Earwitness</div><div class="uline"></div><p class="sub" style="margin-top:14px">For anyone reading a transcript they can't re-listen to. Tested on Whisper and 9 other speech models.</p>`, 'left:152px;top:560px')
     this.event = el(`<div style="display:flex;gap:56px;font:500 26px var(--sans);color:var(--ink)">
       <div><span class="label" style="margin-right:12px">Try it in one click</span>earwitness-ten.vercel.app</div>
       <div><span class="label" style="margin-right:12px">Code</span>github.com/qwelpl/earwitness</div></div>`, 'left:154px;top:720px')
