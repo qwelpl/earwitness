@@ -116,3 +116,11 @@ def test_number_words():
     assert number_words(42) == "forty two"
     assert number_words(115) == "one hundred fifteen"
     assert number_words(1984) == "nineteen eighty four"
+
+
+def test_all_caps_transcript_spelled_as_words():
+    vocab = {c: i for i, c in enumerate("_|ABCDEFGHIJKLMNOPQRSTUVWXYZ'")}
+    caps = word_letters(["THE", "CAT", "SAT"], vocab)
+    lower = word_letters(["the", "cat", "sat"], vocab)
+    assert caps == lower
+    assert word_letters(["the", "NHS"], vocab)[1] != word_letters(["the", "nhs"], vocab)[1]

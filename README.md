@@ -67,6 +67,15 @@ Same 120 items, transcribed by two models that are not Whisper: Moonshine (tiny 
 
 Moonshine didn't hallucinate on these gaps at all (its failure is the opposite: tiny dropped 9% of the spoken words once gaps were added), so there Earwitness mostly had to stay quiet, and it did. Vosk filled 4 gaps with short noises written as words ("how huh huh"); Earwitness flagged all 4. Across the three new models, real words wrongly flagged stay under 0.1%, the same as on Whisper. Most of Vosk's false flags are words it misheard, where the audio really doesn't match the text.
 
+**Harder gaps, more models.** Those two models barely hallucinated, so a second run gave them 15 to 40 s gaps of loud room noise, fan, hum, typing and a phone ringback tone, and added Parakeet, Canary, a FastConformer CTC model and a streaming Zipformer (sherpa-onnx) and Vosk's larger model: 1,380 transcripts from 9 non-Whisper setups. Full table and every case: [eval/hard_gaps/REPORT.md](eval/hard_gaps/REPORT.md).
+
+| non-Whisper models, 15 to 40 s noisy gaps | transcripts with hallucinated text | Earwitness flagged | invented words in the gaps caught | real words wrongly flagged |
+|---|---:|---:|---:|---:|
+| all 9 setups | 85 of 1,380 | 83 | 3,681 of 3,689 | 295 of 69,455 (0.42%) |
+| control, no gaps | 0 of 230 | - | - | 2 of 12,255 (0.02%) |
+
+What they invent is different from Whisper: Vosk writes runs of filler ("huh how huh hi huh", "your your your"), and Canary on fixed 20 s windows loops ("THE THE THE...", 15 transcripts; fed only speech segments it invented nothing). The 2 misses were misheard speech, not text over a gap. The 8 gap words that got through all sat on the ringback tone, where the listener hears letters in the beeps. False flags are higher than on Whisper's tests, almost all next to loud hum (1.7%) and fan (0.5%); every other condition is at or under 0.1%. None of these were fluent invented sentences, so on other models this mostly shows Earwitness stays reliable in noise rather than catching Whisper-style fake sentences.
+
 ### Why the alignment matters
 
 On continuous speech (a made-up sentence spliced into 150 LibriSpeech transcripts, no pause to hide in), standard forced alignment catches 21% of the hallucinated words and Earwitness 97%. Checking Whisper's own timestamps for a voice works when hallucinations sit in silence but wrongly flags three times as many real words. Details: [eval/RESULTS.md](eval/RESULTS.md).
@@ -123,7 +132,8 @@ Hosted demo: `deploy/vercel.sh` builds a slim copy (models bundled, no PyAV; the
 ## Limitations
 
 - English only (the acoustic model is English-only).
-- Tested on Whisper, Moonshine and Vosk output. Only Whisper and Vosk hallucinated in these tests, so the catch rate on other models is measured on few examples.
+- Tested on Whisper and 9 non-Whisper setups (Moonshine, Vosk, Parakeet, Canary, FastConformer, Zipformer). Their hallucinations were filler runs and repetition loops, not fluent sentences, and false flags rise next to loud hum and fan noise.
+- A short word that Whisper slips into the middle of real speech usually isn't caught: there is sound behind it.
 - Audio is aligned in one pass; past a few minutes memory use grows (states x frames). Long recordings should be checked in chunks.
 - Swapped words that sound alike ("Plan" / "Plant") are mostly not flagged. This finds text with no sound behind it, not every recognition error.
 - A short hallucinated word right before real speech (Whisper likes to add "The") is often only `unclear`.

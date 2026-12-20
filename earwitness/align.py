@@ -16,9 +16,12 @@ SKIP_BASE = 3.0
 
 
 def word_letters(words, vocab):
+    # some recognisers write everything in capitals; don't read "THE" as T-H-E then
+    text = "".join(words)
+    shouting = any(c.isupper() for c in text) and not any(c.islower() for c in text)
     out = []
     for w in words:
-        ids = [vocab[c] for part in spoken(w) for c in part if c in vocab and c != "|"]
+        ids = [vocab[c] for part in spoken(w.lower() if shouting else w) for c in part if c in vocab and c != "|"]
         out.append(ids)
     return out
 
