@@ -20,7 +20,7 @@ Upload a recording (or record one in the browser). Whisper transcribes it, and y
 - A corrected view shows the transcript with the hallucinated text removed.
 - Misspelt medicine names get caught too. Whisper writes "eye-guprofen"; it isn't a word, and scoring "ibuprofen" against the same stretch of audio fits far better, so Earwitness suggests it. On 40,340 words of LibriSpeech it suggested a drug 0 times.
 
-It also works on transcripts from any other service: paste the text instead of using Whisper.
+It also works on transcripts from any other service: paste the text instead of using Whisper. We tested that on two other speech-to-text systems, below.
 
 In our main demo, a pharmacist tells a parent how to give their son ibuprofen: "Five milliliters, every six hours. No more than four doses in a day." Whisper adds "5 milliliters in a day." Nobody said it, and it contradicts the real dose. Earwitness crosses it out, and playing that moment gives you silence.
 
@@ -48,6 +48,16 @@ We didn't want to rely on one hand-picked example, so we measured how often this
 - After "Give morphine, 4 milligrams, IV." for a 72-year-old, Whisper wrote "4 milligrams, 5 milligrams, 5 milligrams, 5 milligrams, 5 milligrams".
 
 Both reproduce every time through the app, and Earwitness caught every hallucinated word in both and flagged no real words. The other ten repeated a dosing line, or put "For more information visit www.beadaholique.com" into an ER doctor's orders; Earwitness flagged all of them. The voices in these clips are synthetic (macOS voices); every transcript is real, unedited Whisper output.
+
+**Other speech-to-text models.** We ran the same 120 recordings through Moonshine (tiny and base) and Vosk (Kaldi, small English model) and scored them the same way.
+
+| | Transcripts with hallucinated text | Caught by Earwitness | Real words wrongly flagged |
+|---|---:|---:|---:|
+| Whisper tiny, base, small | 28 of 360 | 284 of 314 words (90%) | 4 of 19,118 |
+| Moonshine tiny and base | 0 of 240 | 1 of 12 words | 3 of 12,022 |
+| Vosk small | 4 of 120 | 31 of 40 words (78%) | 6 of 6,295 |
+
+Moonshine didn't invent text in the gaps; its failure is the opposite (tiny dropped 9% of the spoken words), so there Earwitness mostly had to stay quiet, and it did. Vosk filled 4 gaps with short noises written as words ("how huh huh"), and Earwitness flagged all 4. False flags stayed under 0.1% on every model. Only 4 non-Whisper hallucinations showed up, so the catch rate outside Whisper rests on few examples. Full table: `eval/other_models/REPORT.md`.
 
 **A real consultation.** To check this isn't just synthetic voices, we took real GP consultations from PriMock57 (real clinicians, staff playing patients, CC BY 4.0) and added pauses between turns. In one, the patient says "I take the pill, Microgynon." once; after the doctor's next question Whisper writes "I take the pill micro-gion on a regular basis." again, into silence. It reproduces every time, and Earwitness flags the whole sentence. Real conversation is harder: it also flagged 3 single real words in that clip, which is why it says where to listen rather than deleting anything on its own.
 
@@ -118,6 +128,7 @@ The hard part wasn't detecting silence. It was making sure the evidence for each
 ## Limits
 
 - English only.
+- Tested on Whisper, Vosk and Moonshine. Only Whisper and Vosk hallucinated in our tests, so outside Whisper the catch rate is measured on few examples.
 - The real-voice tests use read speech with added gaps. Spontaneous conversation, crosstalk and real hold music still need testing.
 - It finds text with no sound behind it, not every recognition error. Sound-alike swaps ("Euston" written as "Houston") aren't flagged.
 - Very long recordings need to be checked in chunks.

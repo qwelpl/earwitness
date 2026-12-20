@@ -456,8 +456,8 @@ scenes.landscape = {
     this.lab = el(`<div class="label">What people try today, and the catch</div>`, 'left:112px;top:170px')
     const rows = [
       ['Cut silence before transcribing', "Can't check a transcript you already have"],
-      ['Retrain Whisper', "Still research. Doesn't check your transcript"],
-      ["Trust Whisper's own confidence", 'Same model that made the mistake'],
+      ['Retrain the speech model', "Still research. Doesn't check your transcript"],
+      ["Trust the model's own confidence", 'Same model that made the mistake'],
       ['Standard alignment tools', 'Missed 79% of hallucinated words in my test'],
       ['Have a person re-listen', 'Takes as long as the recording, every time'],
     ]
@@ -786,9 +786,9 @@ scenes.models = {
 scenes.end = {
   duration: 9,
   setup() {
-    this.a = splitWords(el(`<div class="head" style="font-size:72px">Whisper tells you what was said.</div>`, 'left:150px;top:250px'))
+    this.a = splitWords(el(`<div class="head" style="font-size:72px">Speech-to-text tells you what was said.</div>`, 'left:150px;top:250px'))
     this.b = splitWords(el(`<div class="head red" style="font-size:72px">Earwitness tells you what wasn't.</div>`, 'left:150px;top:350px'))
-    this.name = el(`<div style="font:700 52px var(--serif)">Earwitness</div><div class="uline"></div><p class="sub" style="margin-top:14px">For anyone reading a transcript they can't re-listen to. Works on any transcript.</p>`, 'left:152px;top:560px')
+    this.name = el(`<div style="font:700 52px var(--serif)">Earwitness</div><div class="uline"></div><p class="sub" style="margin-top:14px">For anyone reading a transcript they can't re-listen to. Tested on Whisper, Vosk and Moonshine.</p>`, 'left:152px;top:560px')
     this.event = el(`<div style="display:flex;gap:56px;font:500 26px var(--sans);color:var(--ink)">
       <div><span class="label" style="margin-right:12px">Try it in one click</span>earwitness-ten.vercel.app</div>
       <div><span class="label" style="margin-right:12px">Code</span>github.com/qwelpl/earwitness</div></div>`, 'left:154px;top:720px')

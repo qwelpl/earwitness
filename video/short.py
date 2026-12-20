@@ -22,8 +22,8 @@ CUTS = [("intro", 0, 22.6), ("problem", 7.8, 53.5), ("landscape", 0, 21.0), ("ch
 HOOK = [("cold", 0.6, 12.6), ("intro", 0, 21.0), ("problem", 7.8, 53.5), ("landscape", 0, 15.5),
         ("check", 7.0, 44.5), ("versus", 0.8, 13.0), ("results", 0, 26.5), ("end", 0, 11.0)]
 # hook cut plus the other speech models
-MODELS = [("cold", 0.6, 12.6), ("intro", 0, 21.0), ("problem", 7.8, 50.0), ("landscape", 0, 15.5),
-          ("check", 7.0, 43.0), ("versus", 0.8, 14.0), ("results", 0, 24.0), ("models", 0, 7.5), ("end", 0, 11.0)]
+MODELS = [("cold", 0.6, 12.6), ("intro", 0, 25.5), ("problem", 8.3, 50.0), ("landscape", 0, 15.5),
+          ("check", 9.5, 43.0), ("versus", 0.8, 14.0), ("results", 0, 23.0), ("models", 0, 7.0), ("end", 0, 11.0)]
 if len(sys.argv) > 2:
     CUTS = {"hook": HOOK, "models": MODELS}[sys.argv[2]]
 
