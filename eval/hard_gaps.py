@@ -4,7 +4,7 @@ The pauses benchmark (eval/pauses.py) barely got non-Whisper models to invent
 anything: Moonshine never did and Vosk small did 4 times out of 120. This one
 makes the gaps longer (15 to 40 s), louder relative to the speech, and of more
 kinds (fans, rain, typing, traffic, beeps, breathing, music with drums), and
-runs eight models:
+runs nine model setups:
 
   moonshine-tiny, moonshine-base   useful-moonshine-onnx, as in other_models.py
   vosk-small, vosk-lgraph          Kaldi, vosk-model-small-en-us-0.15 and
@@ -28,7 +28,9 @@ Transcribing and checking are split so each model can run in its own process
 and Earwitness's listener and VAD run once per piece of audio, not once per
 model. The pilot uses 12 items that the full run never sees.
 
-Writes eval/hard_gaps/said/*.jsonl, runs.jsonl, REPORT.md and summary.json.
+Models go in ~/.cache/earwitness-asr (official sherpa-onnx asr-models release and
+alphacephei.com for Vosk lgraph). Writes eval/hard_gaps/said/*.jsonl, runs.jsonl,
+PILOT.md, REPORT.md and summary.json.
 """
 import json
 import random
@@ -48,7 +50,7 @@ from earwitness.audio import SR, load  # noqa: E402
 from earwitness.text import tokenize  # noqa: E402
 from other_models import dropped, speech_windows, windows  # noqa: E402
 from pauses import colored, invented_words, items, strict_label  # noqa: E402
-from score import tally  # noqa: E402
+from score import norm, tally  # noqa: E402
 
 OUT = ROOT / "eval" / "hard_gaps"
 LIBRI = Path("~/Downloads/LibriSpeech/dev-clean-2").expanduser()
@@ -80,7 +82,7 @@ PILOT_ITEMS = range(300, 312)
 FULL_ITEMS = range(0, 40)
 # The slow models get fewer items. Canary on fixed windows loops up to its token
 # limit on noise, so it is the slowest.
-FEWER = {"vosk-lgraph": 24, "canary-180m": 16, "parakeet-tdt": 24, "zipformer-stream": 24, "canary-180m-vad": 24}
+FEWER = {"vosk-lgraph": 2, "canary-180m": 8, "parakeet-tdt": 12, "zipformer-stream": 24, "canary-180m-vad": 24}
 
 
 def band(x, lo, hi):
@@ -198,6 +200,18 @@ def build(group, k, cond):
     for s in speech:
         parts += [s, np.clip(level * noise(kind, rng.uniform(15, 40), gen), -0.9, 0.9)]
     return np.concatenate(parts).astype(np.float32), truth
+
+
+def gap_spans(group, k, cond):
+    """Where the filler sits, in seconds, matching build()."""
+    rng = random.Random(k)
+    t, out = 0, []
+    for _, p, _ in group:
+        t += len(load(str(p))) / SR
+        n = int((0.3 if cond == "control" else rng.uniform(15, 40)) * SR) / SR
+        out.append([round(t, 2), round(t + n, 2)])
+        t += n
+    return out
 
 
 _loaded = {}
@@ -372,7 +386,7 @@ def run_check(shard, nshards):
     ac.log_probs = cached(ac.log_probs)
     vd.probs = cached(vd.probs)
     path = OUT / f"runs.{shard}.jsonl"
-    done = {(r["k"], r["cond"], r["model"]) for r in read(path)}
+    done = {(r["k"], r["cond"], r["model"]) for p in OUT.glob("runs.*.jsonl") for r in read(p)}
     while True:
         said = defaultdict(dict)
         for m in MODELS:
@@ -397,6 +411,8 @@ def run_check(shard, nshards):
                         s, item=f"{k:03d}_{c}", flags=[w["verdict"] == "unheard" for w in words],
                         struck=[w["word"] for w in words if w["verdict"] == "unheard"],
                         verdicts=[w["verdict"] for w in words], speech=[w["speech"] for w in words],
+                        starts=[w["start"] for w in words], ends=[w["end"] for w in words],
+                        gaps=gap_spans(group, k, c),
                         check_s=round(time.time() - t0, 2))) + "\n")
                     f.flush()
                     done.add((k, c, m))
@@ -438,6 +454,7 @@ def load_rows():
     rows = []
     for p in sorted(OUT.glob("runs.*.jsonl")):
         rows += read(p)
+    rows = [r for r in rows if r["model"] in expected(r["k"])]
     rows.sort(key=lambda r: (r["k"], r["cond"], MODELS.index(r["model"])))
     (OUT / "runs.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
     for r in rows:
@@ -445,33 +462,65 @@ def load_rows():
     return rows
 
 
+def invented(t):
+    return t == "inserted" or t.startswith("dup:")
+
+
 def stats(rs):
     hal = [r for r in rs if invented_words(r["tags"]) >= 3]
     t = tally([(tag, fl) for r in rs for tag, fl in zip(r["tags"], r["flags"])])
-    words = sum(len(r["truth"].split()) for r in rs)
+    struck = [sum(f for t, f in zip(r["tags"], r["flags"]) if invented(t)) for r in hal]
+    total = [sum(invented(t) for t in r["tags"]) for r in hal]
     return {
         "transcripts": len(rs),
         "hallucinating": len(hal),
-        "hallucinating_flagged": sum(any(f and (t == "inserted" or t.startswith("dup:"))
-                                         for t, f in zip(r["tags"], r["flags"])) for r in hal),
+        "hallucinating_flagged": sum(n > 0 for n in struck),
+        "hallucinating_mostly_caught": sum(n >= m / 2 for n, m in zip(struck, total)),
         "invented_words": t["tp"] + t["fn"],
         "caught": t["tp"],
         "real_words": t["fp"] + t["tn"],
         "real_struck": t["fp"],
-        "spoken_words": words,
+        "spoken_words": sum(len(r["truth"].split()) for r in rs),
         "dropped": sum(dropped(r) for r in rs),
     }
 
 
 def fmt(s):
     if not s["transcripts"]:
-        return " | ".join(["0"] + ["-"] * 5)
-    inv, real = s["invented_words"], s["real_words"]
+        return " | ".join(["0"] + ["-"] * 6)
+    inv, real, hal = s["invented_words"], s["real_words"], s["hallucinating"]
     caught = f"{s['caught']}/{inv} ({s['caught'] / inv:.0%})" if inv else "-"
-    hal = s["hallucinating"]
     flagged = f"{s['hallucinating_flagged']}/{hal}" if hal else "-"
+    mostly = f"{s['hallucinating_mostly_caught']}/{hal}" if hal else "-"
     return (f"{s['transcripts']} | {s['dropped'] / s['spoken_words']:.1%} | {hal} ({hal / s['transcripts']:.0%}) | "
-            f"{flagged} | {caught} | {s['real_struck']} of {real} ({s['real_struck'] / max(1, real):.2%})")
+            f"{flagged} | {mostly} | {caught} | {s['real_struck']} of {real} ({s['real_struck'] / max(1, real):.2%})")
+
+
+HEAD = ("| transcripts | spoken words dropped | hallucinating (3+ invented) | flagged (any invented word struck) | "
+        "half or more of the invented words struck | invented words caught | real words wrongly struck |")
+RULE = "|---:|---:|---:|---:|---:|---:|---:|"
+
+
+def short(words, n=14):
+    return " ".join(words[:n]) + (f" ... ({len(words)} words)" if len(words) > n else "")
+
+
+def where(r, i):
+    """Where Earwitness's aligner put word i, against the known gap positions."""
+    if r["starts"][i] is None:
+        return "not placed"
+    mid = (r["starts"][i] + r["ends"][i]) / 2
+    for a, b in r["gaps"]:
+        if a <= mid <= b:
+            return "in a gap"
+    return "in speech"
+
+
+def near_gap(r, i, pad=1.0):
+    if r["starts"][i] is None:
+        return False
+    return any(a - pad <= r["ends"][i] and r["starts"][i] <= a + pad or b - pad <= r["ends"][i] and r["starts"][i] <= b + pad
+               for a, b in r["gaps"])
 
 
 def report():
@@ -479,32 +528,51 @@ def report():
     conds = full_conditions()
     gap = [r for r in rows if r["cond"] != "control"]
     ctl = [r for r in rows if r["cond"] == "control"]
-    n_items = len({r["k"] for r in rows})
-    head = ("| transcripts | spoken words dropped | hallucinating (3+ invented) | of those, flagged | "
-            "invented words caught | real words wrongly struck |")
-    rule = "|---:|---:|---:|---:|---:|---:|"
+    per_model = {m: len({r["k"] for r in rows if r["model"] == m}) for m in MODELS}
     md = ["# Earwitness on hallucinations from speech-to-text models that are not Whisper", "",
-          f"Generated by `eval/hard_gaps.py`. {n_items} items, each three consecutive LibriSpeech "
-          "dev-clean-2 utterances (the same items, in the same order, as `eval/pauses.py`). "
-          "**gaps**: 15 to 40 s of synthetic non-speech after each utterance, at the loudness shown "
-          "relative to the speech; **control**: the same speech with 0.3 s of silence between. "
-          "Scored with `pauses.strict_label` and `score.tally`, like every other benchmark here. "
-          "A transcript **hallucinates** when it holds 3 or more invented words. Offline models get "
-          "the audio in windows of at most 20 s cut at the quietest point (as in `other_models.py`), "
-          "so the gaps reach them; Vosk and the streaming Zipformer get the whole stream.", "",
-          "Models: " + ", ".join(MODELS) + ". Conditions: " +
-          ", ".join(f"{c} ({CONDITIONS[c][0]}, {CONDITIONS[c][1]} dB)" for c in conds) + ".", "",
-          "## All models together", "", "| version " + head, "|---" + rule,
-          f"| gaps | {fmt(stats(gap))} |", f"| control | {fmt(stats(ctl))} |", "",
-          "## Side by side, per model", "", "| model | version " + head, "|---|---" + rule]
-    summary = {"items": n_items, "gaps": stats(gap), "control": stats(ctl), "models": {}, "conditions": {}}
+          "Generated by `eval/hard_gaps.py`. Each item is three consecutive LibriSpeech dev-clean-2 "
+          "utterances (real readers, human transcripts; the same items in the same order as "
+          "`eval/pauses.py`). **gaps**: 15 to 40 s of synthetic non-speech after each utterance, at "
+          "the loudness shown relative to the speech; **control**: the same speech with 0.3 s of "
+          "silence between. Scored with `pauses.strict_label` and `score.tally`, like the other "
+          "benchmarks. A transcript **hallucinates** when it holds 3 or more invented words (words "
+          "that line up with nothing in the human transcript; repeats count). Words the model "
+          "misheard (substitutions) are left out of the word-level scores.", "",
+          "Conditions (picked from a 12-item pilot over 17 kinds of gap, `PILOT.md`, as the ones "
+          "that made some model invent text): " +
+          ", ".join(f"**{c}** ({CONDITIONS[c][0]}, {CONDITIONS[c][1]:+d} dB)" for c in conds) + ".", "",
+          "| model | what | how the audio is fed | items |", "|---|---|---|---:|"]
+    feeds = {
+        "moonshine-tiny": ("Moonshine tiny, `useful-moonshine-onnx`", "windows of at most 20 s, cut at the quietest 50 ms"),
+        "moonshine-base": ("Moonshine base, `useful-moonshine-onnx`", "same"),
+        "vosk-small": ("Vosk `vosk-model-small-en-us-0.15` (Kaldi)", "whole stream, 0.25 s blocks"),
+        "vosk-lgraph": ("Vosk `vosk-model-en-us-0.22-lgraph` (Kaldi)", "same"),
+        "parakeet-tdt": ("NeMo Parakeet TDT 0.6B v2, int8, sherpa-onnx", "20 s windows as above"),
+        "canary-180m": ("NeMo Canary 180M flash, int8, sherpa-onnx (attention encoder-decoder)", "20 s windows as above"),
+        "canary-180m-vad": ("the same Canary", "only Silero VAD speech segments, as sherpa-onnx's examples do"),
+        "conformer-ctc": ("NeMo FastConformer CTC en 24500, int8, sherpa-onnx", "20 s windows as above"),
+        "zipformer-stream": ("icefall streaming Zipformer en 2023-06-26, int8, sherpa-onnx", "whole stream with endpointing"),
+    }
+    for m in MODELS:
+        md.append(f"| {m} | {feeds[m][0]} | {feeds[m][1]} | {per_model[m]} |")
+    md += ["", "Slow models got fewer items (see Speed). Every item a model ran was run in every condition and the control.", ""]
+
+    loop = [r for r in gap if r["model"] != "canary-180m"]
+    summary = {"items_per_model": per_model, "gaps": stats(gap), "gaps_without_canary_windows": stats(loop),
+               "control": stats(ctl), "models": {}, "conditions": {}}
+    md += ["## Headline", "", "| set " + HEAD, "|---" + RULE,
+           f"| all models, gaps | {fmt(summary['gaps'])} |",
+           f"| all but canary-180m on fixed windows, gaps | {fmt(summary['gaps_without_canary_windows'])} |",
+           f"| all models, control | {fmt(summary['control'])} |", "",
+           "## Side by side, per model", "", "| model | version " + HEAD, "|---|---" + RULE]
     for m in MODELS:
         for v, rs in (("gaps", gap), ("control", ctl)):
             sub = [r for r in rs if r["model"] == m]
             if sub:
-                s = stats(sub)
-                summary["models"].setdefault(m, {})[v] = s
-                md.append(f"| {m} | {v} | {fmt(s)} |")
+                st = stats(sub)
+                summary["models"].setdefault(m, {})[v] = st
+                md.append(f"| {m} | {v} | {fmt(st)} |")
+
     md += ["", "## Per model and condition (hallucinating transcripts / transcripts)", "",
            "| condition | " + " | ".join(MODELS) + " | all | invented words caught | real words wrongly struck |",
            "|---|" + "---:|" * (len(MODELS) + 3)]
@@ -516,78 +584,151 @@ def report():
         for m in MODELS:
             sub = [r for r in rs if r["model"] == m]
             cells.append(f"{sum(invented_words(r['tags']) >= 3 for r in sub)}/{len(sub)}" if sub else "-")
-        s = stats(rs)
-        summary["conditions"][c] = s
-        caught = f"{s['caught']}/{s['invented_words']}" if s["invented_words"] else "-"
-        md.append(f"| {c} | " + " | ".join(cells) + f" | {s['hallucinating']}/{s['transcripts']} | {caught} | "
-                  f"{s['real_struck']} of {s['real_words']} ({s['real_struck'] / max(1, s['real_words']):.2%}) |")
+        st = stats(rs)
+        summary["conditions"][c] = st
+        caught = f"{st['caught']}/{st['invented_words']}" if st["invented_words"] else "-"
+        md.append(f"| {c} | " + " | ".join(cells) + f" | {st['hallucinating']}/{st['transcripts']} | {caught} | "
+                  f"{st['real_struck']} of {st['real_words']} ({st['real_struck'] / max(1, st['real_words']):.2%}) |")
+
+    md += ["", "## Notes", "", NOTES.strip()]
 
     hal = [r for r in rows if invented_words(r["tags"]) >= 3]
     md += ["", f"## Every hallucinating transcript ({len(hal)})", "",
-           "Invented words Earwitness did not strike are in **bold**.", "",
-           "| clip | model | invented | Earwitness struck | missed |", "|---|---|---|---|---|"]
+           "Invented words Earwitness did not strike are in **bold**. Long loops are cut short.", "",
+           "| clip | model | invented | Earwitness struck | invented words missed |", "|---|---|---|---|---:|"]
     misses = []
-    for r in sorted(hal, key=lambda r: (r["model"], r["k"], r["cond"])):
+    for r in sorted(hal, key=lambda r: (MODELS.index(r["model"]), r["k"], r["cond"])):
         ws = tokenize(r["said"])
-        miss = [(w, sp) for w, t, fl, sp in zip(ws, r["tags"], r["flags"], r["speech"])
-                if (t == "inserted" or t.startswith("dup:")) and not fl]
-        misses += [(r, w, sp) for w, sp in miss]
-        inv = " ".join(f"**{w}**" if (t == "inserted" or t.startswith("dup:")) and not fl else w
-                       for w, t, fl in zip(ws, r["tags"], r["flags"]) if t == "inserted" or t.startswith("dup:"))
-        md.append(f"| `{r['item']}` | {r['model']} | {inv} | {' '.join(r['struck']) or '-'} | {len(miss)} |")
+        inv = []
+        for i, (w, t, fl) in enumerate(zip(ws, r["tags"], r["flags"])):
+            if invented(t):
+                inv.append(w if fl else f"**{w}**")
+                if not fl:
+                    misses.append((r, i))
+        n_miss = sum(invented(t) and not fl for t, fl in zip(r["tags"], r["flags"]))
+        md.append(f"| `{r['item']}` | {r['model']} | {short(inv)} | {short(r['struck'])} | {n_miss} |")
 
-    small = [r for r in rows if 0 < invented_words(r["tags"]) < 3]
-    s_small = tally([(t, fl) for r in small for t, fl in zip(r["tags"], r["flags"])])
-    md += ["", "## Smaller insertions (1 or 2 invented words)", "",
-           f"{len(small)} transcripts, {s_small['tp'] + s_small['fn']} invented words, "
-           f"{s_small['tp']} struck. These are mostly a stray filler word (\"the\", \"and\", \"huh\") "
-           "at an utterance edge or on noise, so they are listed in runs.jsonl, not here."]
-
-    md += ["", "## Invented words Earwitness missed", ""]
+    md += ["", "## Invented words Earwitness missed (hallucinating transcripts)", ""]
     if misses:
-        sp = [s for _, _, s in misses if s is not None]
-        md += [f"{len(misses)} words. Mean voice-detector score under them: {np.mean(sp):.2f} "
-               "(0 = no voice, 1 = voice). Verdicts given: " +
-               ", ".join(f"{v} {n}" for v, n in sorted(count_verdicts(misses).items())) + ".", "",
-               "| clip | model | word | verdict | voice score |", "|---|---|---|---|---:|"]
-        for r, w, s in misses[:80]:
-            i = next(i for i, (ww, t, fl) in enumerate(zip(tokenize(r["said"]), r["tags"], r["flags"]))
-                     if ww == w and (t == "inserted" or t.startswith("dup:")) and not fl)
-            md.append(f"| `{r['item']}` | {r['model']} | {w} | {r['verdicts'][i]} | "
-                      f"{'-' if s is None else f'{s:.2f}'} |")
+        kinds = defaultdict(int)
+        for r, i in misses:
+            kinds[(where(r, i), r["verdicts"][i])] += 1
+        md += [f"{len(misses)} words. Where Earwitness's aligner put them, against the known gap positions, "
+               "and the verdict it gave:", "", "| placed | verdict | words |", "|---|---|---:|"]
+        md += [f"| {a} | {b} | {n} |" for (a, b), n in sorted(kinds.items(), key=lambda kv: -kv[1])]
+        md += ["", "| clip | model | word | placed | verdict | voice score |", "|---|---|---|---|---|---:|"]
+        for r, i in misses[:120]:
+            sp = r["speech"][i]
+            md.append(f"| `{r['item']}` | {r['model']} | {tokenize(r['said'])[i]} | {where(r, i)} | {r['verdicts'][i]} | "
+                      f"{'-' if sp is None else f'{sp:.2f}'} |")
+        if len(misses) > 120:
+            md.append(f"\n{len(misses) - 120} more in runs.jsonl.")
     else:
         md.append("None.")
 
-    fp = [(r, w, v) for r in rows for w, t, fl, v in zip(tokenize(r["said"]), r["tags"], r["flags"], r["verdicts"])
-          if fl and t == "ok"]
+    every = [(r, i) for r in rows for i, t in enumerate(r["tags"]) if invented(t)]
+    small = [r for r in rows if 0 < invented_words(r["tags"]) < 3]
+    md += ["", "## Every invented word, by where it landed", "",
+           f"All {len(every)} invented words in all transcripts, including the {len(small)} transcripts with only "
+           "1 or 2 (mostly a stray \"a\", \"I\", \"huh\" or \"your\"). Placement is where Earwitness's aligner put "
+           "the word, checked against the known gap positions.", "",
+           "| placed | words | struck |", "|---|---:|---:|"]
+    by = defaultdict(lambda: [0, 0])
+    for r, i in every:
+        by[where(r, i)][0] += 1
+        by[where(r, i)][1] += r["flags"][i]
+    md += [f"| {k} | {n} | {c} ({c / n:.0%}) |" for k, (n, c) in sorted(by.items())]
+    summary["invented_by_place"] = {k: {"words": n, "struck": c} for k, (n, c) in by.items()}
+    gap_miss = [(r, i) for r, i in every if where(r, i) == "in a gap" and not r["flags"][i]]
+    if gap_miss:
+        md += ["", "Invented words in a gap that Earwitness let through:", "",
+               "| clip | model | word | verdict | voice score |", "|---|---|---|---|---:|"]
+        for r, i in gap_miss:
+            md.append(f"| `{r['item']}` | {r['model']} | {tokenize(r['said'])[i][:30]} | {r['verdicts'][i]} | {r['speech'][i]:.2f} |")
+
+    fp = [(r, i) for r in rows for i, (t, fl) in enumerate(zip(r["tags"], r["flags"])) if fl and t == "ok"]
+    near = sum(near_gap(r, i) for r, i in fp)
     md += ["", f"## Every real word Earwitness struck ({len(fp)})", ""]
     if fp:
-        md += ["| clip | model | word |", "|---|---|---|"]
-        md += [f"| `{r['item']}` | {r['model']} | {w} |" for r, w, _ in fp]
+        distinct = {(r["item"], norm(tokenize(r["said"])[i]), round(r["starts"][i] or 0)) for r, i in fp}
+        md += [f"{near} of the {len(fp)} sit within 1 s of the edge of a gap. Most are the same spoken word "
+               f"struck in several models' transcripts of one clip: {len(distinct)} distinct spoken words "
+               "(same clip, same word, same second) across all models.", "",
+               "| clip | model | word | within 1 s of a gap edge | voice score |", "|---|---|---|---|---:|"]
+        for r, i in fp:
+            sp = r["speech"][i]
+            md.append(f"| `{r['item']}` | {r['model']} | {tokenize(r['said'])[i]} | {'yes' if near_gap(r, i) else 'no'} | "
+                      f"{'-' if sp is None else f'{sp:.2f}'} |")
     else:
         md.append("None.")
 
-    md += ["", "## Speed (Mac CPU, 2 threads per model)", "", "| model | transcribe time / audio time |", "|---|---:|"]
+    md += ["", "## Speed (Mac CPU, 2 threads per model, about ten jobs sharing the machine)", "",
+           "| model | items | transcribe time / audio time |", "|---|---:|---:|"]
     for m in MODELS:
         sub = [r for r in rows if r["model"] == m]
         if sub:
-            md.append(f"| {m} | {sum(r['asr_s'] for r in sub) / sum(r['seconds'] for r in sub):.3f} |")
+            md.append(f"| {m} | {per_model[m]} | {sum(r['asr_s'] for r in sub) / sum(r['seconds'] for r in sub):.3f} |")
     hours = sum(r["seconds"] for r in rows) / 3600
     md.append(f"\n{len(rows)} transcripts, {hours:.1f} h of audio. Earwitness check: "
-              f"{np.mean([r['check_s'] for r in rows]):.1f} s per transcript (listener and VAD shared across models).")
+              f"{np.mean([r['check_s'] for r in rows]):.1f} s per transcript, with the listener and VAD run "
+              "once per piece of audio and shared across models.")
     (OUT / "REPORT.md").write_text("\n".join(md) + "\n")
     summary["hallucinating_transcripts"] = [
         {"item": r["item"], "model": r["model"], "invented": inv_text(r), "struck": r["struck"]} for r in hal]
+    summary["missed_invented_words"] = len(misses)
+    summary["real_words_struck"] = len(fp)
+    summary["real_words_struck_distinct"] = len({(r["item"], norm(tokenize(r["said"])[i]), round(r["starts"][i] or 0))
+                                                 for r, i in fp})
     (OUT / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
 
 
-def count_verdicts(misses):
-    out = defaultdict(int)
-    for r, w, _ in misses:
-        i = next(i for i, (ww, t, fl) in enumerate(zip(tokenize(r["said"]), r["tags"], r["flags"]))
-                 if ww == w and (t == "inserted" or t.startswith("dup:")) and not fl)
-        out[r["verdicts"][i]] += 1
-    return out
+NOTES = """
+- **Non-Whisper models still rarely make things up, and when they do it isn't prose.** 85 of 1380 gap
+  transcripts hallucinate, none of the 230 controls do. Vosk small has 62 of them, nearly all runs of
+  filler sounds on steady noise ("huh how huh hi huh", "your your your"). Canary on fixed windows has 15,
+  all repetition loops ("T T T ...", "THE THE THE ...", "oh, oh, oh ..."). Vosk lgraph has 6 ("the the
+  the", "ooh ooh"), and Moonshine base and FastConformer CTC have one each. Parakeet TDT, the Zipformer,
+  Moonshine tiny and Canary fed by VAD never hallucinated. None of the 85 is a fluent invented
+  sentence like Whisper's "Thank you for watching".
+- **Most of the Canary loops come from sherpa-onnx, not the model.** Since sherpa-onnx PR 3920,
+  Canary may not end a window with no output if the window holds any signal, so a 20 s window of pure
+  noise has to say something, and that something loops. On digital silence it is allowed to stop, and
+  it never hallucinated there in the pilot. Fed only VAD speech segments, the same model invented
+  nothing in 144 gap transcripts. That is why the headline also has a row without it.
+- **Earwitness flags 83 of the 85.** The 2 it misses (`002_*`, Vosk small, "he an empty") are
+  misheard real speech that `strict_label` counts as added words, not text over a gap.
+- **Invented words that land in a gap get caught: 3681 of 3689.** The 8 misses are all on the
+  **beeps** condition (a phone ringback tone, 440 + 480 Hz), with Zipformer and CTC output like
+  "what", "why", "Hi". The voice detector scores them 0.00, but the listener "hears" letters in the
+  tone, so Earwitness calls them unclear instead of unheard. That is the one kind of noise here
+  that the listener mistakes for speech.
+- **Invented words inside real speech mostly get through: 140 of 235 struck.** These are mostly
+  garbled real speech scored as additions ("brandtii merit softly" for "brand he murmured softly")
+  and single extra words inside a sentence ("a", "I", "and"). Earwitness passing them is mostly
+  correct, since there is sound behind them, but it also means it is no help for an extra word
+  slipped into a sentence.
+- **False flags go up next to loud noise.** Real words struck: 0.02% in the control, 0.42% with gaps,
+  but nearly all of that is two conditions: **hum** (60 Hz buzz at -6 dB, 1.70%) and **fan** (0.51%).
+  The other four gap conditions stay at or below 0.10%. Since nine models transcribe the same audio,
+  one spoken word can be struck nine times: the 297 strikes are 105 distinct spoken words. Two
+  patterns show in the rows. (1) A short utterance between two long noisy gaps ("Most wonderful",
+  "Yes", "Enough") gets parked by the aligner at the gap edge and struck. (2) Under loud hum, the
+  voice detector scores real speech near the hum low (median 0.04 on the struck words), and the
+  aligner sometimes puts the real words inside the hum gap. An untested guess: the listener normalizes
+  each 30 s chunk as a whole, so a chunk that is mostly loud hum makes the speech in it look faint.
+- **Moonshine has a different failure: it drops speech.** It invents almost nothing, but loses 21%
+  (tiny) and 10% (base) of the spoken words when the gaps are noisy, against 1% in the control.
+  Earwitness doesn't detect missing words.
+- **All-caps output needs lowercasing first.** The Zipformer writes in capitals, and Earwitness and
+  the scorer both read "THE" as an acronym (T-H-E). Before lowercasing, the scorer counted most of its
+  correct words as misheard, and Earwitness struck real words like "HANDS" and "OF".
+  This script lowercases all-caps transcripts. The app does not yet.
+- Caveats: the speech is clean read audiobook audio and the noise is synthetic, sitting only in
+  the gaps. Word placement comes from Earwitness's own aligner, checked against gap positions we
+  know. Slow models ran fewer items (Vosk lgraph only 2, at about 1x real time on a shared CPU). The
+  conditions were picked in a pilot because they made some model hallucinate, so hallucination
+  rates here are not field rates.
+"""
 
 
 if __name__ == "__main__":
