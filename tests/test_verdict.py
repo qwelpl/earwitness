@@ -1,6 +1,8 @@
 import pytest
 
-from earwitness.check import claims, verdict
+pytest.importorskip("onnxruntime")
+
+from earwitness.check import claims, verdict  # noqa: E402
 
 
 def word(text="word", support=1.0, speech=1.0, skipped=False, start=0.0, end=0.5, **extra):
