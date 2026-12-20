@@ -51,6 +51,27 @@ def test_skipped_word_sits_between_neighbours():
     assert out[0]["end"] <= toad["start"] <= toad["end"] <= out[2]["start"]
 
 
+@pytest.mark.parametrize("transcript", [
+    ["toad", "dog", "cat"],
+    ["dog", "toad", "cat"],
+    ["dog", "cat", "toad"],
+])
+def test_invented_word_anywhere_leaves_real_words_in_place(transcript):
+    lp = fake_lp(audio_for("DOG", "CAT"))
+    clean = score_words(["dog", "cat"], lp, VOCAB, BLANK)
+    out = {w["word"]: w for w in score_words(transcript, lp, VOCAB, BLANK)}
+    assert out["toad"]["skipped"] and out["toad"]["support"] == 0.0
+    for w in clean:
+        assert (out[w["word"]]["start"], out[w["word"]]["end"]) == (w["start"], w["end"])
+        assert not out[w["word"]]["skipped"]
+
+
+def test_transcript_over_silence_is_all_skipped():
+    lp = fake_lp(["<pad>"] * 40)
+    out = score_words(["dog", "cat"], lp, VOCAB, BLANK)
+    assert all(w["skipped"] and w["support"] == 0.0 for w in out)
+
+
 def test_untranscribed_speech_does_not_shift_words():
     # audio says DOG BAD CAT, transcript leaves out BAD
     lp = fake_lp(audio_for("DOG", "BAD", "CAT"))
