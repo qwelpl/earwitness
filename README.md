@@ -63,13 +63,15 @@ Checking a 35 s clip takes about 2 s on an M-series laptop CPU, plus Whisper tim
 
 The [live demo](https://earwitness-ten.vercel.app) offers Whisper tiny and base only, and runs on a shared CPU, so a check takes about 20 s, longer after it has been idle. Whisper's output also varies by machine: some samples that hallucinate on a Mac come back clean there.
 
-Locally:
+Locally (Python 3.12, a virtualenv is a good idea):
 
 ```
-pip install -r requirements.txt
-python get_models.py          # ~92 MB into ./models
-python -m uvicorn earwitness.server:app --port 8731
+make setup    # installs requirements.txt, downloads the ~92 MB of ONNX models into ./models
+make run      # serves the app on http://127.0.0.1:8731 (make run PORT=8000 for another port)
+make test     # pytest, about 5 s
 ```
+
+Without make: `pip install -r requirements.txt && python get_models.py`, then `python -m uvicorn earwitness.server:app --port 8731`.
 
 Open http://127.0.0.1:8731. Pick a sample, open a file, or record from the mic. Either let Whisper transcribe it first (you see its transcript, then click to check it) or paste a transcript you already have (try adding a sentence nobody said). `space` plays, `n`/`p` jump between flagged passages, clicking a word plays its exact stretch of audio.
 
@@ -81,9 +83,24 @@ python -m earwitness clip.wav -m small.en
 python -m earwitness clip.wav -t @transcript.txt   # check an existing transcript
 ```
 
+The tests run offline. The end-to-end one checks Whisper's real transcript of `samples/child_dose.wav` and is skipped if the models aren't downloaded. `make eval` lists the commands that rebuild the numbers in Results.
+
 Hosted demo: `deploy/vercel.sh` builds a slim copy (models bundled, no PyAV; the browser sends 16 kHz WAV) and deploys it with the Vercel CLI.
 
-Tests: `python -m pytest tests`. Evaluation: `python eval/make_clips.py && python eval/whisper_runs.py tiny.en base.en small.en && python eval/score.py` (needs macOS for `say`).
+## Project layout
+
+| folder | what's in it |
+|---|---|
+| `earwitness/` | the checker: acoustic model and VAD (`models.py`), aligner (`align.py`), verdicts (`check.py`), drug-name check (`terms.py`), FastAPI server (`server.py`), CLI (`__main__.py`) |
+| `web/` | the browser front end the server serves: plain HTML, CSS and JS, no build step |
+| `samples/` | the demo recordings and their scripts (`samples.json`) |
+| `tests/` | pytest suite |
+| `eval/` | benchmark scripts, their saved runs, and the reports quoted in Results |
+| `demo/` | scripts that generated the samples (synthetic voices, PriMock57 excerpt) |
+| `video/` | tooling that records and edits the demo videos (Node + Playwright, ffmpeg) |
+| `docs/` | demo videos, screenshot, submission and video script |
+| `deploy/` | Vercel build script and its slimmer requirements; `app.py` and `vercel.json` at the top level are its entry point and config |
+| `models/` | ONNX models, filled by `get_models.py`, not in git |
 
 ## Limitations
 
