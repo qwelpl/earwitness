@@ -14,3 +14,4 @@ eval/pauses/clips/
 demo/out/
 .vercel
 models
+.env*

@@ -40,8 +40,13 @@ def load(path_or_file):
         if not len(x):
             raise ValueError("no audio stream found")
         return x
-    import av
-    container = av.open(path_or_file)
+    try:
+        import av
+        container = av.open(path_or_file)
+    except ImportError:
+        raise ValueError("couldn't read that file; try a WAV")
+    except Exception:
+        raise ValueError("couldn't read that file as audio")
     resampler = av.AudioResampler(format="flt", layout="mono", rate=SR)
     chunks = []
     for frame in container.decode(audio=0):

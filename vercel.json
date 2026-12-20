@@ -4,5 +4,8 @@
     "app.py": {
       "maxDuration": 300
     }
+  },
+  "git": {
+    "deploymentEnabled": false
   }
 }

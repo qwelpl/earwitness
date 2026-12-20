@@ -4,7 +4,7 @@
   "short": "Child's dose",
   "model": "tiny.en",
   "spoken": "Riverside Pharmacy, please hold. Thanks for waiting. Your son's ibuprofen is ready. How much do I give him? Five milliliters, every six hours. No more than four doses in a day.",
-  "note": "64 s pharmacy call, hold silence. Whisper adds a dose: \"5 milliliters in a day.\""
+  "note": "64 s pharmacy call, hold silence. Whisper fills the silence with words nobody said."
  },
  {
   "file": "morphine_order.wav",

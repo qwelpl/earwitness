@@ -202,7 +202,7 @@ async function post(url, fd, button, status, what) {
   const tick = setInterval(() => say(`${what}… ${Math.round((performance.now() - t0) / 1000)}s`), 250);
   try {
     const res = await fetch(url, { method: "POST", body: fd });
-    const body = await res.json();
+    const body = await res.json().catch(() => ({ detail: `the server had a problem (${res.status})` }));
     if (!res.ok) throw new Error(body.detail || res.statusText);
     say("");
     return body;
