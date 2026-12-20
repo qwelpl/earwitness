@@ -53,6 +53,18 @@ Whisper's timestamps catch slightly more hallucinations sitting in silence but w
 
 Earwitness flagged all 28 hallucinating transcripts and caught at least 80% of the hallucinated words in 23 of them. Whisper small hallucinated text twice as often as tiny or base (12% of transcripts). What it wrote includes "Thank you very much.", "See you next time.", "We will be back in a few minutes." and repeats of real sentences in the gap. Most of what it misses is short: single words, or the first word of a hallucinated sentence.
 
+### Other speech-to-text models
+
+Same 120 items, transcribed by two models that are not Whisper: Moonshine (tiny and base) and Vosk (Kaldi, small English model). Full table: [eval/other_models/REPORT.md](eval/other_models/REPORT.md).
+
+| model, with gaps | transcripts with hallucinated text | Earwitness caught | real words wrongly flagged |
+|---|---:|---:|---:|
+| Whisper tiny, base, small | 28 of 360 | 284 of 314 words (90%) | 4 of 19,118 |
+| Moonshine tiny and base | 0 of 240 | 1 of 12 words | 3 of 12,022 |
+| Vosk small | 4 of 120 | 31 of 40 words (78%) | 6 of 6,295 |
+
+Moonshine didn't hallucinate on these gaps at all (its failure is the opposite: tiny dropped 9% of the spoken words once gaps were added), so there Earwitness mostly had to stay quiet, and it did. Vosk filled 4 gaps with short noises written as words ("how huh huh"); Earwitness flagged all 4. Across the three new models, real words wrongly flagged stay under 0.1%, the same as on Whisper. Most of Vosk's false flags are words it misheard, where the audio really doesn't match the text.
+
 ### Why the alignment matters
 
 On continuous speech (a made-up sentence spliced into 150 LibriSpeech transcripts, no pause to hide in), standard forced alignment catches 21% of the hallucinated words and Earwitness 97%. Checking Whisper's own timestamps for a voice works when hallucinations sit in silence but wrongly flags three times as many real words. Details: [eval/RESULTS.md](eval/RESULTS.md).
@@ -109,6 +121,7 @@ Hosted demo: `deploy/vercel.sh` builds a slim copy (models bundled, no PyAV; the
 ## Limitations
 
 - English only (the acoustic model is English-only).
+- Tested on Whisper, Moonshine and Vosk output. Only Whisper and Vosk hallucinated in these tests, so the catch rate on other models is measured on few examples.
 - Audio is aligned in one pass; past a few minutes memory use grows (states x frames). Long recordings should be checked in chunks.
 - Swapped words that sound alike ("Plan" / "Plant") are mostly not flagged. This finds text with no sound behind it, not every recognition error.
 - A short hallucinated word right before real speech (Whisper likes to add "The") is often only `unclear`.
