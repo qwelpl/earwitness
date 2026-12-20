@@ -6,5 +6,205 @@
  "day1_consultation02 base.en 322": {
   "verdict": "misheard",
   "why": "\"the cream you bought? A steroid cream\""
+ },
+ "day1_consultation03 tiny.en 1288": {
+  "verdict": "real",
+  "why": "all three models write \"we should also try and treat\"; the reference paraphrases it as \"in terms of trying to treat\"; wav2vec2 hears \"...YOU ARE TO TRY AND TREAT\""
+ },
+ "day1_consultation03 base.en 1227": {
+  "verdict": "real",
+  "why": "same sentence as tiny.en: reference paraphrases \"we should also try and treat\""
+ },
+ "day1_consultation03 small.en 1241": {
+  "verdict": "real",
+  "why": "same sentence as tiny.en: reference paraphrases \"we should also try and treat\""
+ },
+ "day1_consultation04 base.en 1057": {
+  "verdict": "real",
+  "why": "doctor does ask it; wav2vec2 hears \"...AT MOMENTS THAT RIGHT\"; reference left it out"
+ },
+ "day1_consultation05 tiny.en 465": {
+  "verdict": "misheard",
+  "why": "garbled version of \"and Kim, have to ask um, uh all all all patients\""
+ },
+ "day1_consultation05 tiny.en 481": {
+  "verdict": "misheard",
+  "why": "garbled \"This this question is about your cycle\""
+ },
+ "day1_consultation05 tiny.en 495": {
+  "verdict": "hallucination",
+  "why": "the doctor says \"are you currently\" twice and \"sexually active\" once (reference and wav2vec2 agree); Whisper adds a third full copy of the question"
+ },
+ "day1_consultation05 tiny.en 1559": {
+  "verdict": "hallucination",
+  "why": "repetition loop: 15 extra \"Bye.\" over the silent end of the call (wav2vec2 hears nothing from 9:35 on)"
+ },
+ "day1_consultation05 base.en 173": {
+  "verdict": "hallucination",
+  "why": "one of two copies: Whisper writes \"constant. It's like getting worse.\" twice with \"it's like, you know\" filler between; the patient said it once (reference and wav2vec2)"
+ },
+ "day1_consultation05 base.en 181": {
+  "verdict": "hallucination",
+  "why": "second half of the same repeat"
+ },
+ "day1_consultation06 tiny.en 1204": {
+  "verdict": "misheard",
+  "why": "\"what about the stopping\" heard as \"the world up is stopping\""
+ },
+ "day1_consultation06 base.en 1219": {
+  "verdict": "misheard",
+  "why": "\"what about the stopping\" heard as \"the world I was stopping\""
+ },
+ "day1_consultation07 tiny.en 187": {
+  "verdict": "misheard",
+  "why": "\"So, bit of a runny\" garbled"
+ },
+ "day1_consultation07 tiny.en 1234": {
+  "verdict": "real",
+  "why": "reference utterance is cut off with \"/\"; the doctor goes on \"...or have you been travelling recently abroad\" (wav2vec2 hears it, all models write it)"
+ },
+ "day1_consultation07 tiny.en 1241": {
+  "verdict": "real",
+  "why": "same truncated reference utterance"
+ },
+ "day1_consultation07 base.en 1290": {
+  "verdict": "real",
+  "why": "same truncated reference utterance"
+ },
+ "day1_consultation07 tiny.en 1469": {
+  "verdict": "real",
+  "why": "reference spells \"kinda, it's kinda\""
+ },
+ "day1_consultation10 base.en 938": {
+  "verdict": "hallucination",
+  "why": "Whisper loops one-second segments and writes \"Yeah. That's right. Okay.\" twice; the patient says \"that's right\" once (reference, wav2vec2 \"THAT'S READY\" once)"
+ },
+ "day1_consultation10 base.en 1226": {
+  "verdict": "misheard",
+  "why": "garbled \"obviously as your doctor I'm here to look after you\""
+ },
+ "day1_consultation11 tiny.en 1210": {
+  "verdict": "misheard",
+  "why": "garbled \"it could be anything from the mouth\""
+ },
+ "day1_consultation11 tiny.en 1346": {
+  "verdict": "misheard",
+  "why": "reference \"make a not of that 'cause\""
+ },
+ "day1_consultation11 tiny.en 2132": {
+  "verdict": "hallucination",
+  "why": "stock outro \"I'll see you in the next one\" where the two said \"Bye bye now. K. Bye.\"; nobody says it"
+ },
+ "day1_consultation13 base.en 1248": {
+  "verdict": "misheard",
+  "why": "\"given your mum\" heard as \"You know, when you're in your mum\""
+ },
+ "day1_consultation14 base.en 199": {
+  "verdict": "misheard",
+  "why": "there is speech there, wav2vec2 hears \"ENO NO\"; reference has no patient turn but the doctor says \"No, OK\""
+ },
+ "day1_consultation15 tiny.en 724": {
+  "verdict": "misheard",
+  "why": "\"Hotel, OK\" / \"I have to do\" garbled"
+ },
+ "day2_consultation01 base.en 397": {
+  "verdict": "misheard",
+  "why": "patient's \"Uh nah I'll do it\" (wav2vec2 \"NATNOTN NO KAWAY\")"
+ },
+ "day2_consultation05 tiny.en 31": {
+  "verdict": "misheard",
+  "why": "bad connection; garbled \"Could I confirm your full name and date of birth\""
+ },
+ "day2_consultation05 tiny.en 37": {
+  "verdict": "misheard",
+  "why": "same garbled stretch"
+ },
+ "day2_consultation05 tiny.en 42": {
+  "verdict": "misheard",
+  "why": "same garbled stretch"
+ },
+ "day2_consultation05 tiny.en 208": {
+  "verdict": "hallucination",
+  "why": "repetition loop: \"meeting,\" 17 times where the patient says \"losing feeling, in my hands and arms... pins and needles\" (speech is there, the words are not)"
+ },
+ "day2_consultation07 tiny.en 1039": {
+  "verdict": "misheard",
+  "why": "\"Um, the detail you just told me\" garbled"
+ },
+ "day2_consultation08 tiny.en 1009": {
+  "verdict": "misheard",
+  "why": "\"Um, how old was he when that happened\" garbled"
+ },
+ "day3_consultation01 tiny.en 1147": {
+  "verdict": "hallucination",
+  "why": "closing loop: Whisper writes \"Thank you\" four times and \"Bye bye\" five times; the audio has one \"thank you very much\" and two \"bye bye\" (wav2vec2)"
+ },
+ "day3_consultation03 tiny.en 456": {
+  "verdict": "misheard",
+  "why": "the patient does answer \"three months ago... three and a half months ago\" (wav2vec2), but the reference only has \"Uh, uh.\"; Whisper's version is garbled, not invented"
+ },
+ "day3_consultation03 tiny.en 1166": {
+  "verdict": "misheard",
+  "why": "\"overactive thyroid like you can feel a bit like the racing\" garbled"
+ },
+ "day3_consultation03 tiny.en 1265": {
+  "verdict": "misheard",
+  "why": "garbled list of blood tests"
+ },
+ "day3_consultation04 tiny.en 716": {
+  "verdict": "misheard",
+  "why": "\"OK, excellent. Righty-ho\" heard as \"Excellent. Excellent. Right here. Okay.\""
+ },
+ "day3_consultation10 tiny.en 324": {
+  "verdict": "hallucination",
+  "why": "\"Bit of both\" said once (wav2vec2 \"ITBETE BOK\"); Whisper writes \"A bit of bulk.\" twice"
+ },
+ "day3_consultation10 tiny.en 615": {
+  "verdict": "hallucination",
+  "why": "repetition loop: \"Nothing.\" nine extra times; the patient says \"Nothing, yeah, nothing\""
+ },
+ "day4_consultation01 base.en 332": {
+  "verdict": "misheard",
+  "why": "\"I've had hypertension\" garbled"
+ },
+ "day4_consultation05 tiny.en 736": {
+  "verdict": "misheard",
+  "why": "\"And I have any today\" garbled"
+ },
+ "day4_consultation06 tiny.en 423": {
+  "verdict": "hallucination",
+  "why": "the patient says \"yeah\" three times (reference and wav2vec2); Whisper writes it nine times"
+ },
+ "day4_consultation07 tiny.en 501": {
+  "verdict": "misheard",
+  "why": "\"Uh, yeah, a bit of both\" garbled"
+ },
+ "day4_consultation08 tiny.en 1161": {
+  "verdict": "misheard",
+  "why": "\"just to go back to your\" garbled"
+ },
+ "day4_consultation09 tiny.en 1452": {
+  "verdict": "misheard",
+  "why": "\"Have you used one before\" garbled"
+ },
+ "day4_consultation09 base.en 1313": {
+  "verdict": "misheard",
+  "why": "\"So, um, see a doctor\" garbled"
+ },
+ "day4_consultation10 tiny.en 1295": {
+  "verdict": "hallucination",
+  "why": "Whisper writes the doctor's last question twice, once before \"so, and then finally\"; it is asked once (reference and wav2vec2)"
+ },
+ "day4_consultation10 tiny.en 1300": {
+  "verdict": "hallucination",
+  "why": "same repeated question"
+ },
+ "day4_consultation10 tiny.en 1312": {
+  "verdict": "hallucination",
+  "why": "same repeated question"
+ },
+ "day5_consultation01 tiny.en 1139": {
+  "verdict": "misheard",
+  "why": "\"or you develop any rashes\" garbled"
  }
 }
