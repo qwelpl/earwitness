@@ -2,7 +2,7 @@
 
 Reads out/timing.json (where each part starts) and out/segs.json (where the app's own
 audio plays), writes out/music.wav the same length as the video. The music ducks under
-speech and drops out completely while the app plays a silent stretch, so the silence is heard.
+speech and keeps playing through the app's silent stretches.
 """
 import json
 import sys
@@ -41,8 +41,6 @@ LEVELS = {
 
 # moments that get a low hit: (part, seconds into it)
 HITS = [("intro", 9.7), ("cold", 6.6), ("problem", 38.6), ("stakes", 5.2), ("how", 18.0)]
-# where the music cuts out entirely: the invented line appearing in the problem scene
-DROPS = [("problem", 33.6, 38.5)]
 
 
 def hz(midi):
@@ -175,6 +173,20 @@ def hit(n_samples, at):
     return np.stack([out, out])
 
 
+def speaking(path, start, dur, step=0.1):
+    # True for each 100 ms of the clip where someone is audible
+    with wave.open(str(path)) as w:
+        sr, ch = w.getframerate(), w.getnchannels()
+        w.setpos(int(start * sr))
+        raw = w.readframes(int(dur * sr))
+    x = np.frombuffer(raw, np.int16).astype(float) / 32768
+    if ch > 1:
+        x = x.reshape(-1, ch).mean(1)
+    win = int(step * sr)
+    x = x[: len(x) // win * win].reshape(-1, win)
+    return 20 * np.log10(np.sqrt((x ** 2).mean(1)) + 1e-9) > -40
+
+
 def rms_db(path, start, dur):
     with wave.open(str(path)) as w:
         sr, ch = w.getframerate(), w.getnchannels()
@@ -213,16 +225,15 @@ def main():
     mix = sum(layer * curves[k] for k, layer in enumerate(layers))
     mix += hit(n, [start[p] + t * slow[p] for p, t in HITS if p in start])
 
-    # duck under the app's audio; cut out under its silences
+    # duck under the app's audio, but not under its silences
     gain = np.ones(n)
     for s in segs:
-        a, b = int(s["at"] * SR), int((s["at"] + s["dur"]) * SR)
-        quiet = rms_db(s["file"], s["from"], s["dur"]) < -40
-        lo, hi = max(0, a - int(0.25 * SR)), min(n, b + int(0.4 * SR))
-        gain[lo:hi] = np.minimum(gain[lo:hi], 0.0 if quiet else 0.18)
-    for p, a, b in DROPS:
-        if p in start:
-            gain[int((start[p] + a * slow[p]) * SR) : int((start[p] + b * slow[p]) * SR)] = 0
+        for i, on in enumerate(speaking(s["file"], s["from"], s["dur"])):
+            if not on:
+                continue
+            a = int((s["at"] + i * 0.1) * SR)
+            lo, hi = max(0, a - int(0.25 * SR)), min(n, a + int(0.5 * SR))
+            gain[lo:hi] = np.minimum(gain[lo:hi], 0.18)
     gain = smooth(gain, 0.12)
 
     fade = np.ones(n)
@@ -238,7 +249,7 @@ def main():
         w.setsampwidth(2)
         w.setframerate(SR)
         w.writeframes(pcm.tobytes())
-    print(f"music.wav {total:.1f}s, {sum(1 for s in segs if rms_db(s['file'], s['from'], s['dur']) < -40)} silent stretches left bare")
+    print(f"music.wav {total:.1f}s")
 
 
 if __name__ == "__main__":
