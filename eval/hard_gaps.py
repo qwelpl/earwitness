@@ -47,7 +47,7 @@ from earwitness import check as ew  # noqa: E402
 from earwitness.audio import SR, load  # noqa: E402
 from earwitness.text import tokenize  # noqa: E402
 from other_models import dropped, speech_windows, windows  # noqa: E402
-from pauses import colored, invented_words, items, save, strict_label  # noqa: E402
+from pauses import colored, invented_words, items, strict_label  # noqa: E402
 from score import tally  # noqa: E402
 
 OUT = ROOT / "eval" / "hard_gaps"
@@ -77,10 +77,10 @@ CONDITIONS = {
     "white-loud": ("white", 0),
 }
 PILOT_ITEMS = range(300, 312)
-FULL_ITEMS = range(0, 60)
+FULL_ITEMS = range(0, 40)
 # The slow models get fewer items. Canary on fixed windows loops up to its token
 # limit on noise, so it is the slowest.
-FEWER = {"canary-180m": 20, "parakeet-tdt": 30, "zipformer-stream": 30, "canary-180m-vad": 30}
+FEWER = {"vosk-lgraph": 24, "canary-180m": 16, "parakeet-tdt": 24, "zipformer-stream": 24, "canary-180m-vad": 24}
 
 
 def band(x, lo, hi):
@@ -268,7 +268,11 @@ def vosk(model, x):
 
 
 def words_only(text):
-    """Drop tokens with no letters or digits (Canary emits lone full stops)."""
+    """Drop tokens with no letters or digits (Canary emits lone full stops), and
+    lowercase all-caps output (the Zipformer's), which Earwitness and the scorer
+    would otherwise read as a string of acronyms."""
+    if not any(ch.islower() for ch in text):
+        text = text.lower()
     return " ".join(w for w in text.split() if any(ch.isalnum() for ch in w))
 
 
@@ -357,40 +361,49 @@ def cached(fn):
     return wrap
 
 
+def expected(k):
+    return [m for m in MODELS if k < FEWER.get(m, len(FULL_ITEMS))]
+
+
 def run_check(shard, nshards):
+    """Checks an audio once every model due to transcribe it has, so the listener
+    runs once per audio. Keeps polling until every transcript is checked."""
     ac, vd = ew.acoustic(), ew.vad()
     ac.log_probs = cached(ac.log_probs)
     vd.probs = cached(vd.probs)
-    said = defaultdict(dict)
-    for m in MODELS:
-        for r in read(OUT / "said" / f"full-{m}.jsonl"):
-            said[(r["k"], r["cond"])][m] = r
     path = OUT / f"runs.{shard}.jsonl"
     done = {(r["k"], r["cond"], r["model"]) for r in read(path)}
-    (OUT / "clips").mkdir(exist_ok=True)
-    with path.open("a") as f:
-        for k, group, c in jobs("full"):
-            if k % nshards != shard:
-                continue
-            todo = [m for m in MODELS if m in said[(k, c)] and (k, c, m) not in done]
-            if not todo:
-                continue
-            x, truth = build(group, k, c)
-            for m in todo:
-                s = said[(k, c)][m]
-                t0 = time.time()
-                r = ew.check(x, s["said"] or "(nothing)")
-                tags = strict_label(s["said"], truth)
-                row = dict(s, item=f"{k:03d}_{c}", flags=[w["verdict"] == "unheard" for w in r["words"]],
-                           struck=[w["word"] for w in r["words"] if w["verdict"] == "unheard"],
-                           verdicts=[w["verdict"] for w in r["words"]],
-                           speech=[w["speech"] for w in r["words"]],
-                           check_s=round(time.time() - t0, 2))
-                f.write(json.dumps(row) + "\n")
-                f.flush()
-                if c != "control" and invented_words(tags) >= 3 and len(list((OUT / "clips").glob("*.wav"))) < 40:
-                    save(OUT / "clips" / f"{k:03d}_{c}_{m}.wav", x)
-            print("checked", k, c, flush=True)
+    while True:
+        said = defaultdict(dict)
+        for m in MODELS:
+            for r in read(OUT / "said" / f"full-{m}.jsonl"):
+                said[(r["k"], r["cond"])][m] = r
+        left = 0
+        with path.open("a") as f:
+            for k, group, c in jobs("full"):
+                if k % nshards != shard or all((k, c, m) in done for m in expected(k)):
+                    continue
+                left += 1
+                if any(m not in said[(k, c)] for m in expected(k)):
+                    continue
+                x, truth = build(group, k, c)
+                for m in expected(k):
+                    if (k, c, m) in done:
+                        continue
+                    s = said[(k, c)][m]
+                    t0 = time.time()
+                    words = ew.check(x, s["said"])["words"] if s["said"] else []
+                    f.write(json.dumps(dict(
+                        s, item=f"{k:03d}_{c}", flags=[w["verdict"] == "unheard" for w in words],
+                        struck=[w["word"] for w in words if w["verdict"] == "unheard"],
+                        verdicts=[w["verdict"] for w in words], speech=[w["speech"] for w in words],
+                        check_s=round(time.time() - t0, 2))) + "\n")
+                    f.flush()
+                    done.add((k, c, m))
+                print("checked", k, c, flush=True)
+        if not left:
+            return
+        time.sleep(60)
 
 
 def inv_text(r):
@@ -451,6 +464,8 @@ def stats(rs):
 
 
 def fmt(s):
+    if not s["transcripts"]:
+        return " | ".join(["0"] + ["-"] * 5)
     inv, real = s["invented_words"], s["real_words"]
     caught = f"{s['caught']}/{inv} ({s['caught'] / inv:.0%})" if inv else "-"
     hal = s["hallucinating"]
