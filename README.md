@@ -96,10 +96,10 @@ Tests: `python -m pytest tests`. Evaluation: `python eval/make_clips.py && pytho
 - The real-speech tests use clean read audiobooks with synthetic gap noise. Spontaneous speech, crosstalk, reverb and real hold music are untested.
 - Whisper's hallucinations are fragile: re-encoding a clip can make one appear or disappear, so the bundled samples were picked because they reproduce.
 
-## Built during FRONTIER//26
-
-All code in this repo was written during the event (4 to 11 Dec 2026).
+## Credits
 
 Third-party parts: [wav2vec2-base-960h](https://huggingface.co/facebook/wav2vec2-base-960h) (Meta, Apache-2.0; ONNX export by Xenova), [Silero VAD](https://github.com/snakers4/silero-vad) (MIT), [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (MIT) running OpenAI Whisper weights (MIT), onnxruntime, PyAV, FastAPI. Consultation sample: [PriMock57](https://github.com/savkov/primock57) (Korfiatis et al., ACL 2022, CC BY 4.0), excerpt from day1_consultation03 with pauses added; made with `demo/primock.py`. Test speech: [LibriSpeech](https://www.openslr.org/12) (Panayotov et al., CC BY 4.0); the `reader_pauses` sample is a LibriSpeech dev-clean recording with gaps added. The other samples are synthetic voices made by `demo/scenarios.py`. Fonts: Source Serif 4 and Public Sans (SIL OFL, licences in `web/fonts`).
 
-AI disclosure: Claude (Anthropic) was used as a coding assistant during development.
+## AI use
+
+I used Claude Code to help write the code, mainly the user interface and parts of the backend. The core idea, the approach for detecting Whisper hallucinations, and the design decisions were mine.

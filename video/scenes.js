@@ -262,7 +262,6 @@ scenes.title = {
     this.letters = [...word.querySelectorAll('.wd')]
     this.wave = canvas(156, 450, 1290, 90)
     this.sub = splitWords(el('<div class="sub" style="font-size:36px;color:var(--ink)">Finds the words in a transcript that nobody said.</div>', 'left:156px;top:580px'))
-    this.event = el('<div class="label" style="font-size:20px">FRONTIER//26, SHIP track</div>', 'left:158px;top:670px')
   },
   render(t) {
     camera(t, drift(t, 6, 0.04))
@@ -275,7 +274,6 @@ scenes.title = {
     const D = data.main.duration
     drawWave(this.wave, D * span(t, 0.6, 3), { band: span(t, 3.2, 4), playhead: t < 3.1 ? D * span(t, 0.6, 3) : null })
     words(this.sub, t, 1.6)
-    show(this.event, t, 2.6)
   },
 }
 
