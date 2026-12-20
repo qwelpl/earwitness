@@ -51,7 +51,7 @@ def build_graph(letters, blank):
             np.array(skip_src), np.array(skip_cost))
 
 
-def viterbi(lp, letters, blank, sep):
+def viterbi(lp, letters, blank, sep, open_end=False):
     kind, label, owner, skip_src, skip_cost = build_graph(letters, blank)
     T, S = len(lp), len(kind)
 
@@ -84,7 +84,11 @@ def viterbi(lp, letters, blank, sep):
         alpha = cand[choice, np.arange(S)] + emit[t]
         back[t] = choice
 
-    end = S - 1 if S < 2 or alpha[S - 1] >= alpha[S - 2] else S - 2
+    if open_end:
+        # the audio may stop partway through the words; the rest are left unplaced
+        end = int(np.flatnonzero(kind == 0)[alpha[kind == 0].argmax()])
+    else:
+        end = S - 1 if S < 2 or alpha[S - 1] >= alpha[S - 2] else S - 2
     path = np.empty(T, dtype=np.int64)
     s = end
     for t in range(T - 1, -1, -1):
@@ -97,7 +101,7 @@ def viterbi(lp, letters, blank, sep):
     return path, kind, label, owner
 
 
-def score_words(words, lp, vocab, blank):
+def score_words(words, lp, vocab, blank, open_end=False):
     """Align the transcript and score how much of each word the audio supports.
 
     support is the mean over a word's letters of p(letter) / p(best symbol) at the
@@ -110,7 +114,7 @@ def score_words(words, lp, vocab, blank):
             "support": None, "letters": [], "skipped": False} for i, w in enumerate(words)]
     if not any(letters):
         return out
-    path, kind, label, owner = viterbi(lp, letters, blank, vocab["|"])
+    path, kind, label, owner = viterbi(lp, letters, blank, vocab["|"], open_end)
     best = lp.max(-1)
 
     frames = {}
@@ -140,11 +144,56 @@ def score_words(words, lp, vocab, blank):
         else:
             w["support"] = float(np.mean(w["letters"]))
 
-    # skipped words live in the stretch between their aligned neighbours
+    place_skipped(out, T)
+    return out
+
+
+def place_skipped(out, T):
+    """Skipped words live in the stretch between their aligned neighbours."""
     for i, w in enumerate(out):
         if w["skipped"]:
             before = [o["end"] for o in out[:i] if o["end"] is not None and not o["skipped"]]
             after = [o["start"] for o in out[i + 1:] if o["start"] is not None and not o["skipped"]]
             w["start"] = before[-1] if before else 0.0
             w["end"] = after[0] if after else T
+
+
+def score_long(words, lp, vocab, blank, window=60.0, ahead=20.0):
+    """score_words for audio too long to align in one pass.
+
+    Aligns window + ahead seconds at a time against the words not yet placed,
+    keeps the words that landed inside the first `window` seconds (plus any
+    skipped words between them), and starts the next window where the last kept
+    word ends. Words near the far edge always get aligned again with more audio
+    after them, so a cut never lands mid-word. The last window takes every word
+    that's left.
+    """
+    win, more = int(window / FRAME_S), int(ahead / FRAME_S)
+    rate = 4.5 * FRAME_S  # generous words per frame, so a window never runs short
+    out, i, t0, T = [], 0, 0, len(lp)
+    while i < len(words):
+        last = t0 + win + more >= T
+        t1 = T if last else t0 + win + more
+        todo = words[i:] if last else words[i:i + int(rate * (t1 - t0)) + 20]
+        part = score_words(todo, lp[t0:t1], vocab, blank, open_end=not last)
+        off = t0 * FRAME_S
+        for w in part:
+            if w["start"] is not None:
+                w["start"] += off
+                w["end"] += off
+        if last:
+            out += part
+            break
+        cut = off + window
+        keep = 0
+        for k, w in enumerate(part):
+            if w["start"] is not None and not w["skipped"] and w["end"] <= cut:
+                keep = k + 1
+        if keep:
+            out += part[:keep]
+            i += keep
+            t0 = int(round(part[keep - 1]["end"] / FRAME_S))
+        else:
+            t0 += win
+    place_skipped(out, T * FRAME_S)
     return out

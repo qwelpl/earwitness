@@ -2,7 +2,7 @@ import time
 
 import numpy as np
 
-from .align import score_words, FRAME_S
+from .align import score_long, score_words, FRAME_S
 from .audio import load, peaks, SR
 from .models import Acoustic, Vad
 from .terms import suggest
@@ -15,6 +15,8 @@ WEAK = 0.25
 FAINT = 0.5
 QUIET = 0.3
 UNCLEAR = 0.35
+# past this many seconds the aligner works through the audio a minute at a time
+LONG = 120
 
 _acoustic = None
 _vad = None
@@ -104,7 +106,8 @@ def check(audio, transcript=None, model="base.en"):
     timings["vad"] = round(time.time() - t, 2)
 
     t = time.time()
-    words = score_words(tokenize(transcript), lp, ac.vocab, ac.blank)
+    align = score_long if len(x) > LONG * SR else score_words
+    words = align(tokenize(transcript), lp, ac.vocab, ac.blank)
     timings["align"] = round(time.time() - t, 2)
 
     for w in words:
