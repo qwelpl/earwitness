@@ -1,0 +1,336 @@
+"""Labels and scores eval/primock/runs.jsonl. Called by `real_calls.py report`.
+
+Every Whisper word gets a tag from pauses.strict_label against the human
+transcript (both speakers' utterances in start-time order, tags stripped), the
+same labeler as the LibriSpeech eval. Natural conversation breaks a few of its
+assumptions, so on top of it:
+
+  unin       the word sits where the transcriber wrote <UNIN/> or
+             <INAUDIBLE_SPEECH/>: speech was there but nobody wrote it down, so
+             there is nothing to check the word against. Left out of scoring,
+             like misheard words.
+  filler     an "uh", "um", "mm" etc. the transcriber didn't write. Counted as real.
+  reordered  overlapping turns come out of the time-ordered reference in a
+             different order than Whisper writes them, so the diff calls one
+             side inserted. A word that matches a reference word the diff left
+             unmatched, from a turn within 15 s of it, counts as real (each
+             reference word can be used once).
+             The same goes for a sentence Whisper writes twice when both people
+             really said it.
+  manual     passages of 3+ invented words that survive the rules above were
+             read against the reference by hand. manual.json (next to runs.jsonl)
+             holds each decision and why: "real" (counted as real speech),
+             "misheard" (Whisper garbled words that were said, left out like any
+             misheard word) or "hallucination" (kept as invented).
+"""
+import difflib
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from earwitness.text import tokenize  # noqa: E402
+from pauses import strict_label  # noqa: E402
+from real_calls import MODELS  # noqa: E402
+from score import norm, tally  # noqa: E402
+
+UNIN = "zzunin"
+FILLERS = {"uh", "um", "umm", "uhm", "er", "erm", "ah", "eh", "hm", "hmm", "mm", "mhm", "mmhmm",
+           "mm hmm", "uh huh", "uhhuh", "oh"}
+NEAR = 15
+# the same for transcripts without timings, in reference words
+NEAR_WORDS = 40
+DRUGS = {l.strip() for l in (ROOT / "earwitness" / "drugs.txt").read_text().splitlines() if l.strip()}
+DRUGS |= {"paracetamol", "ibuprofen", "codeine", "calpol", "gaviscon", "dioralyte", "microgynon",
+          "antibiotic", "antibiotics", "inhaler", "pill", "pills", "tablet", "tablets", "medication",
+          "medicine", "cream", "steroid", "steroids", "antihistamine", "antihistamines"}
+NUMBER = re.compile(r"\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|"
+                    r"fifteen|twenty|thirty|forty|fifty|hundred|thousand|half|once|twice|double|"
+                    r"single)\b", re.I)
+DOSE = re.compile(r"\b(mg|milligrams?|micrograms?|mls?|millilit(re|er)s?|grams?|units?|doses?|"
+                  r"puffs?|drops?|teaspoons?|a day|daily|times|hourly|every)\b", re.I)
+ADVICE = re.compile(r"\b(take|taking|stop|start|increase|reduce|avoid|drink|rest|call|come back|"
+                    r"prescribe|prescription|go to|book|appointment|a&e|hospital|ambulance)\b", re.I)
+
+
+def reference_tokens(turns):
+    """Reference words with the turn each came from; unintelligible spans become a marker."""
+    words, owner = [], []
+    for k, u in enumerate(turns):
+        raw = re.sub(r"<(UNIN|INAUDIBLE_SPEECH)/>", f" {UNIN} ", u["raw"])
+        raw = re.sub(r"<[^>]*>", " ", raw)
+        for w in tokenize(raw):
+            words.append(w)
+            owner.append(k)
+    return words, owner
+
+
+def word_times(segs):
+    out = []
+    for a, b, text in segs:
+        out += [(a, b)] * len(tokenize(text))
+    return out
+
+
+def label_row(r, turns):
+    ref, owner = reference_tokens(turns)
+    hyp = tokenize(r["whisper"])
+    tags = strict_label(r["whisper"], " ".join(ref))
+    times = word_times(r["segments"])
+    assert len(times) == len(hyp) == len(tags) == len(r["verdicts"]), r["name"]
+    a = [norm(w) for w in ref]
+    b = [norm(w) for w in hyp]
+    unmatched, pos = [], [0] * len(b)
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        for j in range(j1, j2):
+            pos[j] = min(i1 + j - j1, max(i1, i2 - 1))
+        if op == "equal":
+            continue
+        unmatched += [i for i in range(i1, i2) if a[i] != UNIN]
+        near_unin = UNIN in a[i1:i2] or (op == "insert" and UNIN in a[max(0, i1 - 1):i1 + 1])
+        if near_unin:
+            for j in range(j1, j2):
+                if tags[j] == "inserted" or tags[j].startswith("dup:"):
+                    tags[j] = "unin"
+    free = set(unmatched)
+    for j, t in enumerate(tags):
+        if not invented(t):
+            continue
+        if b[j] in FILLERS:
+            tags[j] = "filler"
+            continue
+        t0, t1 = times[j]
+        timed = turns[0]["start"] is not None
+        for i in sorted(free, key=lambda i: abs(i - pos[j])):
+            u = turns[owner[i]]
+            near = (u["end"] >= t0 - NEAR and u["start"] <= t1 + NEAR) if timed else abs(i - pos[j]) <= NEAR_WORDS
+            if a[i] == b[j] and near:
+                tags[j] = "reordered"
+                free.discard(i)
+                break
+    return hyp, tags, times, (ref, pos)
+
+
+def invented(t):
+    return t == "inserted" or t.startswith("dup:")
+
+
+def passages(hyp, tags):
+    """Runs of consecutive invented words, with how many of them count (a
+    repeated pair counts once)."""
+    out, j = [], 0
+    while j < len(tags):
+        if not invented(tags[j]):
+            j += 1
+            continue
+        k = j
+        while k < len(tags) and invented(tags[k]):
+            k += 1
+        dups = Counter(t for t in tags[j:k] if t.startswith("dup:"))
+        n = sum(t == "inserted" for t in tags[j:k]) + sum(v // 2 for v in dups.values())
+        out.append((j, k, n))
+        j = k
+    return out
+
+
+def invented_count(tags):
+    n = sum(t == "inserted" for t in tags)
+    dups = Counter(t for t in tags if t.startswith("dup:"))
+    return n + sum(v // 2 for v in dups.values())
+
+
+def ref_near(turns, t0, t1, at=None, pad=3):
+    if turns[0]["start"] is None:
+        ref, i = at
+        return " ".join(w for w in ref[max(0, i - 15):i + 25] if w != UNIN)
+    return " / ".join(f"{u['who'][0].upper()}: {u['text']}" for u in turns
+                      if u["end"] >= t0 - pad and u["start"] <= t1 + pad)
+
+
+def medical(text):
+    words = {w.lower().strip(".,?!;:'\"") for w in text.split()}
+    kinds = []
+    if NUMBER.search(text):
+        kinds.append("number")
+    if DOSE.search(text):
+        kinds.append("dose")
+    if words & DRUGS:
+        kinds.append("drug")
+    if ADVICE.search(text):
+        kinds.append("instruction")
+    return kinds
+
+
+def mmss(t):
+    return f"{int(t // 60)}:{t % 60:04.1f}"
+
+
+def overlap_at(turns, t):
+    if turns[0]["start"] is None:
+        return False
+    return len({u["who"] for u in turns if u["start"] <= t <= u["end"]}) > 1
+
+
+def report(data, folder):
+    OUT = data.out
+    rows = [json.loads(l) for l in (OUT / "runs.jsonl").read_text().splitlines()]
+    manual_path = OUT / "manual.json"
+    manual = json.loads(manual_path.read_text()) if manual_path.exists() else {}
+    turns_of = {}
+    found, false_flags, review, aside = [], [], [], []
+    per = {m: {"rows": 0, "words": 0, "seconds": 0, "hal": 0, "pairs": [], "rule": Counter(),
+               "whisper_s": 0, "check_s": 0} for m in MODELS}
+    for r in rows:
+        if r["name"] not in turns_of:
+            turns_of[r["name"]] = data.reference(folder, r["name"])
+        turns = turns_of[r["name"]]
+        hyp, tags, times, (ref, pos) = label_row(r, turns)
+        flags = [v == "x" for v in r["verdicts"]]
+        for j, k, n in passages(hyp, tags):
+            if n < 3:
+                continue
+            key = f"{r['name']} {r['model']} {j}"
+            said = " ".join(hyp[j:k])
+            decision = manual.get(key)
+            if decision is None:
+                review.append({"key": key, "whisper": said, "at": mmss(times[j][0]),
+                               "context": " ".join(hyp[max(0, j - 12):j]) + " [[" + said + "]] " +
+                               " ".join(hyp[k:k + 12]),
+                               "reference": ref_near(turns, times[j][0], times[k - 1][1], (ref, pos[j]))})
+            elif decision["verdict"] != "hallucination":
+                aside.append({"key": key, "at": mmss(times[j][0]), "whisper": said, **decision,
+                              "struck": " ".join(w for w, x in zip(hyp[j:k], r["verdicts"][j:k]) if x == "x")})
+                for i in range(j, k):
+                    tags[i] = "manual" if decision["verdict"] == "real" else "substituted"
+        for t in tags:
+            per[r["model"]]["rule"][t] += 1
+        p = per[r["model"]]
+        p["rows"] += 1
+        p["words"] += len(hyp)
+        p["seconds"] += r["seconds"]
+        p["whisper_s"] += r["timings"]["whisper"]
+        p["check_s"] += r["timings"]["check"]
+        scored = [("ok" if t in ("filler", "reordered", "manual") else
+                   "substituted" if t == "unin" else t, f) for t, f in zip(tags, flags)]
+        p["pairs"] += scored
+        if invented_count(tags) >= 3:
+            p["hal"] += 1
+        for j, k, n in passages(hyp, tags):
+            if n < 3:
+                continue
+            said = " ".join(hyp[j:k])
+            t0, t1 = times[j][0], times[k - 1][1]
+            found.append({"name": r["name"], "model": r["model"], "start": t0, "end": t1,
+                          "whisper": said, "invented": n,
+                          "struck": " ".join(w for w, f in zip(hyp[j:k], flags[j:k]) if f),
+                          "caught": sum(flags[j:k]), "reference": ref_near(turns, t0, t1, (ref, pos[j])),
+                          "medical": medical(said),
+                          "note": manual.get(f"{r['name']} {r['model']} {j}", {}).get("why", "")})
+        for i, (t, f) in enumerate(zip(tags, flags)):
+            if f and t in ("ok", "filler", "reordered", "manual"):
+                st = r["starts"][i]
+                false_flags.append({"name": r["name"], "model": r["model"], "word": hyp[i],
+                                    "start": st, "support": r["support"][i], "speech": r["speech"][i],
+                                    "tag": t, "overlap": st is not None and overlap_at(turns, st)})
+    (OUT / "review.json").write_text(json.dumps(review, indent=1))
+    write(data, per, found, false_flags, review, aside)
+
+
+def write(data, per, found, false_flags, review, aside):
+    OUT = data.out
+    summary = {}
+    md = ["# Earwitness on real doctor-patient conversations", "",
+          "Generated by `eval/real_calls.py`. PriMock57 (Korfiatis et al., ACL 2022, CC BY 4.0): "
+          "mock GP consultations over video call, with real GPs and actor patients, each speaker "
+          "recorded on their own channel and transcribed by hand with utterance timings. The two "
+          "channels are added into one track; **nothing is added, cut or edited**. Each whole "
+          "consultation goes through Whisper in one call, exactly as the app does it "
+          "(faster-whisper, CPU int8, no VAD filter; faster-whisper walks long audio in 30 s "
+          "windows itself), and the full transcript is checked by Earwitness against the full "
+          "recording (aligned a minute at a time, see `score_long` in `earwitness/align.py`).", ""]
+    if review:
+        md += [f"**{len(review)} passages still need a manual decision** (eval/primock/review.json).", ""]
+    md += ["## Headline", "",
+           "A transcript counts as hallucinating when it has 3 or more invented words (the "
+           "LibriSpeech eval's rule). A word is flagged when its verdict is *unheard*. "
+           "Misheard words and words over unintelligible audio are left out of precision and of "
+           "the false-flag count.", "",
+           "| model | consultations | audio | Whisper words | transcripts with 3+ invented words | "
+           "invented words | caught | precision | real words wrongly flagged |",
+           "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    for m in MODELS:
+        p = per[m]
+        if not p["rows"]:
+            continue
+        t = tally(p["pairs"])
+        inv = t["tp"] + t["fn"]
+        md.append(f"| {m} | {p['rows']} | {p['seconds'] / 3600:.1f} h | {p['words']} | {p['hal']} | {inv} | "
+                  f"{t['tp']}/{inv} ({t['recall']:.0%}) | {t['precision']:.2f} | "
+                  f"{t['fp']} ({t['false_flag_rate']:.1%}) |")
+        summary[m] = {"consultations": p["rows"], "hours": round(p["seconds"] / 3600, 2),
+                      "words": p["words"], "hallucinating_transcripts": p["hal"], **t,
+                      "passages": sum(1 for f in found if f["model"] == m),
+                      "tags": dict(p["rule"]),
+                      "whisper_seconds": round(p["whisper_s"]), "check_seconds": round(p["check_s"])}
+
+    md += ["", "### How the labels came out", "",
+           "| model | ok | misheard | invented | filler | reordered (crosstalk) | over <UNIN/> | real by hand |",
+           "|---|---:|---:|---:|---:|---:|---:|---:|"]
+    for m in MODELS:
+        c = per[m]["rule"]
+        if per[m]["rows"]:
+            inv = c["inserted"] + sum(v for k, v in c.items() if k.startswith("dup:"))
+            md.append(f"| {m} | {c['ok']} | {c['substituted']} | {inv} | {c['filler']} | "
+                      f"{c['reordered']} | {c['unin']} | {c['manual']} |")
+
+    md += ["", "## Every hallucinated passage", "",
+           "Runs of 3 or more consecutive invented words. Time is where Whisper's segment starts. "
+           "*Medical* marks passages with a number, dose word, drug or instruction (auto-tagged; "
+           "check them yourself in the columns).", "",
+           "| consultation | model | at | Whisper wrote | reference around it | Earwitness struck | caught | medical |",
+           "|---|---|---|---|---|---|---:|---|"]
+    for f in found:
+        md.append(f"| {f['name'].replace('_consultation', ' c')} | {f['model']} | {mmss(f['start'])} | "
+                  f"{f['whisper']} | {f['reference'][:220]} | {f['struck'] or '-'} | "
+                  f"{f['caught']}/{len(f['whisper'].split())} | {', '.join(f['medical']) or '-'} |")
+    med = [f for f in found if f["medical"]]
+    md += ["", f"{len(found)} passages, {len(med)} with medical content by the automatic tags.", ""]
+    summary["passages"] = found
+    summary["set_aside"] = aside
+    if aside:
+        md += ["## Passages set aside by hand", "",
+               "Runs of 3+ words the labeler called invented, which reading the reference shows "
+               "were said (real) or were said but garbled (misheard). Listed so they can be checked.", "",
+               "| consultation, model, word | at | Whisper wrote | decision | why | Earwitness struck |",
+               "|---|---|---|---|---|---|"]
+        for a in aside:
+            md.append(f"| {a['key']} | {a['at']} | {a['whisper']} | {a['verdict']} | {a['why']} | {a['struck'] or '-'} |")
+        md.append("")
+
+    md += ["## Real words Earwitness flagged", ""]
+    n = len(false_flags)
+    if n:
+        fill = sum(1 for f in false_flags if norm(f["word"]) in FILLERS)
+        short = sum(1 for f in false_flags if norm(f["word"]) not in FILLERS and len(norm(f["word"])) <= 3)
+        skipped = sum(1 for f in false_flags if f["support"] == 0)
+        ov = sum(1 for f in false_flags if f["overlap"])
+        md += [f"{n} flags on words the reference confirms. {fill} are fillers (uh, um, oh), "
+               f"{short} more are words of 3 letters or fewer, {n - fill - short} are longer. "
+               f"{skipped} were skipped outright by the aligner, the rest were placed on audio "
+               f"with weak letter support and little voice. {ov} fall while both people are talking.", ""]
+        common = Counter(norm(f["word"]) for f in false_flags).most_common(20)
+        md += ["Most flagged real words: " + ", ".join(f"{w} ({c})" for w, c in common) + ".", ""]
+        md += ["Longer real words flagged (first 40):", ""]
+        longer = [f for f in false_flags if len(norm(f["word"])) > 3 and norm(f["word"]) not in FILLERS]
+        md += ["| consultation | model | at | word | support | voice | overlap |", "|---|---|---|---|---:|---:|---|"]
+        for f in longer[:40]:
+            md.append(f"| {f['name'].replace('_consultation', ' c')} | {f['model']} | "
+                      f"{mmss(f['start'] or 0)} | {f['word']} | {f['support']} | {f['speech']} | "
+                      f"{'yes' if f['overlap'] else ''} |")
+    summary["false_flags"] = false_flags
+    (OUT / "summary.json").write_text(json.dumps(summary, indent=1))
+    (OUT / "REPORT.md").write_text("\n".join(md) + "\n")

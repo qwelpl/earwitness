@@ -1,0 +1,10 @@
+{
+ "day1_consultation01 tiny.en 993": {
+  "verdict": "misheard",
+  "why": "doctor said \"mainly on the left-hand side\""
+ },
+ "day1_consultation02 base.en 322": {
+  "verdict": "misheard",
+  "why": "\"the cream you bought? A steroid cream\""
+ }
+}
