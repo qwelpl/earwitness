@@ -38,6 +38,10 @@ Whisper's own timestamps and confidences are never used. The check is independen
 
 ## Results
 
+![Earwitness against Whisper's own timestamps and standard forced alignment](docs/results-chart.png)
+
+Whisper's timestamps catch slightly more hallucinations sitting in silence but wrongly flag three times as many real words, and on continuous speech standard forced alignment misses most made-up words that Earwitness catches.
+
 ### Real readers, with gaps in the audio
 
 120 items, each three consecutive LibriSpeech dev-clean-2 readings (real people, human transcripts) with 4 to 12 s of silence, room noise, pink or brown noise, mains hum or music between them and at the end. Every item was transcribed by Whisper tiny, base and small (360 transcripts, 4.4 hours). The same speech without the gaps is the control. Full table and every case: [eval/pauses/REPORT.md](eval/pauses/REPORT.md).
