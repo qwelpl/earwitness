@@ -2,7 +2,7 @@
 
 **[Try the live demo →](https://earwitness-ten.vercel.app)**
 
-Speech-to-text models sometimes write sentences nobody said. Koenecke et al. ("Careless Whisper", FAccT 2024) found hallucinated text in 1.4% of Whisper transcriptions, and 38% of those hallucinations were harmful: made-up violence, false associations, false authority. It happens most when there are long pauses, which is common for people with aphasia. In medical, legal and caseworker transcripts these sentences look exactly like the real ones.
+Speech-to-text models sometimes write sentences nobody said. Koenecke et al. ("Careless Whisper", FAccT 2024) found hallucinated text in 1.4% of Whisper transcriptions, and 38% of those hallucinations were harmful: made-up violence, false associations, false authority. It happens most when the audio goes quiet: pauses, hold music, background noise. In medical, legal and caseworker transcripts these sentences look exactly like the real ones, so they get read and acted on before anyone checks.
 
 ## Demo videos
 
@@ -23,8 +23,6 @@ Two cuts of the same video. No narration: captions explain each step, and the mu
 ![Earwitness crossing out "I don't know.", which Whisper added to a stroke patient's answers](docs/screenshot.png)
 
 Earwitness takes an audio file and a transcript (from Whisper here, or pasted from any service) and checks every word against the sound. Words with nothing in the audio behind them are crossed out in red, with a note saying where they'd have to be and what the audio there actually contains.
-
-FRONTIER//26, SHIP track.
 
 ## How it works
 
