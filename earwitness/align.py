@@ -23,13 +23,12 @@ def word_letters(words, vocab):
     return out
 
 
-def build_graph(letters, blank, sep):
+def build_graph(letters, blank):
     """State layout: G0 [w1 letters with blanks between] G1 [w2 ...] G2 ...
 
     Only words with letters get states; unpronounceable ones are left out.
     """
     kind, label, owner, skip_src, skip_cost = [], [], [], [], []
-    gaps = []
 
     def add(k, lab, w, src=-1, cost=0.0):
         kind.append(k)
@@ -40,7 +39,6 @@ def build_graph(letters, blank, sep):
         return len(kind) - 1
 
     prev_gap = add(0, blank, -1)
-    gaps.append(prev_gap)
     for w, ids in enumerate(letters):
         if not ids:
             continue
@@ -49,13 +47,12 @@ def build_graph(letters, blank, sep):
                 add(2, blank, w)
             add(1, c, w)
         prev_gap = add(0, blank, -1, prev_gap, SKIP_BASE + SKIP * len(ids))
-        gaps.append(prev_gap)
     return (np.array(kind), np.array(label), np.array(owner),
             np.array(skip_src), np.array(skip_cost))
 
 
 def viterbi(lp, letters, blank, sep):
-    kind, label, owner, skip_src, skip_cost = build_graph(letters, blank, sep)
+    kind, label, owner, skip_src, skip_cost = build_graph(letters, blank)
     T, S = len(lp), len(kind)
 
     emit = lp[:, label].copy()
