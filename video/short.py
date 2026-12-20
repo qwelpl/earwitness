@@ -1,7 +1,7 @@
 """The 3 minute cut: trims the parts record.mjs made in out/ and stitches them with the score.
 
 Run after `node video/record.mjs scenes clips`. Writes out/earwitness-demo-3min.mp4.
-`python3 video/short.py name.mp4 hook` opens on the cold open instead.
+`python3 video/short.py name.mp4 hook` opens on the cold open instead; `models` also adds the other speech models.
 """
 import json
 import subprocess
@@ -21,8 +21,11 @@ CUTS = [("intro", 0, 22.6), ("problem", 7.8, 53.5), ("landscape", 0, 21.0), ("ch
 # opens on the struck dose so the point lands in the first 10 seconds
 HOOK = [("cold", 0.6, 12.6), ("intro", 0, 21.0), ("problem", 7.8, 53.5), ("landscape", 0, 15.5),
         ("check", 7.0, 44.5), ("versus", 0.8, 13.0), ("results", 0, 26.5), ("end", 0, 11.0)]
-if len(sys.argv) > 2 and sys.argv[2] == "hook":
-    CUTS = HOOK
+# hook cut plus the other speech models
+MODELS = [("cold", 0.6, 12.6), ("intro", 0, 21.0), ("problem", 7.8, 50.0), ("landscape", 0, 15.5),
+          ("check", 7.0, 43.0), ("versus", 0.8, 14.0), ("results", 0, 24.0), ("models", 0, 7.5), ("end", 0, 11.0)]
+if len(sys.argv) > 2:
+    CUTS = {"hook": HOOK, "models": MODELS}[sys.argv[2]]
 
 
 def probe(f):
