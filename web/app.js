@@ -36,14 +36,29 @@ async function loadSamples() {
     };
     box.appendChild(b);
   }
-  // ?sample=x.wav&model=small.en&run[&flag=0]  loads, checks, optionally opens a flag
+  // ?sample=x.wav&model=small.en&run[&check][&flag=0]
+  // run stops at Whisper's transcript; run&check goes on to the check
   if (query.get("sample")) {
-    box.querySelector(`[data-file="${query.get("sample")}"]`)?.click();
-    if (query.get("model")) $("model").value = query.get("model");
-    // run stops at Whisper's transcript; run&check goes on to the check
-    if (query.has("run")) $("go").click();
+    start(query.get("sample"), query.get("model"), query.has("run"), query.has("check"));
   }
 }
+
+let autoCheck = false;
+let showFlag = false;
+
+function start(file, model, run, check) {
+  $("samples").querySelector(`[data-file="${file}"]`)?.click();
+  if (model) $("model").value = model;
+  autoCheck = check;
+  if (run) $("go").click();
+}
+
+$("try").onclick = () => {
+  showFlag = true;
+  $("try").disabled = true;
+  document.querySelector('[data-src="whisper"]').click();
+  start("child_dose.wav", "tiny.en", true, true);
+};
 
 function pressSample(b) {
   $("samples").querySelectorAll(".sample").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
@@ -52,7 +67,7 @@ function pressSample(b) {
 function pick(p, url) {
   picked = p;
   audio.src = url;
-  $("picked").hidden = false;
+  $("picked").classList.add("on");
   $("pickedName").textContent = p.name;
   $("pickedNote").textContent = p.note || "";
   $("go").disabled = false;
@@ -212,7 +227,8 @@ $("go").onclick = async () => {
     return runCheck(text, "your transcript", $("go"), $("status"));
   }
   const body = await post("/api/transcribe", await audioForm(), $("go"), $("status"), `${modelName()} is transcribing`);
-  if (!body) return;
+  $("try").disabled = false;
+  if (!body) return (showFlag = autoCheck = false);
   whisperText = body.transcript;
   $("paste").value = body.transcript;
   $("setup").hidden = true;
@@ -220,7 +236,10 @@ $("go").onclick = async () => {
   $("stageLine").textContent = `${picked.name}, ${body.duration.toFixed(0)} seconds. ${modelName()} took ${body.seconds}s`;
   $("plain").textContent = body.transcript || "(Whisper heard nothing.)";
   window.scrollTo({ top: 0 });
-  if (query.has("check")) $("verify").click();
+  if (autoCheck) {
+    autoCheck = false;
+    $("verify").click();
+  }
 };
 
 $("verify").onclick = () => runCheck(whisperText, "transcribed by " + modelName(), $("verify"), $("stageStatus"));
@@ -230,11 +249,16 @@ async function runCheck(text, from, button, status) {
   fd.append("transcript", text);
   const n = text.split(/\s+/).length;
   const body = await post("/api/check", fd, button, status, `Earwitness is checking ${n} words against the audio`);
+  const flag = showFlag;
+  showFlag = false;
   if (!body) return;
   result = body;
   result.label = picked.name;
   result.from = from;
   showReport();
+  if (flag && result.claims.length) {
+    document.querySelector(`.w[data-i="${result.claims[0].first}"]`)?.scrollIntoView({ block: "center" });
+  }
 }
 
 $("back").onclick = () => {

@@ -17,6 +17,11 @@
 
 <main class="wrap">
   <section class="card setup" id="setup">
+    <div class="try">
+      <button type="button" class="primary" id="try">Try it: the pharmacy call</button>
+      <span class="muted">One click. Whisper transcribes a 64 second call, then Earwitness checks it and shows the dose Whisper made up.</span>
+    </div>
+
     <div class="step">
       <div class="step-n">1</div>
       <div class="step-body">
@@ -27,10 +32,10 @@
           <input type="file" id="file" accept="audio/*,video/*" hidden>
           or <button type="button" class="link" id="rec">record yourself</button>
         </p>
-        <div class="picked" id="picked" hidden>
+        <div class="picked" id="picked">
           <button type="button" class="play-mini" id="preview" aria-label="Play recording">&#9654;</button>
           <span id="pickedName"></span>
-          <span class="muted" id="pickedNote"></span>
+          <span class="muted" id="pickedNote">Nothing picked yet.</span>
         </div>
       </div>
     </div>
