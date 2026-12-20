@@ -52,3 +52,5 @@ body { font-family: var(--sans); color: var(--ink); }
 .uline { height: 5px; background: var(--red); border-radius: 3px; margin-top: 6px; width: 0; }
 .caret { display: inline-block; width: 3px; height: 1em; background: var(--blue); vertical-align: -0.12em; margin-left: 2px; }
 .rowlab { transition: none; }
+.prose .misheard { text-decoration: underline dotted #b7791f; text-decoration-thickness: 3px; text-underline-offset: 7px; }
+.misheard { text-decoration: underline dotted #b7791f; text-decoration-thickness: 3px; text-underline-offset: 7px; }

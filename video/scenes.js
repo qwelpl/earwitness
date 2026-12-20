@@ -291,6 +291,8 @@ const skipping = t => PLAY.find(([a, b, c, d]) => t > a && t <= b && d - c > (b 
 const mmss = x => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`
 // Whisper's hallucinated words appear in the silence, a moment after the pharmacist stops
 const INVENTED_AT = 45
+// real Whisper mistakes in the pharmacy call, marked so they don't read as typos
+const MISHEARD = { 'waging,': 'waiting', 'eye-guprofen': 'ibuprofen' }
 const SCENE_INVENTED = 31 + (INVENTED_AT - 41.8)
 
 scenes.problem = {
@@ -303,7 +305,7 @@ scenes.problem = {
   ],
   setup() {
     this.h1 = splitWords(el(`<div class="head" style="font-size:80px">AI writes down<br>what people say.</div>`, 'left:110px;top:150px'))
-    const uses = ["Doctor's visits", 'Emergency calls', 'Pharmacy calls', 'Voicemails']
+    const uses = ['Meetings and lectures', 'Interviews', 'Calls and voicemails', "Doctor's visits"]
     this.uses = uses.map((u, i) => el(`<div style="font:500 40px var(--serif)"><span class="tick"></span>${u}</div>`, `left:900px;top:${170 + i * 84}px`))
     this.whisper = splitWords(el(`<div class="sub" style="font-size:32px">Much of it runs on OpenAI's <b style="color:var(--ink)">Whisper</b>.</div>`, 'left:112px;top:540px'))
 
@@ -319,11 +321,13 @@ scenes.problem = {
       const s = document.createElement('span')
       s.textContent = w.w
       if (w.v === 'unheard') s.className = 'bad'
+      if (MISHEARD[w.w]) s.className = 'misheard'
       if (i) p.appendChild(document.createTextNode(' '))
       p.appendChild(s)
       return s
     })
-    this.honest = el(`<div class="small">Voices are synthetic. Whisper's transcript is real and unedited.</div>`, 'left:92px;top:590px')
+    this.honest = el(`<div style="font:600 21px var(--sans);color:var(--ink);padding:8px 18px;border:1.5px solid var(--ink);border-radius:99px;background:#fff">Synthetic voices. Whisper's transcript is real and unedited.</div>`, 'left:92px;top:588px')
+    this.misheard = el(`<div style="font:500 21px var(--sans);color:var(--ink-2)"><span class="misheard" style="opacity:1;color:var(--ink)">dotted</span> = real words Whisper misheard (waiting, ibuprofen)</div>`, 'left:720px;top:596px')
     this.silent = splitWords(el(`<div class="head" style="font-size:40px">The pharmacist has stopped talking. <span class="red">Whisper hasn't.</span></div>`, 'left:92px;top:640px'))
 
     this.stat1 = el(`<div class="big">1.4%</div><p class="sub" style="font-size:30px;margin-top:18px;color:var(--ink)">of Whisper transcripts<br>contained text nobody said</p>`, 'left:110px;top:220px')
@@ -360,6 +364,7 @@ scenes.problem = {
     show(this.h2, t, 7.6, I + 2.6)
     show(this.h3, t, I + 4.2, 45.6)
     for (const n of [this.box, this.textCard, this.honest]) show(n, t, 7.8, 45.6, 16)
+    show(this.misheard, t, 16, I - 1, 12)
     this.wave.c.style.opacity = this.box.style.opacity
     const strike = span(t, I + 4.4, I + 5.2)
     const live = t < I + 3
@@ -759,8 +764,10 @@ scenes.end = {
   setup() {
     this.a = splitWords(el(`<div class="head" style="font-size:72px">Whisper tells you what was said.</div>`, 'left:150px;top:250px'))
     this.b = splitWords(el(`<div class="head red" style="font-size:72px">Earwitness tells you what wasn't.</div>`, 'left:150px;top:350px'))
-    this.name = el(`<div style="font:700 52px var(--serif)">Earwitness</div><div class="uline"></div><p class="sub" style="margin-top:14px">Works on any transcript. Runs on a laptop. Audio never leaves it.</p>`, 'left:152px;top:560px')
-    this.event = el('<div class="label">FRONTIER//26, SHIP track</div>', 'left:154px;top:710px')
+    this.name = el(`<div style="font:700 52px var(--serif)">Earwitness</div><div class="uline"></div><p class="sub" style="margin-top:14px">For anyone reading a transcript they can't re-listen to. Works on any transcript.</p>`, 'left:152px;top:560px')
+    this.event = el(`<div style="display:flex;gap:56px;font:500 26px var(--sans);color:var(--ink)">
+      <div><span class="label" style="margin-right:12px">Try it</span>earwitness-ten.vercel.app</div>
+      <div><span class="label" style="margin-right:12px">Code</span>github.com/qwelpl/earwitness</div></div>`, 'left:154px;top:720px')
   },
   render(t) {
     camera(t, drift(t, 9, 0.05))
