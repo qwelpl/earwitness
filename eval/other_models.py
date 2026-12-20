@@ -7,11 +7,15 @@ python eval/other_models.py --report
 Same items, gap fillers and seeds as pauses.py; its functions are reused as is.
 Moonshine only takes short clips, so long audio is cut into windows of at most
 20 s, each cut placed at the quietest 50 ms between 12 and 20 s into the window.
-Gaps go to the model like they go to Whisper; words are rarely split.
+Gaps go to the model like they go to Whisper; words are rarely split. Moonshine
+returns nothing for a window that opens with a few seconds of non-speech, so the
+-vad variants instead cut the audio into Silero VAD speech segments first (the
+way Moonshine's own live demo feeds it) and only send those.
 
 Writes eval/other_models/runs.jsonl (resumable) and eval/other_models/REPORT.md.
 Whisper rows are read back from eval/pauses/runs.jsonl and scored the same way.
 """
+import difflib
 import json
 import sys
 import time
@@ -24,10 +28,10 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "eval"))
 
 from earwitness.audio import SR  # noqa: E402
-from earwitness.check import check  # noqa: E402
+from earwitness.check import check, vad  # noqa: E402
 from earwitness.text import tokenize  # noqa: E402
 from pauses import FILLERS, build, invented_words, items, strict_label  # noqa: E402
-from score import tally  # noqa: E402
+from score import norm, tally  # noqa: E402
 
 import random  # noqa: E402
 
@@ -52,13 +56,31 @@ def windows(x, longest=20.0, earliest=12.0):
     return [w for w in out if len(w) > 0.1 * SR]
 
 
-def moonshine(x, size):
+def speech_windows(x, pad=0.25, bridge=1.0):
+    """Silero VAD segments (p > 0.5), padded, joined across short pauses, long ones
+    split with windows()."""
+    hop = 512 / SR
+    on = vad().probs(x) > 0.5
+    segs = []
+    for i in np.flatnonzero(on):
+        t0, t1 = max(0.0, i * hop - pad), (i + 1) * hop + pad
+        if segs and t0 - segs[-1][1] < bridge:
+            segs[-1][1] = t1
+        else:
+            segs.append([t0, t1])
+    out = []
+    for t0, t1 in segs:
+        out += windows(x[int(t0 * SR):int(t1 * SR)])
+    return out
+
+
+def moonshine(x, size, split=windows):
     from moonshine_onnx import MoonshineOnnxModel, load_tokenizer
     if size not in _loaded:
         _loaded[size] = (MoonshineOnnxModel(model_name=size), load_tokenizer())
     model, tok = _loaded[size]
     parts = []
-    for w in windows(x):
+    for w in split(x):
         tokens = model.generate(w[None].astype(np.float32))
         parts.append(tok.decode_batch(tokens)[0].strip())
     return " ".join(p for p in parts if p)
@@ -81,7 +103,7 @@ def vosk(x):
 
 def transcribe(x, m):
     if m.startswith("moonshine"):
-        return moonshine(x, m.split("-")[1])
+        return moonshine(x, m.split("-")[1], speech_windows if m.endswith("-vad") else windows)
     return vosk(x)
 
 
@@ -137,6 +159,19 @@ def load_rows():
     return rows
 
 
+def dropped(r):
+    """Spoken words with nothing in the transcript for them (deletions)."""
+    a = [norm(w) for w in tokenize(r["truth"])]
+    b = [norm(w) for w in tokenize(r["said"])]
+    n = 0
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if op == "delete":
+            n += i2 - i1
+        elif op == "replace":
+            n += max(0, (i2 - i1) - (j2 - j1))
+    return n
+
+
 def inv_text(r):
     return " ".join(w for w, t in zip(tokenize(r["said"]), r["tags"]) if t == "inserted" or t.startswith("dup:"))
 
@@ -161,8 +196,8 @@ def report():
           "that lines up with nothing in the human transcript; repeats count). Words the model "
           "misheard (substitutions) are left out of the word-level scores.", "",
           "## Side by side", "",
-          "| model | version | transcripts | WER-ish (subs+ins / words) | hallucinating (3+ invented) | invented words | caught | precision | real words wrongly struck |",
-          "|---|---|---:|---:|---:|---:|---:|---:|---:|"]
+          "| model | version | transcripts | misheard or added / spoken words | spoken words dropped | hallucinating (3+ invented) | invented words | caught | precision | real words wrongly struck |",
+          "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for m in models:
         for v in ("gaps", "control"):
             rs = [r for r in rows if r["model"] == m and r["version"] == v]
@@ -175,7 +210,8 @@ def report():
             t = tally([(tag, fl) for r in rs for tag, fl in zip(r["tags"], r["flags"])])
             caught = f"{t['tp']}/{t['tp'] + t['fn']} ({t['recall']:.0%})" if t["tp"] + t["fn"] else "-"
             prec = f"{t['precision']:.2f}" if t["tp"] + t["fp"] else "-"
-            md.append(f"| {m} | {v} | {len(rs)} | {bad / words:.1%} | {hal} ({hal / len(rs):.0%}) | {inv} | "
+            drop = sum(dropped(r) for r in rs)
+            md.append(f"| {m} | {v} | {len(rs)} | {bad / words:.1%} | {drop} ({drop / words:.1%}) | {hal} ({hal / len(rs):.0%}) | {inv} | "
                       f"{caught} | {prec} | {t['fp']} of {t['fp'] + t['tn']} ({t['false_flag_rate']:.2%}) |")
 
     md += ["", "## By gap filler (gaps version, hallucinating transcripts)", "",
