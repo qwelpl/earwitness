@@ -91,7 +91,10 @@ class Fareez:
     @staticmethod
     def reference(folder, name):
         turns = []
-        for line in (folder / f"{name}.txt").read_text(errors="replace").splitlines():
+        raw = (folder / f"{name}.txt").read_bytes()
+        # a few transcripts are saved as UTF-16 with a byte order mark
+        text = raw.decode("utf-16") if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else raw.decode("utf-8-sig", "replace")
+        for line in text.splitlines():
             m = re.match(r"\s*([DP])\s*:\s*(.*)", line)
             if m and m.group(2).strip():
                 text = re.sub(r"\s+", " ", m.group(2)).strip()

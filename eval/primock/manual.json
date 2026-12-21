@@ -206,5 +206,57 @@
  "day5_consultation01 tiny.en 1139": {
   "verdict": "misheard",
   "why": "\"or you develop any rashes\" garbled"
+ },
+ "day5_consultation03 base.en 1810": {
+  "verdict": "misheard",
+  "why": "\"talked to anyone, talked to any counsellors\" garbled (wav2vec2 hears \"TWENTY ONE TOR TWENTY COUNTS\" too)"
+ },
+ "day5_consultation04 tiny.en 128": {
+  "verdict": "misheard",
+  "why": "\"I was all well, was being well\" garbled"
+ },
+ "day5_consultation04 base.en 126": {
+  "verdict": "misheard",
+  "why": "\"I was all well, was being well\" garbled"
+ },
+ "day5_consultation04 tiny.en 340": {
+  "verdict": "hallucination",
+  "why": "\"OK\" said once by the doctor, Whisper writes three; the audio there is unclear, so this one is a judgement call"
+ },
+ "day5_consultation04 base.en 329": {
+  "verdict": "real",
+  "why": "\"it's called implant. OK\" (reference has it)"
+ },
+ "day5_consultation04 tiny.en 1176": {
+  "verdict": "hallucination",
+  "why": "closing loop: \"Thank you\" four times and \"Bye\" four times with \"All right\" twice; the audio has a short thank you and goodbye"
+ },
+ "day5_consultation05 tiny.en 160": {
+  "verdict": "real",
+  "why": "the doctor repeats \"In the middle, OK\" (reference and wav2vec2)"
+ },
+ "day5_consultation05 base.en 136": {
+  "verdict": "real",
+  "why": "the doctor repeats \"In the middle, OK\" (reference and wav2vec2)"
+ },
+ "day5_consultation05 base.en 508": {
+  "verdict": "misheard",
+  "why": "\"felt a bit sweaty\" garbled"
+ },
+ "day5_consultation06 tiny.en 370": {
+  "verdict": "misheard",
+  "why": "\"my bowels is normally fine\" garbled"
+ },
+ "day5_consultation09 tiny.en 626": {
+  "verdict": "misheard",
+  "why": "\"have you been able to go to work\" garbled"
+ },
+ "day5_consultation09 tiny.en 692": {
+  "verdict": "misheard",
+  "why": "\"probably than I, I would normally be\" garbled"
+ },
+ "day5_consultation12 tiny.en 403": {
+  "verdict": "misheard",
+  "why": "\"only the Nurofen I took yesterday\""
  }
 }

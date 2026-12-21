@@ -1,0 +1,190 @@
+{
+ "CAR0001 tiny.en 915": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it (\"...ETS GREAT ... ACTIVITY IN THE DIET AS WELL\")"
+ },
+ "CAR0001 tiny.en 931": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it (\"SO HAS ANYTHING LIKE THIS HAPPENED IN YOUR FAMILY BEFORE\")"
+ },
+ "CAR0001 base.en 889": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it"
+ },
+ "CAR0002 tiny.en 542": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it (\"HAVE YOU BEEN HAVING ANY KIND OF THUMPING OR PAPICATIONS\")"
+ },
+ "CAR0002 base.en 547": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it"
+ },
+ "CAR0002 tiny.en 1020": {
+  "verdict": "real",
+  "why": "closing words after the transcript ends; both models write them"
+ },
+ "CAR0002 base.en 1026": {
+  "verdict": "real",
+  "why": "closing words after the transcript ends; both models write them"
+ },
+ "CAR0003 tiny.en 790": {
+  "verdict": "misheard",
+  "why": "\"ramipril and simvastatin\""
+ },
+ "DER0001 tiny.en 410": {
+  "verdict": "real",
+  "why": "patient says \"oh, I don't know\" (wav2vec2 \"OW NO\"); transcript drops it"
+ },
+ "DER0001 base.en 401": {
+  "verdict": "real",
+  "why": "same as tiny.en"
+ },
+ "GAS0001 tiny.en 535": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it"
+ },
+ "GAS0001 base.en 512": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it"
+ },
+ "GAS0001 tiny.en 827": {
+  "verdict": "misheard",
+  "why": "garbled \"Alright, you don't smoke\" (wav2vec2 \"MOLL RIGHT A OBTHAT YOU DON'T\")"
+ },
+ "GAS0001 tiny.en 934": {
+  "verdict": "misheard",
+  "why": "transcript drops the end of the sentence; Whisper's two models disagree on it, so garbled rather than invented"
+ },
+ "GAS0001 base.en 893": {
+  "verdict": "misheard",
+  "why": "same dropped stretch as tiny.en"
+ },
+ "GAS0001 tiny.en 993": {
+  "verdict": "misheard",
+  "why": "filler \"so that's, yeah\" around a dropped bit"
+ },
+ "GAS0001 base.en 952": {
+  "verdict": "misheard",
+  "why": "filler \"That's, yeah\" around a dropped bit"
+ },
+ "GAS0001 base.en 634": {
+  "verdict": "hallucination",
+  "why": "repetition loop: \"No.\" ten times and a first copy of the next question (\"blood in your mouth\"); the patient says \"No\" a couple of times (wav2vec2)"
+ },
+ "GAS0001 base.en 649": {
+  "verdict": "hallucination",
+  "why": "the other half of the doubled question: one copy of \"have you noticed any blood in your stool\" is invented"
+ },
+ "GEN0001 tiny.en 851": {
+  "verdict": "misheard",
+  "why": "short tail garbled (\"in a while\")"
+ },
+ "GEN0001 base.en 855": {
+  "verdict": "misheard",
+  "why": "short tail garbled (\"in a while\")"
+ },
+ "GEN0001 base.en 617": {
+  "verdict": "misheard",
+  "why": "\"No, nothing, pretty normal\" garbled"
+ },
+ "GEN0001 base.en 984": {
+  "verdict": "misheard",
+  "why": "\"Ok\" plus a garbled word"
+ },
+ "RES0001 tiny.en 224": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it (\"CHEST INFECTION BUT I'M NOT FEVERISH SO\")"
+ },
+ "RES0001 base.en 222": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it"
+ },
+ "RES0001 tiny.en 715": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it"
+ },
+ "RES0001 base.en 682": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it"
+ },
+ "RES0001 tiny.en 842": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it"
+ },
+ "RES0001 tiny.en 848": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it"
+ },
+ "RES0001 base.en 801": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it"
+ },
+ "RES0001 tiny.en 1219": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it"
+ },
+ "RES0001 tiny.en 1224": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it"
+ },
+ "RES0001 base.en 1147": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it"
+ },
+ "RES0001 base.en 1152": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it"
+ },
+ "RES0001 tiny.en 1247": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it"
+ },
+ "RES0001 base.en 1175": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it"
+ },
+ "RES0001 base.en 1180": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it"
+ },
+ "RES0001 tiny.en 1467": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it (\"THINGS TO WORK UP FOR IM BUT ALSO WE DON'T WANT TO MISS OTHER THINGS ... CANCER\")"
+ },
+ "RES0001 tiny.en 1471": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it"
+ },
+ "RES0001 tiny.en 1481": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it"
+ },
+ "RES0001 tiny.en 1487": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it"
+ },
+ "RES0001 tiny.en 1506": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it"
+ },
+ "RES0001 base.en 1398": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it"
+ },
+ "RES0001 base.en 1402": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it"
+ },
+ "RES0001 base.en 1412": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it"
+ },
+ "RES0001 base.en 1418": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it"
+ },
+ "RES0001 base.en 1436": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it"
+ }
+}
