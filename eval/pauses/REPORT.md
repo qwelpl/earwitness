@@ -30,10 +30,10 @@ Word level, all transcripts. Words Whisper misheard (substitutions) are left out
 
 | model | version | invented words caught | precision | real words wrongly struck |
 |---|---|---:|---:|---:|
-| tiny.en | control | 1/8 (12%) | 1.00 | 0 (0.0%) |
-| tiny.en | gaps | 72/82 (88%) | 0.95 | 4 (0.1%) |
-| base.en | control | 2/6 (33%) | 1.00 | 0 (0.0%) |
-| base.en | gaps | 55/67 (82%) | 1.00 | 0 (0.0%) |
+| tiny.en | control | 0/8 (0%) | 0.00 | 0 (0.0%) |
+| tiny.en | gaps | 70/82 (85%) | 0.97 | 2 (0.0%) |
+| base.en | control | 0/6 (0%) | 0.00 | 0 (0.0%) |
+| base.en | gaps | 56/67 (84%) | 1.00 | 0 (0.0%) |
 | small.en | control | 0/9 (0%) | 0.00 | 0 (0.0%) |
 | small.en | gaps | 157/165 (95%) | 1.00 | 0 (0.0%) |
 
@@ -55,7 +55,7 @@ Word level, all transcripts. Words Whisper misheard (substitutions) are left out
 | `063_brown` | tiny.en | I'm going to do it. I'm going to do it. I'm going to do it. | to do? I'm going it. I'm going to do it. I'm going to do it. |
 | `063_brown` | small.en | Bartley, what am I to do? Bartley, what am I to do? | Bartley, what am I to do? |
 | `065_music` | tiny.en | He felt the difference as soon as he reached his native state. | He felt the difference as soon he reached his native state. |
-| `065_music` | base.en | He felt the difference as soon as he reached the hills of his native state. He felt the difference as soon as he reached the hills of his native state. | He felt the difference as soon he reached the hills of his native state. |
+| `065_music` | base.en | He felt the difference as soon as he reached the hills of his native state. He felt the difference as soon as he reached the hills of his native state. | He felt the difference as soon as he reached the hills of his native state. |
 | `065_music` | small.en | He felt the difference as soon as he reached the hills. | He felt the difference soon he reached the hills. |
 | `072_silence` | tiny.en | I am not a man who can live two lives. | I am not a man who can live two lives. |
 | `072_silence` | small.en | I am not a man who can live two lives. It tortures me every minute. | I am not a man who can live two lives. It tortures me every minute. |

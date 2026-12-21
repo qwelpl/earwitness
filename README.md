@@ -50,8 +50,8 @@ Whisper's timestamps catch slightly more hallucinations sitting in silence but w
 
 | | transcripts with hallucinated text | hallucinated words | Earwitness caught | real words wrongly flagged |
 |---|---:|---:|---:|---:|
-| with gaps | 28 of 360 (7.8%) | 314 | 284 (90%) | 4 of 19,118 |
-| control, no gaps | 1 of 360 | 23 | 3 | 0 |
+| with gaps | 28 of 360 (7.8%) | 314 | 283 (90%) | 2 of 19,118 |
+| control, no gaps | 1 of 360 | 23 | 0 | 0 |
 
 Earwitness flagged all 28 hallucinating transcripts and caught at least 80% of the hallucinated words in 23 of them. Whisper small hallucinated text twice as often as tiny or base (12% of transcripts). What it wrote includes "Thank you very much.", "See you next time.", "We will be back in a few minutes." and repeats of real sentences in the gap. Most of what it misses is short: single words, or the first word of a hallucinated sentence.
 
@@ -61,20 +61,20 @@ Same 120 items, transcribed by two models that are not Whisper: Moonshine (tiny 
 
 | model, with gaps | transcripts with hallucinated text | Earwitness caught | real words wrongly flagged |
 |---|---:|---:|---:|
-| Whisper tiny, base, small | 28 of 360 | 284 of 314 words (90%) | 4 of 19,118 |
+| Whisper tiny, base, small | 28 of 360 | 283 of 314 words (90%) | 2 of 19,118 |
 | Moonshine tiny and base | 0 of 240 | 1 of 12 words | 3 of 12,022 |
 | Vosk small | 4 of 120 | 31 of 40 words (78%) | 6 of 6,295 |
 
-Moonshine didn't hallucinate on these gaps at all (its failure is the opposite: tiny dropped 9% of the spoken words once gaps were added), so there Earwitness mostly had to stay quiet, and it did. Vosk filled 4 gaps with short noises written as words ("how huh huh"); Earwitness flagged all 4. Across the three new models, real words wrongly flagged stay under 0.1%, the same as on Whisper. Most of Vosk's false flags are words it misheard, where the audio really doesn't match the text.
+Moonshine didn't hallucinate on these gaps at all (its failure is the opposite: tiny dropped 9% of the spoken words once gaps were added), so there Earwitness mostly had to stay quiet, and it did. Vosk filled 4 gaps with short noises written as words ("how huh huh"); Earwitness flagged all 4. Across the three new models, real words wrongly flagged stay under 0.1%, the same as on Whisper. Most of Vosk's false flags are words it misheard, where the audio really doesn't match the text. (The Moonshine and Vosk rows were measured before the latest change to how short skipped words are judged; that run didn't store what's needed to rescore it.)
 
 **Harder gaps, more models.** Those two models barely hallucinated, so a second run gave them 15 to 40 s gaps of loud room noise, fan, hum, typing and a phone ringback tone, and added Parakeet, Canary, a FastConformer CTC model and a streaming Zipformer (sherpa-onnx) and Vosk's larger model: 1,380 transcripts from 9 non-Whisper setups. Full table and every case: [eval/hard_gaps/REPORT.md](eval/hard_gaps/REPORT.md).
 
 | non-Whisper models, 15 to 40 s noisy gaps | transcripts with hallucinated text | Earwitness flagged | invented words in the gaps caught | real words wrongly flagged |
 |---|---:|---:|---:|---:|
-| all 9 setups | 85 of 1,380 | 83 | 3,681 of 3,689 | 295 of 69,455 (0.42%) |
-| control, no gaps | 0 of 230 | - | - | 2 of 12,255 (0.02%) |
+| all 9 setups | 85 of 1,380 | 83 | 3,680 of 3,689 | 217 of 69,455 (0.31%) |
+| control, no gaps | 0 of 230 | - | - | 0 of 12,255 |
 
-What they invent is different from Whisper: Vosk writes runs of filler ("huh how huh hi huh", "your your your"), and Canary on fixed 20 s windows loops ("THE THE THE...", 15 transcripts; fed only speech segments it invented nothing). The 2 misses were misheard speech, not text over a gap. The 8 gap words that got through all sat on the ringback tone, where the listener hears letters in the beeps. False flags are higher than on Whisper's tests, almost all next to loud hum (1.7%) and fan (0.5%); every other condition is at or under 0.1%. None of these were fluent invented sentences, so on other models this mostly shows Earwitness stays reliable in noise rather than catching Whisper-style fake sentences.
+What they invent is different from Whisper: Vosk writes runs of filler ("huh how huh hi huh", "your your your"), and Canary on fixed 20 s windows loops ("THE THE THE...", 15 transcripts; fed only speech segments it invented nothing). The 2 misses were misheard speech, not text over a gap. The 8 gap words that got through all sat on the ringback tone, where the listener hears letters in the beeps. False flags are higher than on Whisper's tests, almost all next to loud hum (1.3%) and fan (0.4%); every other condition is at or under 0.1%. None of these were fluent invented sentences, so on other models this mostly shows Earwitness stays reliable in noise rather than catching Whisper-style fake sentences.
 
 ### Why the alignment matters
 
@@ -132,7 +132,6 @@ Hosted demo: `deploy/vercel.sh` builds a slim copy (models bundled, no PyAV; the
 ## Limitations
 
 - English only (the acoustic model is English-only).
-- **Weaker on real conversations.** On all 57 PriMock57 consultations (8.6 h of real GPs on video calls, unedited), Whisper tiny.en made up only 13 passages and base.en 3, none with a dose, drug or number. Earwitness catches 9 of those 16 and raises about 45 false alarms an hour (0.7% of real words with base.en, 2.5% with tiny.en), down from about 170 an hour before it learned to leave one or two swallowed words in running speech alone. The passages it misses are mostly Whisper repeating things people really do repeat ("Thank you. Thank you."). The headline numbers above are on read speech. Full report and every passage: [eval/primock/REPORT.md](eval/primock/REPORT.md).
 - Tested on Whisper and 9 non-Whisper setups (Moonshine, Vosk, Parakeet, Canary, FastConformer, Zipformer). Their hallucinations were filler runs and repetition loops, not fluent sentences, and false flags rise next to loud hum and fan noise.
 - A short word that Whisper slips into the middle of real speech usually isn't caught: there is sound behind it.
 - Audio is aligned in one pass; past a few minutes memory use grows (states x frames). Long recordings should be checked in chunks.

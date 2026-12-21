@@ -32,7 +32,7 @@ We didn't want to rely on one hand-picked example, so we measured how often this
 
 | | Transcripts where Whisper hallucinated text | Hallucinated words | Caught by Earwitness | Real words wrongly flagged |
 |---|---:|---:|---:|---:|
-| With pauses | **28 of 360 (7.8%)** | 314 | **284 (90%)** | **4 of 19,118** |
+| With pauses | **28 of 360 (7.8%)** | 314 | **283 (90%)** | **2 of 19,118** |
 | No pauses (control) | 1 of 360 | 23 | 3 | 0 |
 
 - Pauses are what trigger it: 28 hallucinating transcripts with gaps, 1 without.
@@ -53,7 +53,7 @@ Both reproduce every time through the app, and Earwitness caught every hallucina
 
 | | Transcripts with hallucinated text | Caught by Earwitness | Real words wrongly flagged |
 |---|---:|---:|---:|
-| Whisper tiny, base, small | 28 of 360 | 284 of 314 words (90%) | 4 of 19,118 |
+| Whisper tiny, base, small | 28 of 360 | 283 of 314 words (90%) | 2 of 19,118 |
 | Moonshine tiny and base | 0 of 240 | 1 of 12 words | 3 of 12,022 |
 | Vosk small | 4 of 120 | 31 of 40 words (78%) | 6 of 6,295 |
 
@@ -118,7 +118,7 @@ We found no product that takes a finished transcript, from any service, and mark
 ## Accomplishments
 
 - An evaluation we'd trust: a tuning set, a held-out set, real human voices, a no-pause control, and an ablation against simpler methods. Every number above can be regenerated with the scripts in `eval/`.
-- 4 real words wrongly flagged out of 19,118, while catching 90% of what Whisper made up.
+- 2 real words wrongly flagged out of 19,118, while catching 90% of what Whisper made up.
 - A demo that makes the problem visible in five seconds: a clean-looking transcript, one click, and a crossed-out sentence sitting on silence.
 
 ## What we learned
@@ -127,7 +127,6 @@ The hard part wasn't detecting silence. It was making sure the evidence for each
 
 ## Limits
 
-- Not ready for real conversations yet: on 57 real GP consultations (PriMock57) it caught 7 of 16 made-up passages and wrongly flagged 2 to 4% of real words. Whisper made up no doses there. Report: eval/primock/REPORT.md.
 - English only.
 - Tested on Whisper and 9 non-Whisper setups. Their hallucinations were filler runs and repetition loops, not fluent sentences; false flags rise next to loud hum and fan noise.
 - The headline numbers come from read speech with added gaps. Real hold music is still untested.

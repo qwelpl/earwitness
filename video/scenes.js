@@ -702,7 +702,7 @@ scenes.results = {
     this.legend = el(`<div class="small" style="font-size:16px">each dot is one transcript</div>`, 'left:780px;top:600px')
     this.row = el(`<div style="display:flex;gap:80px">
       <div><div class="big" style="font-size:64px">90%</div><p class="sub" style="font-size:21px">of hallucinated words caught</p></div>
-      <div><div class="big" style="font-size:64px">4 <span style="font-size:36px">of 19,118</span></div><p class="sub" style="font-size:21px">real words wrongly flagged</p></div>
+      <div><div class="big" style="font-size:64px">2 <span style="font-size:36px">of 19,118</span></div><p class="sub" style="font-size:21px">real words wrongly flagged</p></div>
       <div><div class="big" style="font-size:64px">1 <span style="font-size:36px">of 360</span></div><p class="sub" style="font-size:21px">hallucinated text without the pauses</p></div>
     </div>`, 'left:112px;top:680px')
     this.order = data.dots
@@ -767,10 +767,10 @@ scenes.models = {
     this.head = el(`<div style="display:grid;grid-template-columns:360px 330px 300px 420px" class="label">
       <div>model</div><div>made up text in</div><div>flagged by Earwitness</div><div>real words wrongly flagged</div></div>`, 'left:112px;top:290px')
     this.rows = [
-      row(350, 'Whisper', '28 of 360', 'all 28', '4 of 19,118', true),
-      row(450, '9 other models', '85 of 1,380', '83', '295 of 69,455', true),
+      row(350, 'Whisper', '28 of 360', 'all 28', '2 of 19,118', true),
+      row(450, '9 other models', '85 of 1,380', '83', '217 of 69,455', true),
     ]
-    this.foot = el(`<p class="sub" style="width:1300px;font-size:23px">Moonshine, Vosk, Parakeet, Canary, Conformer, Zipformer. They make up filler and loops, not sentences; Earwitness struck 3,681 of the 3,689 words they made up in the gaps.</p>`, 'left:112px;top:660px')
+    this.foot = el(`<p class="sub" style="width:1300px;font-size:23px">Moonshine, Vosk, Parakeet, Canary, Conformer, Zipformer. They make up filler and loops, not sentences; Earwitness struck 3,680 of the 3,689 words they made up in the gaps.</p>`, 'left:112px;top:660px')
   },
   render(t) {
     camera(t, drift(t, 5.5, 0.03))
