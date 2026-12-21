@@ -83,16 +83,16 @@ The obvious way to build this is to take Whisper's word timestamps and flag any 
 | Method | Hallucinated words caught | Real words wrongly flagged |
 |---|---:|---:|
 | Whisper's timestamps + voice check | 147 of 154 | **51 (4.4%)** |
-| Earwitness | 141 of 154 | **17 (1.5%)** |
+| Earwitness | 147 of 154 | **9 (0.8%)** |
 
-The shortcut catches about as much, but wrongly flags **three times as many real words**. Whisper's timestamps come from the same model that wrote the text, so they aren't independent evidence of what's in the audio. A checker that cries wolf on every page gets ignored.
+The shortcut catches about as much, but wrongly flags **five times as many real words**. Whisper's timestamps come from the same model that wrote the text, so they aren't independent evidence of what's in the audio. A checker that cries wolf on every page gets ignored.
 
 We also tested standard forced alignment, without our skip edges, on continuous speech where a hallucinated sentence has no pause to hide in (a made-up sentence spliced into 150 real recordings):
 
 | Method | Hallucinated words caught |
 |---|---:|
-| Standard forced alignment | **21%** |
-| Earwitness | **97%** |
+| Standard forced alignment | **20%** |
+| Earwitness | **96%** |
 
 Standard alignment spreads the hallucinated words over the real speech around them and calls them heard. Letting the aligner leave a word out is what makes the difference.
 

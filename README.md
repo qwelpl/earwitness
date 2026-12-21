@@ -42,7 +42,7 @@ Whisper's own timestamps and confidences are never used. The check is independen
 
 ![Earwitness against Whisper's own timestamps and standard forced alignment](docs/results-chart.png)
 
-Whisper's timestamps catch slightly more hallucinations sitting in silence but wrongly flag three times as many real words, and on continuous speech standard forced alignment misses most made-up words that Earwitness catches.
+Whisper's timestamps catch as many hallucinations sitting in silence but wrongly flag five times as many real words, and on continuous speech standard forced alignment misses most made-up words that Earwitness catches.
 
 ### Real readers, with gaps in the audio
 
@@ -78,7 +78,7 @@ What they invent is different from Whisper: Vosk writes runs of filler ("huh how
 
 ### Why the alignment matters
 
-On continuous speech (a made-up sentence spliced into 150 LibriSpeech transcripts, no pause to hide in), standard forced alignment catches 21% of the hallucinated words and Earwitness 97%. Checking Whisper's own timestamps for a voice works when hallucinations sit in silence but wrongly flags three times as many real words. Details: [eval/RESULTS.md](eval/RESULTS.md).
+On continuous speech (a made-up sentence spliced into 150 LibriSpeech transcripts, no pause to hide in), standard forced alignment catches 20% of the hallucinated words and Earwitness 96%. Checking Whisper's own timestamps for a voice works when hallucinations sit in silence but wrongly flags five times as many real words. Details: [eval/RESULTS.md](eval/RESULTS.md).
 
 ### Synthetic voices
 

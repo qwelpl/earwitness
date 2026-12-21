@@ -50,26 +50,27 @@ Held-out synthetic clips, real Whisper output (hallucinations sit in long pauses
 | method | caught | precision | real words wrongly flagged |
 |---|---:|---:|---:|
 | whisper_vad | 147/154 | 0.74 | 51 (4.4%) |
-| forced | 139/154 | 0.93 | 11 (1.0%) |
+| forced | 145/154 | 0.97 | 5 (0.4%) |
 | no_letters | 141/154 | 0.91 | 14 (1.2%) |
-| full | 141/154 | 0.89 | 17 (1.5%) |
+| full | 147/154 | 0.94 | 9 (0.8%) |
 
 LibriSpeech dev-clean-2, continuous read speech with no pauses to hide in. A made-up sentence was spliced into the human transcript of 150 random clips:
 
 | method | caught | precision | real words wrongly flagged |
 |---|---:|---:|---:|
-| forced | 196/940 (21%) | 0.67 | 98 (3.5%) |
+| forced | 185/940 (20%) | 0.69 | 85 (3.0%) |
 | no_letters | 916/940 (97%) | 0.92 | 80 (2.8%) |
-| full | 916/940 (97%) | 0.92 | 75 (2.7%) |
+| full | 907/940 (96%) | 0.93 | 73 (2.6%) |
 
 Whisper's real hallucinations on the same set (tiny and base, 97 hallucinated words, mostly single words like "a" and "the"):
 
 | method | caught | real words wrongly flagged |
 |---|---:|---:|
-| forced | 26/97 | 0 |
-| full | 52/97 | 0 |
+| forced | 24/97 | 0 |
+| no_letters | 52/97 | 0 |
+| full | 45/97 | 0 |
 
-What this says: when hallucinations sit in silence, almost any alignment finds them, and Whisper's own timestamps do too, at three times the false flags. When there is no silence, standard forced alignment smears the hallucinated words over real speech and misses four out of five. The skip edges in the alignment graph are what make the difference. The per-letter evidence adds little on top of the voice check in these tests.
+Rerun on 20 Dec 2026 with the current verdict rules (`settle()` and `repeats()` in `earwitness/check.py`). What this says: when hallucinations sit in silence, almost any alignment finds them, and Whisper's own timestamps do too, at about five times the false flags. Standard forced alignment with the same verdict rules does as well as Earwitness here (fewer false flags, slightly fewer catches). When there is no silence, standard forced alignment smears the hallucinated words over real speech and misses four out of five. The skip edges in the alignment graph are what make the difference. The per-letter evidence adds little on top of the voice check in these tests.
 
 ## Misspelt medicine names
 
