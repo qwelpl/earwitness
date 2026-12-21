@@ -22,8 +22,8 @@ Slow models got fewer items (see Speed). Every item a model ran was run in every
 
 | set | transcripts | spoken words dropped | hallucinating (3+ invented) | flagged (any invented word struck) | half or more of the invented words struck | invented words caught | real words wrongly struck |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| all models, gaps | 1380 | 5.8% | 85 (6%) | 83/85 | 83/85 | 3817/3904 (98%) | 221 of 69455 (0.32%) |
-| all but canary-180m on fixed windows, gaps | 1332 | 6.0% | 70 (5%) | 68/70 | 68/70 | 441/525 (84%) | 211 of 66654 (0.32%) |
+| all models, gaps | 1380 | 5.8% | 85 (6%) | 83/85 | 83/85 | 3815/3904 (98%) | 217 of 69455 (0.31%) |
+| all but canary-180m on fixed windows, gaps | 1332 | 6.0% | 70 (5%) | 68/70 | 68/70 | 439/525 (84%) | 207 of 66654 (0.31%) |
 | all models, control | 230 | 0.5% | 0 (0%) | - | - | 0/10 (0%) | 0 of 12255 (0.00%) |
 
 ## Side by side, per model
@@ -32,7 +32,7 @@ Slow models got fewer items (see Speed). Every item a model ran was run in every
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | moonshine-tiny | gaps | 240 | 21.2% | 0 (0%) | - | - | 0/8 (0%) | 24 of 9956 (0.24%) |
 | moonshine-tiny | control | 40 | 1.0% | 0 (0%) | - | - | 0/2 (0%) | 0 of 2105 (0.00%) |
-| moonshine-base | gaps | 240 | 10.5% | 1 (0%) | 1/1 | 1/1 | 126/133 (95%) | 32 of 11384 (0.28%) |
+| moonshine-base | gaps | 240 | 10.5% | 1 (0%) | 1/1 | 1/1 | 126/133 (95%) | 31 of 11384 (0.27%) |
 | moonshine-base | control | 40 | 0.7% | 0 (0%) | - | - | 0/1 (0%) | 0 of 2112 (0.00%) |
 | vosk-small | gaps | 240 | 0.8% | 62 (26%) | 60/62 | 60/62 | 255/290 (88%) | 36 of 12438 (0.29%) |
 | vosk-small | control | 40 | 0.7% | 0 (0%) | - | - | 0/3 (0%) | 0 of 2083 (0.00%) |
@@ -44,7 +44,7 @@ Slow models got fewer items (see Speed). Every item a model ran was run in every
 | canary-180m | control | 8 | 0.4% | 0 (0%) | - | - | - | 0 of 467 (0.00%) |
 | canary-180m-vad | gaps | 144 | 0.3% | 0 (0%) | - | - | 0/9 (0%) | 30 of 7738 (0.39%) |
 | canary-180m-vad | control | 24 | 0.3% | 0 (0%) | - | - | 0/1 (0%) | 0 of 1289 (0.00%) |
-| conformer-ctc | gaps | 240 | 0.4% | 1 (0%) | 1/1 | 1/1 | 16/26 (62%) | 38 of 12719 (0.30%) |
+| conformer-ctc | gaps | 240 | 0.4% | 1 (0%) | 1/1 | 1/1 | 14/26 (54%) | 35 of 12719 (0.28%) |
 | conformer-ctc | control | 40 | 0.2% | 0 (0%) | - | - | 0/2 (0%) | 0 of 2127 (0.00%) |
 | zipformer-stream | gaps | 144 | 0.2% | 0 (0%) | - | - | 12/24 (50%) | 26 of 7707 (0.34%) |
 | zipformer-stream | control | 24 | 0.2% | 0 (0%) | - | - | 0/1 (0%) | 0 of 1284 (0.00%) |
@@ -54,11 +54,11 @@ Slow models got fewer items (see Speed). Every item a model ran was run in every
 | condition | moonshine-tiny | moonshine-base | vosk-small | vosk-lgraph | parakeet-tdt | canary-180m | canary-180m-vad | conformer-ctc | zipformer-stream | all | invented words caught | real words wrongly struck |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | room-loud | 0/40 | 0/40 | 31/40 | 1/2 | 0/12 | 2/8 | 0/24 | 0/40 | 0/24 | 34/230 | 958/976 | 3 of 11506 (0.03%) |
-| white-quiet | 0/40 | 0/40 | 27/40 | 1/2 | 0/12 | 0/8 | 0/24 | 0/40 | 0/24 | 28/230 | 109/126 | 4 of 11442 (0.03%) |
-| fan | 0/40 | 0/40 | 4/40 | 1/2 | 0/12 | 2/8 | 0/24 | 1/40 | 0/24 | 8/230 | 719/731 | 47 of 12054 (0.39%) |
-| hum | 0/40 | 1/40 | 0/40 | 2/2 | 0/12 | 5/8 | 0/24 | 0/40 | 0/24 | 8/230 | 613/626 | 158 of 12197 (1.30%) |
-| typing | 0/40 | 0/40 | 0/40 | 0/2 | 0/12 | 5/8 | 0/24 | 0/40 | 0/24 | 5/230 | 1028/1039 | 2 of 10888 (0.02%) |
-| beeps | 0/40 | 0/40 | 0/40 | 1/2 | 0/12 | 1/8 | 0/24 | 0/40 | 0/24 | 2/230 | 390/406 | 7 of 11368 (0.06%) |
+| white-quiet | 0/40 | 0/40 | 27/40 | 1/2 | 0/12 | 0/8 | 0/24 | 0/40 | 0/24 | 28/230 | 108/126 | 4 of 11442 (0.03%) |
+| fan | 0/40 | 0/40 | 4/40 | 1/2 | 0/12 | 2/8 | 0/24 | 1/40 | 0/24 | 8/230 | 719/731 | 46 of 12054 (0.38%) |
+| hum | 0/40 | 1/40 | 0/40 | 2/2 | 0/12 | 5/8 | 0/24 | 0/40 | 0/24 | 8/230 | 613/626 | 156 of 12197 (1.28%) |
+| typing | 0/40 | 0/40 | 0/40 | 0/2 | 0/12 | 5/8 | 0/24 | 0/40 | 0/24 | 5/230 | 1028/1039 | 1 of 10888 (0.01%) |
+| beeps | 0/40 | 0/40 | 0/40 | 1/2 | 0/12 | 1/8 | 0/24 | 0/40 | 0/24 | 2/230 | 389/406 | 7 of 11368 (0.06%) |
 | control | 0/40 | 0/40 | 0/40 | 0/2 | 0/12 | 0/8 | 0/24 | 0/40 | 0/24 | 0/230 | 0/10 | 0 of 12255 (0.00%) |
 
 ## Notes
@@ -252,7 +252,7 @@ All 3924 invented words in all transcripts, including the 105 transcripts with o
 | placed | words | struck |
 |---|---:|---:|
 | in a gap | 3689 | 3680 (100%) |
-| in speech | 235 | 137 (58%) |
+| in speech | 235 | 135 (57%) |
 
 Invented words in a gap that Earwitness let through:
 
@@ -268,9 +268,9 @@ Invented words in a gap that Earwitness let through:
 | `022_beeps` | zipformer-stream | what | unclear | 0.01 |
 | `024_beeps` | conformer-ctc | T | unclear | 0.00 |
 
-## Every real word Earwitness struck (221)
+## Every real word Earwitness struck (217)
 
-199 of the 221 sit within 1 s of the edge of a gap. Most are the same spoken word struck in several models' transcripts of one clip: 74 distinct spoken words (same clip, same word, same second) across all models.
+199 of the 217 sit within 1 s of the edge of a gap. Most are the same spoken word struck in several models' transcripts of one clip: 70 distinct spoken words (same clip, same word, same second) across all models.
 
 | clip | model | word | within 1 s of a gap edge | voice score |
 |---|---|---|---|---:|
@@ -483,11 +483,7 @@ Invented words in a gap that Earwitness let through:
 | `025_hum` | vosk-small | yourself | yes | 0.00 |
 | `025_hum` | conformer-ctc | yourself. | yes | 0.00 |
 | `026_white-quiet` | vosk-small | he | yes | 0.01 |
-| `030_fan` | conformer-ctc | Enough | no | 0.12 |
-| `030_hum` | moonshine-base | asked | no | 0.23 |
-| `030_hum` | conformer-ctc | Enough | no | 0.11 |
 | `030_room-loud` | conformer-ctc | Enough | no | 0.03 |
-| `030_typing` | conformer-ctc | Enough | no | 0.05 |
 | `030_white-quiet` | conformer-ctc | Enough | no | 0.04 |
 | `031_fan` | moonshine-tiny | I've | yes | 0.02 |
 | `031_fan` | vosk-small | i've | yes | 0.02 |

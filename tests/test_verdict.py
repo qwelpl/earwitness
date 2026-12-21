@@ -108,3 +108,12 @@ def test_repeats_leaves_people_repeating_themselves():
     ws = [said(w, "heard", 1.0) for w in "no no no it's not good it's not good".split()]
     repeats(ws)
     assert all(w["verdict"] == "heard" for w in ws)
+
+
+def test_settle_keeps_a_lone_word_squeezed_between_close_words():
+    from earwitness.check import settle
+    ws = [{"word": "I", "verdict": "heard", "speech": 0.9, "start": 1.0, "end": 1.2},
+          {"word": "you", "verdict": "unheard", "speech": 0.1, "start": 1.2, "end": 1.2},
+          {"word": "think", "verdict": "heard", "speech": 0.9, "start": 1.5, "end": 1.8}]
+    settle(ws)
+    assert ws[1]["verdict"] == "unclear"

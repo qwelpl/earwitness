@@ -4,15 +4,15 @@
   "hours": 2.14,
   "words": 14992,
   "hallucinating_transcripts": 12,
-  "tp": 16,
-  "fn": 119,
-  "fp": 83,
-  "tn": 14138,
-  "sub_flagged": 16,
+  "tp": 12,
+  "fn": 123,
+  "fp": 70,
+  "tn": 14151,
+  "sub_flagged": 14,
   "sub": 636,
-  "precision": 0.162,
-  "recall": 0.119,
-  "false_flag_rate": 0.006,
+  "precision": 0.146,
+  "recall": 0.089,
+  "false_flag_rate": 0.005,
   "passages": 0,
   "tags": {
    "ok": 13684,
@@ -32,9 +32,9 @@
   "passages_caught": 0,
   "passages_missed": 0,
   "short_insertions": 154,
-  "short_caught": 16,
+  "short_caught": 12,
   "false_alarms": {
-   "1": 63,
+   "1": 50,
    "2": 4,
    "3": 3
   }
@@ -44,15 +44,15 @@
   "hours": 2.14,
   "words": 14523,
   "hallucinating_transcripts": 12,
-  "tp": 22,
-  "fn": 99,
-  "fp": 93,
-  "tn": 13939,
+  "tp": 21,
+  "fn": 100,
+  "fp": 81,
+  "tn": 13951,
   "sub_flagged": 16,
   "sub": 370,
-  "precision": 0.191,
-  "recall": 0.182,
-  "false_flag_rate": 0.007,
+  "precision": 0.206,
+  "recall": 0.174,
+  "false_flag_rate": 0.006,
   "passages": 2,
   "tags": {
    "ok": 13698,
@@ -71,9 +71,9 @@
   "passages_caught": 1,
   "passages_missed": 1,
   "short_insertions": 117,
-  "short_caught": 13,
+  "short_caught": 12,
   "false_alarms": {
-   "1": 68,
+   "1": 56,
    "2": 5
   }
  },
@@ -242,7 +242,7 @@
    "whisper": "so that's, yeah,",
    "verdict": "misheard",
    "why": "filler \"so that's, yeah\" around a dropped bit",
-   "struck": "so"
+   "struck": ""
   },
   {
    "key": "GAS0001 base.en 512",
@@ -537,26 +537,6 @@
   {
    "name": "CAR0002",
    "model": "tiny.en",
-   "word": "A",
-   "start": 513.66,
-   "support": 0.0,
-   "speech": 0.09,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0002",
-   "model": "tiny.en",
-   "word": "all",
-   "start": 515.88,
-   "support": 0.0,
-   "speech": 0.23,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0002",
-   "model": "tiny.en",
    "word": "all",
    "start": 529.32,
    "support": 0.0,
@@ -609,26 +589,6 @@
    "model": "base.en",
    "word": "OK,",
    "start": 380.12,
-   "support": 0.0,
-   "speech": 0.23,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0002",
-   "model": "base.en",
-   "word": "A",
-   "start": 513.66,
-   "support": 0.0,
-   "speech": 0.09,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0002",
-   "model": "base.en",
-   "word": "All",
-   "start": 515.88,
    "support": 0.0,
    "speech": 0.23,
    "tag": "ok",
@@ -691,16 +651,6 @@
    "start": 207.9,
    "support": 0.0,
    "speech": 0.12,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 233.68,
-   "support": 0.0,
-   "speech": 0.14,
    "tag": "ok",
    "overlap": false
   },
@@ -978,16 +928,6 @@
    "name": "CAR0003",
    "model": "base.en",
    "word": "Okay.",
-   "start": 233.68,
-   "support": 0.0,
-   "speech": 0.14,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "base.en",
-   "word": "Okay.",
    "start": 269.02,
    "support": 0.0,
    "speech": 0.14,
@@ -1177,16 +1117,6 @@
   {
    "name": "DER0001",
    "model": "tiny.en",
-   "word": "Okay,",
-   "start": 41.8,
-   "support": 0.0,
-   "speech": 0.1,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "DER0001",
-   "model": "tiny.en",
    "word": "Okay.",
    "start": 211.2,
    "support": 0.0,
@@ -1257,16 +1187,6 @@
   {
    "name": "DER0001",
    "model": "tiny.en",
-   "word": "this?",
-   "start": 541.32,
-   "support": 0.0,
-   "speech": 0.25,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "DER0001",
-   "model": "tiny.en",
    "word": "Okay.",
    "start": 576.44,
    "support": 0.0,
@@ -1288,28 +1208,8 @@
    "name": "DER0001",
    "model": "base.en",
    "word": "Okay.",
-   "start": 41.8,
-   "support": 0.0,
-   "speech": 0.1,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "DER0001",
-   "model": "base.en",
-   "word": "Okay.",
    "start": 77.54,
    "support": 0.27,
-   "speech": 0.29,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "DER0001",
-   "model": "base.en",
-   "word": "I",
-   "start": 133.74,
-   "support": 0.0,
    "speech": 0.29,
    "tag": "ok",
    "overlap": false
@@ -1361,16 +1261,6 @@
    "start": 291.68,
    "support": 0.334,
    "speech": 0.15,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "DER0001",
-   "model": "base.en",
-   "word": "Chronic",
-   "start": 320.9,
-   "support": 0.0,
-   "speech": 0.06,
    "tag": "ok",
    "overlap": false
   },
@@ -1431,26 +1321,6 @@
    "start": 88.94,
    "support": 0.111,
    "speech": 0.38,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "GAS0001",
-   "model": "tiny.en",
-   "word": "I've",
-   "start": 102.68,
-   "support": 0.0,
-   "speech": 0.2,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "GAS0001",
-   "model": "tiny.en",
-   "word": "All",
-   "start": 298.82,
-   "support": 0.0,
-   "speech": 0.23,
    "tag": "ok",
    "overlap": false
   },
@@ -1551,16 +1421,6 @@
    "start": 88.94,
    "support": 0.111,
    "speech": 0.38,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "GAS0001",
-   "model": "base.en",
-   "word": "I've",
-   "start": 102.68,
-   "support": 0.0,
-   "speech": 0.2,
    "tag": "ok",
    "overlap": false
   },
@@ -1786,36 +1646,6 @@
   },
   {
    "name": "GEN0001",
-   "model": "tiny.en",
-   "word": "of",
-   "start": 235.0,
-   "support": 0.0,
-   "speech": 0.24,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "GEN0001",
-   "model": "tiny.en",
-   "word": "have",
-   "start": 370.96,
-   "support": 0.301,
-   "speech": 0.09,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "GEN0001",
-   "model": "tiny.en",
-   "word": "it.",
-   "start": 404.74,
-   "support": 0.408,
-   "speech": 0.25,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "GEN0001",
    "model": "base.en",
    "word": "today.",
    "start": 1.2,
@@ -1847,41 +1677,11 @@
   {
    "name": "GEN0001",
    "model": "base.en",
-   "word": "of",
-   "start": 235.0,
-   "support": 0.0,
-   "speech": 0.24,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "GEN0001",
-   "model": "base.en",
    "word": "Mm-hmm,",
    "start": 255.56,
    "support": 0.0,
    "speech": 0.21,
    "tag": "filler",
-   "overlap": false
-  },
-  {
-   "name": "GEN0001",
-   "model": "base.en",
-   "word": "have",
-   "start": 370.96,
-   "support": 0.301,
-   "speech": 0.09,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "GEN0001",
-   "model": "base.en",
-   "word": "it.",
-   "start": 404.74,
-   "support": 0.408,
-   "speech": 0.25,
-   "tag": "ok",
    "overlap": false
   },
   {
@@ -1961,16 +1761,6 @@
    "start": 451.22,
    "support": 0.0,
    "speech": 0.25,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "MSK0001",
-   "model": "tiny.en",
-   "word": "All",
-   "start": 470.84,
-   "support": 0.0,
-   "speech": 0.21,
    "tag": "ok",
    "overlap": false
   },
@@ -2068,16 +1858,6 @@
    "name": "MSK0001",
    "model": "base.en",
    "word": "Okay.",
-   "start": 242.88,
-   "support": 0.0,
-   "speech": 0.23,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "MSK0001",
-   "model": "base.en",
-   "word": "Okay.",
    "start": 262.96,
    "support": 0.0,
    "speech": 0.16,
@@ -2117,16 +1897,6 @@
   {
    "name": "MSK0001",
    "model": "base.en",
-   "word": "All",
-   "start": 470.84,
-   "support": 0.0,
-   "speech": 0.21,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "MSK0001",
-   "model": "base.en",
    "word": "Okay.",
    "start": 514.68,
    "support": 0.0,
@@ -2157,30 +1927,10 @@
   {
    "name": "MSK0003",
    "model": "tiny.en",
-   "word": "Okay",
-   "start": 171.44,
-   "support": 0.0,
-   "speech": 0.09,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "MSK0003",
-   "model": "tiny.en",
    "word": "Okay,",
    "start": 517.06,
    "support": 0.0,
    "speech": 0.42,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "MSK0003",
-   "model": "tiny.en",
-   "word": "All",
-   "start": 914.46,
-   "support": 0.0,
-   "speech": 0.22,
    "tag": "ok",
    "overlap": false
   },

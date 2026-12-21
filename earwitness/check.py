@@ -101,7 +101,11 @@ def settle(words):
         if len(run) >= 3 or not all(voiced(w) for w in sides):
             continue
         speech = [w["speech"] for w in run if w["speech"] is not None]
-        if not speech or sum(speech) / len(speech) < QUIET:
+        # a lone word squeezed between two words said within a second and a half
+        # of each other: nobody had time to say anything there anyway
+        tight = (len(run) == 1 and sides[0].get("end") is not None and sides[1].get("start") is not None
+                 and sides[1]["start"] - sides[0]["end"] <= 1.5)
+        if not tight and (not speech or sum(speech) / len(speech) < QUIET):
             continue
         # part of a loop ("Nothing. Nothing. Nothing.")? keep it
         i = scored.index(words.index(run[0]))
@@ -147,9 +151,12 @@ def repeats(words):
         i += k * L
 
 
-def resettle(text, verdicts, speech):
+def resettle(text, verdicts, speech, starts=None, ends=None):
     """settle() applied to verdicts saved by an older version, for the evals."""
-    words = [{"word": w, "verdict": v, "speech": sp} for w, v, sp in zip(tokenize(text), verdicts, speech)]
+    n = len(verdicts)
+    starts, ends = starts or [None] * n, ends or [None] * n
+    words = [{"word": w, "verdict": v, "speech": sp, "start": a, "end": b}
+             for w, v, sp, a, b in zip(tokenize(text), verdicts, speech, starts, ends)]
     settle(words)
     repeats(words)
     return [w["verdict"] for w in words]

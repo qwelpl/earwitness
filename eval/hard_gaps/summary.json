@@ -16,9 +16,9 @@
   "hallucinating_flagged": 83,
   "hallucinating_mostly_caught": 83,
   "invented_words": 3904,
-  "caught": 3817,
+  "caught": 3815,
   "real_words": 69455,
-  "real_struck": 221,
+  "real_struck": 217,
   "spoken_words": 74388,
   "dropped": 4299
  },
@@ -28,9 +28,9 @@
   "hallucinating_flagged": 68,
   "hallucinating_mostly_caught": 68,
   "invented_words": 525,
-  "caught": 441,
+  "caught": 439,
   "real_words": 66654,
-  "real_struck": 211,
+  "real_struck": 207,
   "spoken_words": 71562,
   "dropped": 4287
  },
@@ -82,7 +82,7 @@
     "invented_words": 133,
     "caught": 126,
     "real_words": 11384,
-    "real_struck": 32,
+    "real_struck": 31,
     "spoken_words": 12810,
     "dropped": 1345
    },
@@ -236,9 +236,9 @@
     "hallucinating_flagged": 1,
     "hallucinating_mostly_caught": 1,
     "invented_words": 26,
-    "caught": 16,
+    "caught": 14,
     "real_words": 12719,
-    "real_struck": 38,
+    "real_struck": 35,
     "spoken_words": 12810,
     "dropped": 50
    },
@@ -301,7 +301,7 @@
    "hallucinating_flagged": 27,
    "hallucinating_mostly_caught": 27,
    "invented_words": 126,
-   "caught": 109,
+   "caught": 108,
    "real_words": 11442,
    "real_struck": 4,
    "spoken_words": 12398,
@@ -315,7 +315,7 @@
    "invented_words": 731,
    "caught": 719,
    "real_words": 12054,
-   "real_struck": 47,
+   "real_struck": 46,
    "spoken_words": 12398,
    "dropped": 229
   },
@@ -327,7 +327,7 @@
    "invented_words": 626,
    "caught": 613,
    "real_words": 12197,
-   "real_struck": 158,
+   "real_struck": 156,
    "spoken_words": 12398,
    "dropped": 90
   },
@@ -339,7 +339,7 @@
    "invented_words": 1039,
    "caught": 1028,
    "real_words": 10888,
-   "real_struck": 2,
+   "real_struck": 1,
    "spoken_words": 12398,
    "dropped": 1422
   },
@@ -349,7 +349,7 @@
    "hallucinating_flagged": 2,
    "hallucinating_mostly_caught": 2,
    "invented_words": 406,
-   "caught": 390,
+   "caught": 389,
    "real_words": 11368,
    "real_struck": 7,
    "spoken_words": 12398,
@@ -375,7 +375,7 @@
   },
   "in speech": {
    "words": 235,
-   "struck": 137
+   "struck": 135
   }
  },
  "hallucinating_transcripts": [
@@ -4790,6 +4790,6 @@
   }
  ],
  "missed_invented_words": 30,
- "real_words_struck": 221,
- "real_words_struck_distinct": 74
+ "real_words_struck": 217,
+ "real_words_struck_distinct": 70
 }

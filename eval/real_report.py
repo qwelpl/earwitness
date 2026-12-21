@@ -195,7 +195,7 @@ def report(data, folder):
     name = {v: k for k, v in CODE.items()}
     for r in rows:
         if len(tokenize(r["whisper"])) == len(r["verdicts"]):
-            new = resettle(r["whisper"], [name[c] for c in r["verdicts"]], r["speech"])
+            new = resettle(r["whisper"], [name[c] for c in r["verdicts"]], r["speech"], r["starts"], r["ends"])
             r["verdicts"] = "".join(CODE[v] for v in new)
     manual_path = OUT / "manual.json"
     manual = json.loads(manual_path.read_text()) if manual_path.exists() else {}

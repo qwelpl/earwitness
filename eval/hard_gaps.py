@@ -464,7 +464,7 @@ def load_rows():
     for r in rows:
         r["tags"] = strict_label(r["said"], r["truth"])
         # rows from before settle() existed are brought up to the current check
-        r["verdicts"] = ew.resettle(r["said"], r["verdicts"], r["speech"])
+        r["verdicts"] = ew.resettle(r["said"], r["verdicts"], r["speech"], r["starts"], r["ends"])
         r["flags"] = [v == "unheard" for v in r["verdicts"]]
     return rows
 
