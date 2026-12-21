@@ -194,10 +194,11 @@ def report(data, folder):
     OUT = data.out
     rows = [json.loads(l) for l in (OUT / "runs.jsonl").read_text().splitlines()]
     # with --second-opinion, add what eval/crosscheck_calls.py struck
-    second = {}
+    second, saved = {}, {}
     if SECOND:
         for d in map(json.loads, (OUT / "second_opinion.jsonl").read_text().splitlines()):
             second[(d["name"], d["model"])] = d["struck"]
+            saved[(d["name"], d["model"])] = d.get("rescued", [])
     # rows from before settle() existed are brought up to the current check
     name = {v: k for k, v in CODE.items()}
     for r in rows:
@@ -205,6 +206,8 @@ def report(data, folder):
             new = resettle(r["whisper"], [name[c] for c in r["verdicts"]], r["speech"], r["starts"], r["ends"])
             for j in second.get((r["name"], r["model"]), []):
                 new[j] = "unheard"
+            for j in saved.get((r["name"], r["model"]), []):
+                new[j] = "unclear"
             r["verdicts"] = "".join(CODE[v] for v in new)
     manual_path = OUT / "manual.json"
     manual = json.loads(manual_path.read_text()) if manual_path.exists() else {}

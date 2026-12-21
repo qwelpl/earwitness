@@ -35,3 +35,28 @@ def test_strikes_copies_the_second_opinion_doesnt_hear():
 def test_leaves_a_real_repeat_alone():
     ws = transcript("Six times a day. Six times a day.")
     assert crosscheck(ws, None, heard_text=lambda a, b: "six times a day six times a day") == []
+
+
+def W(text, verdict):
+    return [{"word": w, "verdict": verdict, "start": 0.0, "end": 1.0} for w in text.split()]
+
+
+def test_rescue_unstrikes_words_heard_in_place():
+    from earwitness.crosscheck import rescue
+    ws = W("so how are", "heard") + W("you feeling", "unheard") + W("today then", "heard")
+    assert rescue(ws, None, heard_text=lambda a, b: "so how are you feeling today then") == [3, 4]
+    assert all(w["verdict"] != "unheard" for w in ws)
+
+
+def test_rescue_leaves_inventions_and_copies():
+    from earwitness.crosscheck import rescue
+    dose = W("the dose is", "heard") + W("five hundred milligrams", "unheard") + W("twice daily", "heard")
+    copy = W("okay bye. thank you.", "heard") + W("thank you.", "unheard")
+    assert rescue(dose, None, heard_text=lambda a, b: "the dose is twice daily") == []
+    assert rescue(copy, None, heard_text=lambda a, b: "okay bye thank you") == []
+
+
+def test_rescue_keeps_what_the_repeat_check_struck():
+    from earwitness.crosscheck import rescue
+    ws = W("so how are", "heard") + W("you feeling", "unheard") + W("today then", "heard")
+    assert rescue(ws, None, heard_text=lambda a, b: "so how are you feeling today then", keep={3}) == []

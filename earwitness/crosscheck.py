@@ -114,3 +114,66 @@ def crosscheck(words, x, rec=None, heard_text=None):
             words[j]["verdict"] = "unheard"
             struck.append(j)
     return struck
+
+
+def struck_runs(words):
+    """Runs of struck words, as lists of positions (unscored words don't split a run)."""
+    idx = [i for i, w in enumerate(words) if w["verdict"] != "unscored"]
+    runs, cur = [], []
+    for i in idx:
+        if words[i]["verdict"] == "unheard":
+            cur.append(i)
+        elif cur:
+            runs.append(cur)
+            cur = []
+    if cur:
+        runs.append(cur)
+    return runs, idx
+
+
+def rescue(words, x, rec=None, heard_text=None, keep=(), side=2):
+    """Unstrike runs the second recognizer plainly hears, in place, between the
+    same neighbours. The listener misses quiet or overlapped speech; Parakeet
+    usually doesn't, and it has no reason to write a passage nobody said.
+    A copy of the words next to it ("thank you. thank you.") isn't rescued: the
+    neighbours have to line up too, so one heard "thank you" can't cover both.
+    Returns the positions unstruck."""
+    runs, idx = struck_runs(words)
+    pos = {i: k for k, i in enumerate(idx)}
+    saved = []
+    for run in runs:
+        if any(i in keep for i in run):
+            continue
+        k0, k1 = pos[run[0]], pos[run[-1]]
+        before = [idx[k] for k in range(max(0, k0 - side), k0)]
+        after = [idx[k] for k in range(k1 + 1, min(len(idx), k1 + 1 + side))]
+        span = before + run + after
+        times = [(words[j]["start"], words[j]["end"]) for j in span if words[j]["start"] is not None]
+        if not times:
+            continue
+        a, b = min(t[0] for t in times), max(t[1] for t in times)
+        text = heard_text(a, b) if heard_text else listen(x, a, b, rec)
+        said = [bare(words[j]["word"]) for j in span]
+        got = [w for w in map(bare, text.split()) if w]
+        at = {}
+        for p, q, n in difflib.SequenceMatcher(None, said, got, autojunk=False).get_matching_blocks():
+            for d in range(n):
+                at[p + d] = q + d
+        r0, r1 = len(before), len(before) + len(run)
+        inside = [k for k in range(r0, r1) if said[k]]
+        hit = [k for k in inside if k in at]
+        if not inside or len(hit) < 0.75 * len(inside):
+            continue
+        # the neighbours right next to the run must be heard too, around it
+        if before and r0 - 1 not in at:
+            continue
+        if after and r1 not in at:
+            continue
+        lo = at.get(r0 - 1, -1)
+        hi = at.get(r1, len(got))
+        if not all(lo < at[k] < hi for k in hit):
+            continue
+        for j in run:
+            words[j]["verdict"] = "unclear"
+            saved.append(j)
+    return saved

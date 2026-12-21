@@ -281,7 +281,8 @@ def check(audio, transcript=None, model="base.en", second_opinion=None):
         second_opinion = os.environ.get("EARWITNESS_SECOND_OPINION") == "1" and crosscheck.available()
     if second_opinion:
         t = time.time()
-        crosscheck.crosscheck(words, x)
+        struck = crosscheck.crosscheck(words, x)
+        crosscheck.rescue(words, x, keep=set(struck))
         timings["second_opinion"] = round(time.time() - t, 2)
     found = claims(words)
     for c in found:

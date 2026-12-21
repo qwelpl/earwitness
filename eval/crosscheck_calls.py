@@ -4,7 +4,8 @@ PriMock57 transcripts, so real_report.py can score it.
 python eval/crosscheck_calls.py [~/Downloads/primock57-full]
 
 For every whole sentence Whisper wrote twice or more in a row, Parakeet listens
-to that stretch of the recording. What it hears is cached in
+to that stretch of the recording, and it listens again around every run of
+struck words to rescue the ones it plainly hears. What it hears is cached in
 eval/primock/second_opinion_heard.jsonl; the positions struck go to
 eval/primock/second_opinion.jsonl. Resumable.
 """
@@ -52,9 +53,11 @@ def main(folder):
                     cf.write(json.dumps({"name": key[0], "a": key[1], "b": key[2], "heard": cache[key]}) + "\n")
                     cf.flush()
                 return cache[key]
-            struck = cc.crosscheck(words_of(r), None, heard_text=heard)
-            results.append({"name": r["name"], "model": r["model"], "struck": struck})
-            print(r["name"], r["model"], len(struck), flush=True)
+            ws = words_of(r)
+            struck = cc.crosscheck(ws, None, heard_text=heard)
+            saved = cc.rescue(ws, None, heard_text=heard, keep=set(struck))
+            results.append({"name": r["name"], "model": r["model"], "struck": struck, "rescued": saved})
+            print(r["name"], r["model"], len(struck), len(saved), flush=True)
     out_path.write_text("".join(json.dumps(d) + "\n" for d in results))
 
 
