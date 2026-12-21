@@ -254,7 +254,7 @@ def report(data, folder):
                                     "start": st, "support": r["support"][i], "speech": r["speech"][i],
                                     "tag": t, "overlap": st is not None and overlap_at(turns, st)})
     (OUT / "review.json").write_text(json.dumps(review, indent=1))
-    write(data, per, found, false_flags, review, aside, alarms)
+    write(data, per, found, false_flags, review, aside, alarms, len(data.names(folder)))
 
 
 def runs(verdicts):
@@ -275,10 +275,44 @@ def runs(verdicts):
     return out
 
 
-def write(data, per, found, false_flags, review, aside, alarms):
+def write(data, per, found, false_flags, review, aside, alarms, total):
     OUT = data.out
     summary = {}
     md = [f"# {data.title}", "", data.intro, ""]
+    partial = [f"{m} ({per[m]['rows']} of {total})" for m in MODELS if 0 < per[m]["rows"] < total]
+    if partial:
+        md += [f"**Partial:** {', '.join(partial)} finished before this report was written; "
+               f"its rows cover only those recordings.", ""]
+    lines = []
+    for m in MODELS:
+        p = per[m]
+        if not p["rows"]:
+            continue
+        mine = [f for f in found if f["model"] == m]
+        caught = sum(1 for f in mine if f["caught"] * 2 >= len(f["whisper"].split()))
+        hrs = p["seconds"] / 3600
+        a = p["alarms"]
+        lines.append(f"- **{m}**: {len(mine)} hallucinated passages in {hrs:.1f} h, Earwitness catches "
+                     f"{caught}. It also raises {sum(a.values()) / hrs:.0f} false alarms per hour "
+                     f"({a[3] / hrs:.1f} per hour of 3+ words) on speech the reference confirms.")
+    med = [f for f in found if f["medical"]]
+    md += ["## Bottom line", "",
+           "On natural conversation with nothing added, Whisper rarely invents whole passages, and the "
+           "ones it does invent are mostly repetition loops (\"Bye. Bye. Bye.\", \"Nothing. Nothing.\") "
+           "and stock phrases, not clinical content. Earwitness catches about half of them. The bigger "
+           "problem is false alarms: on this audio it strikes a few percent of words that were really "
+           "said, mostly short words (you, okay, of, the) in fast, continuous speech that the aligner "
+           "skips" + (f"; only {sum(f['overlap'] for f in false_flags)} of {len(false_flags)} of those "
+           "flags fall where both people are talking, so crosstalk is not the main cause" if data.timed else
+           " (this transcript has no timings, so overlap can't be measured here)") + ". That is a "
+           "weak result for real conversations and it should be read that way.", ""] + lines + [
+           "", f"Hallucinated passages with a number, dose, drug or instruction: **{len(med)} of {len(found)}**.", ""]
+    hrs = {m: per[m]["seconds"] / 3600 for m in MODELS if per[m]["rows"]}
+    md += ["Runtime (CPU, shared machine): " + "; ".join(
+        f"{m} Whisper {per[m]['whisper_s'] / 60:.0f} min, Earwitness {per[m]['check_s'] / 60:.0f} min for {hrs[m]:.1f} h of audio"
+        for m in hrs) + ". The acoustic model and voice detector run once per recording and are reused "
+        "for the other models in the same pass, so the first model's check time includes them "
+        "(small.en ran in a later pass of its own).", ""]
     if review:
         md += [f"**{len(review)} passages still need a manual decision** (review.json).", ""]
     md += ["## Headline", "",

@@ -258,5 +258,25 @@
  "day5_consultation12 tiny.en 403": {
   "verdict": "misheard",
   "why": "\"only the Nurofen I took yesterday\""
+ },
+ "day1_consultation04 small.en 1118": {
+  "verdict": "real",
+  "why": "same as base.en: the doctor asks \"is that right?\" (wav2vec2), reference left it out"
+ },
+ "day1_consultation05 small.en 858": {
+  "verdict": "misheard",
+  "why": "\"I just have the Implanon. OK. Um, have you\" garbled"
+ },
+ "day1_consultation07 small.en 1252": {
+  "verdict": "real",
+  "why": "reference utterance cut off with \"/\"; the travel question was asked (see tiny.en)"
+ },
+ "day1_consultation07 small.en 1259": {
+  "verdict": "real",
+  "why": "same truncated reference utterance"
+ },
+ "day1_consultation11 small.en 1404": {
+  "verdict": "misheard",
+  "why": "reference \"make a not of that 'cause\""
  }
 }
