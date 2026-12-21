@@ -251,5 +251,5 @@ Longer real words flagged (first 40):
 
 ### The same detector on the human transcript
 
-`real_calls.py floor` checks the reference itself, one utterance at a time against its own stretch of audio, on the first 10 consultations. Every word there was said, and no Whisper output or labeling is involved: Earwitness still strikes **846 of 17494 words (4.8%)**, most often you (71), uh (45), know (18), i (15), i'm (14), of (14), do (13), yeah (12), the (12), ok (11).
+`real_calls.py floor` checks the reference itself, one utterance at a time against its own stretch of audio, on the first 10 consultations. Every word there was said, and no Whisper output or labeling is involved: Earwitness still strikes **846 of 17494 words (4.8%)**, most often you (71), uh (45), know (18), i (15), i'm (14), of (14), do (13), yeah (12), the (12), ok (11). (floor.json was measured before `settle()`; rerun `real_calls.py floor` for the current number.)
 

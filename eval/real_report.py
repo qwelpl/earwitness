@@ -484,7 +484,8 @@ def write(data, per, found, false_flags, review, aside, alarms, total):
                f"its own stretch of audio, on the first {len(fl)} consultations. Every word there was "
                f"said, and no Whisper output or labeling is involved: Earwitness still strikes "
                f"**{st} of {w} words ({st / max(1, w):.1%})**, most often "
-               + ", ".join(f"{k} ({c})" for k, c in most.most_common(10)) + ".", ""]
+               + ", ".join(f"{k} ({c})" for k, c in most.most_common(10)) + ". (floor.json was "
+               "measured before `settle()`; rerun `real_calls.py floor` for the current number.)", ""]
         summary["floor"] = {"consultations": len(fl), "words": w, "struck": st}
     summary["false_flags"] = false_flags
     (OUT / "summary.json").write_text(json.dumps(summary, indent=1))
