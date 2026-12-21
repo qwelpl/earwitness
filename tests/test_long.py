@@ -74,3 +74,13 @@ def test_anchored_not_dragged_by_garbled_opening():
     real = [w for i, w in enumerate(out) if not 2 <= i < 2 + len(junk)]
     assert sum(w["skipped"] for w in real) <= 2
     assert sum(w["skipped"] for w in out[2:2 + len(junk)]) >= len(junk) - 2
+
+
+def test_anchored_handles_a_sentence_said_twice():
+    from earwitness.align import score_anchored
+    said = speech(40, seed=4)
+    q = ["toad", "egg", "bad", "cod", "gab", "dab", "tag"]
+    talk = said[:20] + q + said[20:30] + q + said[30:]
+    lp = fake_lp(audio_for(*[w.upper() for w in talk], pause=8))
+    out = score_anchored(talk, lp, VOCAB, BLANK, window=1.0)
+    assert sum(w["skipped"] for w in out) == 0

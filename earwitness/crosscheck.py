@@ -164,13 +164,13 @@ def rescue(words, x, rec=None, heard_text=None, keep=(), side=2):
         hit = [k for k in inside if k in at]
         if not inside or len(hit) < 0.75 * len(inside):
             continue
-        # the neighbours right next to the run must be heard too, around it
-        if before and r0 - 1 not in at:
+        # some of the words on each side must be heard too, around it
+        left = [at[k] for k in range(r0) if k in at]
+        right = [at[k] for k in range(r1, len(said)) if k in at]
+        if (before and not left) or (after and not right):
             continue
-        if after and r1 not in at:
-            continue
-        lo = at.get(r0 - 1, -1)
-        hi = at.get(r1, len(got))
+        lo = max(left, default=-1)
+        hi = min(right, default=len(got))
         if not all(lo < at[k] < hi for k in hit):
             continue
         for j in run:

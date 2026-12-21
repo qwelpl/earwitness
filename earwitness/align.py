@@ -1,4 +1,5 @@
 import numpy as np
+from collections import Counter
 
 from .text import spoken
 
@@ -200,11 +201,21 @@ def anchors(words, lp, vocab, blank, run=None):
     inv = {v: k for k, v in vocab.items()}
     said = ["".join(inv[c] for c in ls) for ls in word_letters(words, vocab)]
     heard = heard_words(lp, vocab, blank)
-    m = difflib.SequenceMatcher(None, said, [h[0] for h in heard], autojunk=False)
+    got = [h[0] for h in heard]
+    m = difflib.SequenceMatcher(None, said, got, autojunk=False)
+    # words that start a stretch said more than once ("any ideas as to what...
+    # any ideas as to what...") can be matched to the wrong copy, so they
+    # don't anchor anything
+    def grams(ws):
+        return Counter(tuple(ws[i:i + run]) for i in range(len(ws) - run + 1))
+    once_said, once_heard = grams(said), grams(got)
     out = []
     for a, b, n in m.get_matching_blocks():
         if n >= run and sum(len(said[a + k]) for k in range(n)) >= LETTERS:
-            out += [(a + k, heard[b + k][1]) for k in range(n)]
+            for k in range(n - run + 1):
+                g = tuple(said[a + k:a + k + run])
+                if once_said[g] == 1 and once_heard[g] == 1:
+                    out.append((a + k, heard[b + k][1]))
     return out
 
 
