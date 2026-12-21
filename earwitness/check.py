@@ -5,7 +5,7 @@ import time
 import numpy as np
 
 from . import crosscheck
-from .align import score_long, score_words, FRAME_S
+from .align import score_anchored, score_words, FRAME_S
 from .audio import load, peaks, SR
 from .models import Acoustic, Vad
 from .terms import suggest
@@ -211,7 +211,7 @@ def check(audio, transcript=None, model="base.en", second_opinion=None):
     timings["vad"] = round(time.time() - t, 2)
 
     t = time.time()
-    align = score_long if len(x) > LONG * SR else score_words
+    align = score_anchored if len(x) > LONG * SR else score_words
     words = align(tokenize(transcript), lp, ac.vocab, ac.blank)
     timings["align"] = round(time.time() - t, 2)
 

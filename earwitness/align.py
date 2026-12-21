@@ -161,6 +161,78 @@ def place_skipped(out, T):
             w["end"] = after[0] if after else T
 
 
+def heard_words(lp, vocab, blank):
+    """The listener's own best guess, word by word: (spelling, first frame, last frame)."""
+    inv = {v: k for k, v in vocab.items()}
+    sep = vocab.get("|")
+    ids = lp.argmax(-1)
+    out, cur, start, prev = [], [], None, -1
+    for t, i in enumerate(ids):
+        i = int(i)
+        if i != prev and i != blank:
+            if i == sep:
+                if cur:
+                    out.append(("".join(cur), start, t))
+                cur, start = [], None
+            else:
+                if not cur:
+                    start = t
+                cur.append(inv[i])
+        prev = i
+    if cur:
+        out.append(("".join(cur), start, len(ids)))
+    return out
+
+
+def anchors(words, lp, vocab, blank, run=3):
+    """Transcript words the listener plainly heard, in order: (word index, first frame).
+
+    Matches the transcript against the listener's greedy reading and keeps runs of
+    at least `run` identical words. A stretch of transcript that matches nothing
+    (Whisper writing something else entirely) gets no anchors, so the long
+    alignment can't be dragged off course by it."""
+    import difflib
+    inv = {v: k for k, v in vocab.items()}
+    said = ["".join(inv[c] for c in ls) for ls in word_letters(words, vocab)]
+    heard = heard_words(lp, vocab, blank)
+    m = difflib.SequenceMatcher(None, said, [h[0] for h in heard], autojunk=False)
+    out = []
+    for a, b, n in m.get_matching_blocks():
+        if n >= run and sum(len(said[a + k]) for k in range(n)) >= 8:
+            out += [(a + k, heard[b + k][1]) for k in range(n)]
+    return out
+
+
+def score_anchored(words, lp, vocab, blank, window=60.0, most=150.0):
+    """score_words for long audio, cut into pieces at words the listener plainly
+    heard (see anchors()). Each piece is aligned closed, so a stretch of
+    transcript with no sound behind it is skipped there instead of being smeared
+    over the next minute of real speech. Pieces with no anchor for longer than
+    `most` seconds fall back to score_long."""
+    T = len(lp)
+    cuts = [(0, 0)]  # (word index, frame) where each piece starts
+    for i, f in anchors(words, lp, vocab, blank):
+        if f - cuts[-1][1] >= window / FRAME_S and i > cuts[-1][0]:
+            cuts.append((i, max(cuts[-1][1] + 1, f - 5)))
+    cuts.append((len(words), T))
+    out = []
+    for (i, f), (j, g) in zip(cuts, cuts[1:]):
+        if i == j:
+            continue
+        piece = words[i:j]
+        if (g - f) * FRAME_S > most:
+            part = score_long(piece, lp[f:g], vocab, blank)
+        else:
+            part = score_words(piece, lp[f:g], vocab, blank)
+        off = f * FRAME_S
+        for w in part:
+            if w["start"] is not None:
+                w["start"] += off
+                w["end"] += off
+        out += part
+    return out
+
+
 def score_long(words, lp, vocab, blank, window=60.0, ahead=20.0):
     """score_words for audio too long to align in one pass.
 

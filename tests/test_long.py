@@ -50,3 +50,27 @@ def test_silence_longer_than_a_window():
     out = score_long(text, lp, VOCAB, BLANK, **windows(2.0))
     assert [w["skipped"] for w in out] == [False] * 5 + [True] * 3 + [False] * 5
     assert out[5]["start"] == out[4]["end"] and out[7]["end"] == out[8]["start"]
+
+
+def test_anchored_matches_single_pass():
+    from earwitness.align import score_anchored
+    said = speech(60, seed=2)
+    lp = fake_lp(audio_for(*[w.upper() for w in said], pause=8))
+    whole = score_words(said, lp, VOCAB, BLANK)
+    out = score_anchored(said, lp, VOCAB, BLANK, window=2.0)
+    assert [w["skipped"] for w in out] == [w["skipped"] for w in whole]
+    assert all(w["support"] == 1.0 for w in out)
+
+
+def test_anchored_not_dragged_by_garbled_opening():
+    # Whisper writes a long stretch nobody said before the real conversation; the
+    # windowed aligner smears it over the real speech and falls behind for good
+    from earwitness.align import score_anchored
+    said = speech(80, seed=3)
+    lp = fake_lp(audio_for(*[w.upper() for w in said], pause=8))
+    junk = ["goat", "date", "bead", "gate", "dote", "toga", "deco"] * 4
+    text = said[:2] + junk + said[2:]
+    out = score_anchored(text, lp, VOCAB, BLANK, window=2.0)
+    real = [w for i, w in enumerate(out) if not 2 <= i < 2 + len(junk)]
+    assert sum(w["skipped"] for w in real) <= 2
+    assert sum(w["skipped"] for w in out[2:2 + len(junk)]) >= len(junk) - 2
