@@ -6,13 +6,13 @@
   "hallucinating_transcripts": 12,
   "tp": 16,
   "fn": 119,
-  "fp": 75,
-  "tn": 14146,
-  "sub_flagged": 14,
+  "fp": 83,
+  "tn": 14138,
+  "sub_flagged": 16,
   "sub": 636,
-  "precision": 0.176,
+  "precision": 0.162,
   "recall": 0.119,
-  "false_flag_rate": 0.005,
+  "false_flag_rate": 0.006,
   "passages": 0,
   "tags": {
    "ok": 13684,
@@ -35,8 +35,8 @@
   "short_caught": 16,
   "false_alarms": {
    "1": 63,
-   "2": 3,
-   "3": 1
+   "2": 4,
+   "3": 3
   }
  },
  "base.en": {
@@ -84,6 +84,22 @@
    "start": 648.62,
    "text": "All right. All",
    "reference": "exercise levels or activity levels have gone down in the last two months? Yes. OK. Alright, is there any other questions or concerns that you have or something I may have missed to ask you today? No, I don't think",
+   "overlap": false
+  },
+  {
+   "name": "GAS0001",
+   "model": "tiny.en",
+   "start": 324.62,
+   "text": "Hmm. Hmm. Hmm.",
+   "reference": "you have had some cramps in your belly. Have you had any flu like symptoms? No. Nothing like that? I don't think so. Any headaches? Uh no. Any fevers? No. Muscle aches? Uh no. OK, um, have you, have you",
+   "overlap": false
+  },
+  {
+   "name": "GAS0001",
+   "model": "tiny.en",
+   "start": 530.58,
+   "text": "uh, uh, uh,",
+   "reference": "Family history. Do you do you have any medical conditions that run in your family? Uh, like I don't, I don't think so. I guess my dad my dad has like high blood pressure, yeah, I don't think there's anything",
    "overlap": false
   }
  ],
@@ -801,6 +817,26 @@
   {
    "name": "CAR0003",
    "model": "tiny.en",
+   "word": "do",
+   "start": 457.88,
+   "support": 0.034,
+   "speech": 1.0,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "CAR0003",
+   "model": "tiny.en",
+   "word": "you",
+   "start": 457.94,
+   "support": 0.061,
+   "speech": 1.0,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "CAR0003",
+   "model": "tiny.en",
    "word": "Okay.",
    "start": 469.98,
    "support": 0.0,
@@ -1421,6 +1457,36 @@
   {
    "name": "GAS0001",
    "model": "tiny.en",
+   "word": "Hmm.",
+   "start": 324.62,
+   "support": 0.0,
+   "speech": 0.09,
+   "tag": "filler",
+   "overlap": false
+  },
+  {
+   "name": "GAS0001",
+   "model": "tiny.en",
+   "word": "Hmm.",
+   "start": 324.62,
+   "support": 0.0,
+   "speech": 0.09,
+   "tag": "filler",
+   "overlap": false
+  },
+  {
+   "name": "GAS0001",
+   "model": "tiny.en",
+   "word": "Hmm.",
+   "start": 324.62,
+   "support": 0.0,
+   "speech": 0.09,
+   "tag": "filler",
+   "overlap": false
+  },
+  {
+   "name": "GAS0001",
+   "model": "tiny.en",
    "word": "Okay.",
    "start": 386.5,
    "support": 0.0,
@@ -1446,6 +1512,36 @@
    "support": 0.0,
    "speech": 0.25,
    "tag": "filler",
+   "overlap": false
+  },
+  {
+   "name": "GAS0001",
+   "model": "tiny.en",
+   "word": "uh,",
+   "start": 530.58,
+   "support": 0.381,
+   "speech": 0.03,
+   "tag": "filler",
+   "overlap": false
+  },
+  {
+   "name": "GAS0001",
+   "model": "tiny.en",
+   "word": "uh,",
+   "start": 531.02,
+   "support": 0.261,
+   "speech": 0.1,
+   "tag": "filler",
+   "overlap": false
+  },
+  {
+   "name": "GAS0001",
+   "model": "tiny.en",
+   "word": "uh,",
+   "start": 534.2,
+   "support": 0.008,
+   "speech": 0.76,
+   "tag": "ok",
    "overlap": false
   },
   {

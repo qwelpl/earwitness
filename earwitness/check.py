@@ -118,10 +118,40 @@ def settle(words):
             w["verdict"] = "unclear"
 
 
+def repeats(words):
+    """Whisper's other habit on real calls: writing a phrase again ("Nothing.
+    Nothing. Nothing.", a whole question twice). People repeat themselves too, so
+    a repeat on its own proves nothing; a later copy is struck only when most of
+    its words weren't clearly heard (the audio only had room for one copy)."""
+    idx = [i for i, w in enumerate(words) if w["verdict"] != "unscored"]
+    t = [bare(words[i]["word"]) for i in idx]
+    n, i = len(t), 0
+    while i < n:
+        best = None
+        for L in range(1, 17):
+            if i + 2 * L > n or not all(t[i:i + L]):
+                break
+            k = 1
+            while i + (k + 1) * L <= n and t[i + k * L:i + (k + 1) * L] == t[i:i + L]:
+                k += 1
+            if k > 1 and (L >= 2 or k >= 3) and (best is None or (k - 1) * L > (best[1] - 1) * best[0]):
+                best = (L, k)
+        if not best:
+            i += 1
+            continue
+        L, k = best
+        later = [words[idx[j]] for j in range(i + L, i + k * L)]
+        if sum(w["verdict"] != "heard" for w in later) >= 0.6 * len(later):
+            for w in later:
+                w["verdict"] = "unheard"
+        i += k * L
+
+
 def resettle(text, verdicts, speech):
     """settle() applied to verdicts saved by an older version, for the evals."""
     words = [{"word": w, "verdict": v, "speech": sp} for w, v, sp in zip(tokenize(text), verdicts, speech)]
     settle(words)
+    repeats(words)
     return [w["verdict"] for w in words]
 
 
@@ -222,6 +252,7 @@ def check(audio, transcript=None, model="base.en"):
             w["verdict"] = "unclear"
 
     settle(words)
+    repeats(words)
     found = claims(words)
     for c in found:
         if c["start"] is not None:

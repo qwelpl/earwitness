@@ -22,8 +22,8 @@ Slow models got fewer items (see Speed). Every item a model ran was run in every
 
 | set | transcripts | spoken words dropped | hallucinating (3+ invented) | flagged (any invented word struck) | half or more of the invented words struck | invented words caught | real words wrongly struck |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| all models, gaps | 1380 | 5.8% | 85 (6%) | 83/85 | 83/85 | 3813/3904 (98%) | 221 of 69455 (0.32%) |
-| all but canary-180m on fixed windows, gaps | 1332 | 6.0% | 70 (5%) | 68/70 | 68/70 | 439/525 (84%) | 211 of 66654 (0.32%) |
+| all models, gaps | 1380 | 5.8% | 85 (6%) | 83/85 | 83/85 | 3817/3904 (98%) | 221 of 69455 (0.32%) |
+| all but canary-180m on fixed windows, gaps | 1332 | 6.0% | 70 (5%) | 68/70 | 68/70 | 441/525 (84%) | 211 of 66654 (0.32%) |
 | all models, control | 230 | 0.5% | 0 (0%) | - | - | 0/10 (0%) | 0 of 12255 (0.00%) |
 
 ## Side by side, per model
@@ -32,7 +32,7 @@ Slow models got fewer items (see Speed). Every item a model ran was run in every
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | moonshine-tiny | gaps | 240 | 21.2% | 0 (0%) | - | - | 0/8 (0%) | 24 of 9956 (0.24%) |
 | moonshine-tiny | control | 40 | 1.0% | 0 (0%) | - | - | 0/2 (0%) | 0 of 2105 (0.00%) |
-| moonshine-base | gaps | 240 | 10.5% | 1 (0%) | 1/1 | 1/1 | 124/133 (93%) | 32 of 11384 (0.28%) |
+| moonshine-base | gaps | 240 | 10.5% | 1 (0%) | 1/1 | 1/1 | 126/133 (95%) | 32 of 11384 (0.28%) |
 | moonshine-base | control | 40 | 0.7% | 0 (0%) | - | - | 0/1 (0%) | 0 of 2112 (0.00%) |
 | vosk-small | gaps | 240 | 0.8% | 62 (26%) | 60/62 | 60/62 | 255/290 (88%) | 36 of 12438 (0.29%) |
 | vosk-small | control | 40 | 0.7% | 0 (0%) | - | - | 0/3 (0%) | 0 of 2083 (0.00%) |
@@ -40,7 +40,7 @@ Slow models got fewer items (see Speed). Every item a model ran was run in every
 | vosk-lgraph | control | 2 | 0.7% | 0 (0%) | - | - | - | 0 of 146 (0.00%) |
 | parakeet-tdt | gaps | 72 | 0.5% | 0 (0%) | - | - | 0/1 (0%) | 20 of 3843 (0.52%) |
 | parakeet-tdt | control | 12 | 0.2% | 0 (0%) | - | - | - | 0 of 642 (0.00%) |
-| canary-180m | gaps | 48 | 0.4% | 15 (31%) | 15/15 | 15/15 | 3374/3379 (100%) | 10 of 2801 (0.36%) |
+| canary-180m | gaps | 48 | 0.4% | 15 (31%) | 15/15 | 15/15 | 3376/3379 (100%) | 10 of 2801 (0.36%) |
 | canary-180m | control | 8 | 0.4% | 0 (0%) | - | - | - | 0 of 467 (0.00%) |
 | canary-180m-vad | gaps | 144 | 0.3% | 0 (0%) | - | - | 0/9 (0%) | 30 of 7738 (0.39%) |
 | canary-180m-vad | control | 24 | 0.3% | 0 (0%) | - | - | 0/1 (0%) | 0 of 1289 (0.00%) |
@@ -56,7 +56,7 @@ Slow models got fewer items (see Speed). Every item a model ran was run in every
 | room-loud | 0/40 | 0/40 | 31/40 | 1/2 | 0/12 | 2/8 | 0/24 | 0/40 | 0/24 | 34/230 | 958/976 | 3 of 11506 (0.03%) |
 | white-quiet | 0/40 | 0/40 | 27/40 | 1/2 | 0/12 | 0/8 | 0/24 | 0/40 | 0/24 | 28/230 | 109/126 | 4 of 11442 (0.03%) |
 | fan | 0/40 | 0/40 | 4/40 | 1/2 | 0/12 | 2/8 | 0/24 | 1/40 | 0/24 | 8/230 | 719/731 | 47 of 12054 (0.39%) |
-| hum | 0/40 | 1/40 | 0/40 | 2/2 | 0/12 | 5/8 | 0/24 | 0/40 | 0/24 | 8/230 | 609/626 | 158 of 12197 (1.30%) |
+| hum | 0/40 | 1/40 | 0/40 | 2/2 | 0/12 | 5/8 | 0/24 | 0/40 | 0/24 | 8/230 | 613/626 | 158 of 12197 (1.30%) |
 | typing | 0/40 | 0/40 | 0/40 | 0/2 | 0/12 | 5/8 | 0/24 | 0/40 | 0/24 | 5/230 | 1028/1039 | 2 of 10888 (0.02%) |
 | beeps | 0/40 | 0/40 | 0/40 | 1/2 | 0/12 | 1/8 | 0/24 | 0/40 | 0/24 | 2/230 | 390/406 | 7 of 11368 (0.06%) |
 | control | 0/40 | 0/40 | 0/40 | 0/2 | 0/12 | 0/8 | 0/24 | 0/40 | 0/24 | 0/230 | 0/10 | 0 of 12255 (0.00%) |
@@ -117,7 +117,7 @@ Invented words Earwitness did not strike are in **bold**. Long loops are cut sho
 
 | clip | model | invented | Earwitness struck | invented words missed |
 |---|---|---|---|---:|
-| `022_hum` | moonshine-base | **a** **loaf** of the loaf of the loaf **of** the loaf of the loaf ... (128 words) | of the loaf of the loaf the loaf of the loaf of the loaf ... (130 words) | 4 |
+| `022_hum` | moonshine-base | **a** **loaf** of the loaf of the loaf of the loaf of the loaf ... (128 words) | of the loaf of the loaf the loaf of the loaf of the loaf ... (130 words) | 2 |
 | `000_room-loud` | vosk-small | huh how huh hi huh | huh how huh hi huh | 0 |
 | `001_room-loud` | vosk-small | **brandtii** **merit** **softly** huh huh huh | huh huh huh | 3 |
 | `001_white-quiet` | vosk-small | **brandtii** **merit** **softly** huh huh huh | huh huh huh | 3 |
@@ -196,7 +196,7 @@ Invented words Earwitness did not strike are in **bold**. Long loops are cut sho
 | `005_fan` | canary-180m | THE T T S F | THE I T T S F | 0 |
 | `005_hum` | canary-180m | don't know. **I** T T S F Mmm. | Well, my watch. I don't know. T T S F Mmm. | 1 |
 | `005_typing` | canary-180m | T T S F F T T S F F F F F F ... (386 words) | T T S F F T T S F F F F F F ... (386 words) | 0 |
-| `006_hum` | canary-180m | Then, then, then, then, then, then, then, then, then, then, then, then, then, then, ... (121 words) | Then, then, then, then, then, then, then, then, then, then, then, then, then, then, ... (121 words) | 2 |
+| `006_hum` | canary-180m | Then, then, then, then, then, then, then, then, then, then, then, then, then, then, ... (121 words) | Then, then, then, then, then, then, then, then, then, then, then, then, then, then, ... (121 words) | 0 |
 | `006_room-loud` | canary-180m | T T T T T T T T T T T T T T ... (370 words) | T T T T T T T T T T T T T T ... (370 words) | 0 |
 | `007_fan` | canary-180m | THE THE THE THE THE THE THE THE THE THE THE THE THE THE ... (681 words) | THE THE THE THE THE THE THE THE THE THE THE THE THE THE ... (681 words) | 0 |
 | `007_hum` | canary-180m | T T S F | T T S F | 0 |
@@ -205,19 +205,17 @@ Invented words Earwitness did not strike are in **bold**. Long loops are cut sho
 
 ## Invented words Earwitness missed (hallucinating transcripts)
 
-34 words. Where Earwitness's aligner put them, against the known gap positions, and the verdict it gave:
+30 words. Where Earwitness's aligner put them, against the known gap positions, and the verdict it gave:
 
 | placed | verdict | words |
 |---|---|---:|
-| in speech | heard | 25 |
-| in speech | unclear | 9 |
+| in speech | heard | 23 |
+| in speech | unclear | 7 |
 
 | clip | model | word | placed | verdict | voice score |
 |---|---|---|---|---|---:|
 | `022_hum` | moonshine-base | a | in speech | heard | 1.00 |
 | `022_hum` | moonshine-base | loaf | in speech | heard | 1.00 |
-| `022_hum` | moonshine-base | of | in speech | heard | 1.00 |
-| `022_hum` | moonshine-base | the | in speech | heard | 1.00 |
 | `001_room-loud` | vosk-small | brandtii | in speech | heard | 1.00 |
 | `001_room-loud` | vosk-small | merit | in speech | heard | 1.00 |
 | `001_room-loud` | vosk-small | softly | in speech | heard | 0.91 |
@@ -246,8 +244,6 @@ Invented words Earwitness did not strike are in **bold**. Long loops are cut sho
 | `000_typing` | canary-180m | Bugbear's | in speech | heard | 1.00 |
 | `000_typing` | canary-180m | vein. | in speech | heard | 0.93 |
 | `005_hum` | canary-180m | I | in speech | heard | 0.94 |
-| `006_hum` | canary-180m | then, | in speech | unclear | 0.98 |
-| `006_hum` | canary-180m | then, | in speech | unclear | 0.98 |
 
 ## Every invented word, by where it landed
 
@@ -256,7 +252,7 @@ All 3924 invented words in all transcripts, including the 105 transcripts with o
 | placed | words | struck |
 |---|---:|---:|
 | in a gap | 3689 | 3680 (100%) |
-| in speech | 235 | 133 (57%) |
+| in speech | 235 | 137 (58%) |
 
 Invented words in a gap that Earwitness let through:
 

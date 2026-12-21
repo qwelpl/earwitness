@@ -91,3 +91,20 @@ def test_settle_never_strikes_fillers():
     ws = [said("um,", "unheard", 0.0)]
     settle(ws)
     assert ws[0]["verdict"] == "unclear"
+
+
+def test_repeats_strikes_a_copy_the_audio_has_no_room_for():
+    from earwitness.check import repeats
+    real = [said(w, "heard", 1.0) for w in "do you have any discharge".split()]
+    copy = [said(w, "unclear", 1.0) for w in "do you have any discharge".split()]
+    ws = real + copy
+    repeats(ws)
+    assert all(w["verdict"] == "heard" for w in ws[:5])
+    assert all(w["verdict"] == "unheard" for w in ws[5:])
+
+
+def test_repeats_leaves_people_repeating_themselves():
+    from earwitness.check import repeats
+    ws = [said(w, "heard", 1.0) for w in "no no no it's not good it's not good".split()]
+    repeats(ws)
+    assert all(w["verdict"] == "heard" for w in ws)
