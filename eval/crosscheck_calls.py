@@ -1,0 +1,62 @@
+"""Runs the second-opinion check (earwitness/crosscheck.py) over the stored
+PriMock57 transcripts, so real_report.py can score it.
+
+python eval/crosscheck_calls.py [~/Downloads/primock57-full]
+
+For every whole sentence Whisper wrote twice or more in a row, Parakeet listens
+to that stretch of the recording. What it hears is cached in
+eval/primock/second_opinion_heard.jsonl; the positions struck go to
+eval/primock/second_opinion.jsonl. Resumable.
+"""
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path[:0] = [str(ROOT), str(ROOT / "eval")]
+
+from earwitness import crosscheck as cc  # noqa: E402
+from earwitness.audio import load  # noqa: E402
+from earwitness.check import resettle  # noqa: E402
+from earwitness.text import tokenize  # noqa: E402
+from real_calls import CODE, OUT, MODELS  # noqa: E402
+
+NAME = {v: k for k, v in CODE.items()}
+
+
+def words_of(r):
+    verdicts = resettle(r["whisper"], [NAME[c] for c in r["verdicts"]], r["speech"], r["starts"], r["ends"])
+    return [{"word": w, "verdict": v, "start": a, "end": b}
+            for w, v, a, b in zip(tokenize(r["whisper"]), verdicts, r["starts"], r["ends"])]
+
+
+def main(folder):
+    cache_path, out_path = OUT / "second_opinion_heard.jsonl", OUT / "second_opinion.jsonl"
+    cache = {}
+    if cache_path.exists():
+        for d in map(json.loads, cache_path.read_text().splitlines()):
+            cache[(d["name"], d["a"], d["b"])] = d["heard"]
+    rows = [json.loads(l) for l in (OUT / "runs.jsonl").read_text().splitlines()]
+    rows = [r for r in rows if r["model"] in MODELS and len(tokenize(r["whisper"])) == len(r["verdicts"])]
+    rows.sort(key=lambda r: r["name"])
+    audio, results = {}, []
+    with cache_path.open("a") as cf:
+        for r in rows:
+            def heard(a, b, r=r):
+                key = (r["name"], round(a, 2), round(b, 2))
+                if key not in cache:
+                    if r["name"] not in audio:
+                        audio.clear()
+                        audio[r["name"]] = load(str(folder / "mixed" / f"{r['name']}.flac"))
+                    cache[key] = cc.listen(audio[r["name"]], a, b)
+                    cf.write(json.dumps({"name": key[0], "a": key[1], "b": key[2], "heard": cache[key]}) + "\n")
+                    cf.flush()
+                return cache[key]
+            struck = cc.crosscheck(words_of(r), None, heard_text=heard)
+            results.append({"name": r["name"], "model": r["model"], "struck": struck})
+            print(r["name"], r["model"], len(struck), flush=True)
+    out_path.write_text("".join(json.dumps(d) + "\n" for d in results))
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1] if len(sys.argv) > 1 else "~/Downloads/primock57-full").expanduser())

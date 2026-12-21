@@ -240,6 +240,7 @@ def main():
     ap.add_argument("--set", choices=["primock", "fareez"], default="primock")
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--models", nargs="*", default=MODELS)
+    ap.add_argument("--second-opinion", action="store_true", help="report: add eval/crosscheck_calls.py's strikes")
     args = ap.parse_args()
     if args.set == "fareez":
         from fareez import Fareez as data

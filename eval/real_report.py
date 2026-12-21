@@ -37,6 +37,8 @@ from earwitness.text import tokenize  # noqa: E402
 from pauses import strict_label  # noqa: E402
 from real_calls import CODE, MODELS  # noqa: E402
 from earwitness.check import resettle  # noqa: E402
+
+SECOND = "--second-opinion" in sys.argv
 from score import norm, tally  # noqa: E402
 
 UNIN = "zzunin"
@@ -191,11 +193,18 @@ def overlap_at(turns, t):
 def report(data, folder):
     OUT = data.out
     rows = [json.loads(l) for l in (OUT / "runs.jsonl").read_text().splitlines()]
+    # with --second-opinion, add what eval/crosscheck_calls.py struck
+    second = {}
+    if SECOND:
+        for d in map(json.loads, (OUT / "second_opinion.jsonl").read_text().splitlines()):
+            second[(d["name"], d["model"])] = d["struck"]
     # rows from before settle() existed are brought up to the current check
     name = {v: k for k, v in CODE.items()}
     for r in rows:
         if len(tokenize(r["whisper"])) == len(r["verdicts"]):
             new = resettle(r["whisper"], [name[c] for c in r["verdicts"]], r["speech"], r["starts"], r["ends"])
+            for j in second.get((r["name"], r["model"]), []):
+                new[j] = "unheard"
             r["verdicts"] = "".join(CODE[v] for v in new)
     manual_path = OUT / "manual.json"
     manual = json.loads(manual_path.read_text()) if manual_path.exists() else {}
@@ -506,5 +515,12 @@ def write(data, per, found, false_flags, review, aside, alarms, total):
                "measured before `settle()`; rerun `real_calls.py floor` for the current number.)", ""]
         summary["floor"] = {"consultations": len(fl), "words": w, "struck": st}
     summary["false_flags"] = false_flags
-    (OUT / "summary.json").write_text(json.dumps(summary, indent=1))
-    (OUT / "REPORT.md").write_text("\n".join(md) + "\n")
+    tail = "-second-opinion" if SECOND else ""
+    if SECOND:
+        md[0] += " (with the second opinion)"
+        md.insert(2, "Same as REPORT.md, plus the optional second opinion from `earwitness/crosscheck.py`: "
+                     "every whole sentence Whisper wrote twice or more in a row is played to Parakeet, and "
+                     "copies it doesn't hear are struck. Run `eval/crosscheck_calls.py`, then "
+                     "`real_calls.py report --second-opinion`.\n")
+    (OUT / f"summary{tail}.json").write_text(json.dumps(summary, indent=1))
+    (OUT / f"REPORT{tail}.md").write_text("\n".join(md) + "\n")

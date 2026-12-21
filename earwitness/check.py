@@ -1,8 +1,10 @@
+import os
 import re
 import time
 
 import numpy as np
 
+from . import crosscheck
 from .align import score_long, score_words, FRAME_S
 from .audio import load, peaks, SR
 from .models import Acoustic, Vad
@@ -187,7 +189,7 @@ def claims(words):
     return out
 
 
-def check(audio, transcript=None, model="base.en"):
+def check(audio, transcript=None, model="base.en", second_opinion=None):
     t = time.time()
     x = load(audio) if not isinstance(audio, np.ndarray) else audio
     timings = {}
@@ -260,6 +262,12 @@ def check(audio, transcript=None, model="base.en"):
 
     settle(words)
     repeats(words)
+    if second_opinion is None:
+        second_opinion = os.environ.get("EARWITNESS_SECOND_OPINION") == "1" and crosscheck.available()
+    if second_opinion:
+        t = time.time()
+        crosscheck.crosscheck(words, x)
+        timings["second_opinion"] = round(time.time() - t, 2)
     found = claims(words)
     for c in found:
         if c["start"] is not None:
