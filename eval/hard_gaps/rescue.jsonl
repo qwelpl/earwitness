@@ -4,18 +4,18 @@
 {"k": 0, "cond": "fan", "model": "vosk-lgraph", "saved": [67, 68]}
 {"k": 0, "cond": "fan", "model": "parakeet-tdt", "saved": [66, 67]}
 {"k": 0, "cond": "fan", "model": "canary-180m", "saved": []}
-{"k": 0, "cond": "fan", "model": "canary-180m-vad", "saved": []}
+{"k": 0, "cond": "fan", "model": "canary-180m-vad", "saved": [66, 67]}
 {"k": 0, "cond": "fan", "model": "conformer-ctc", "saved": []}
-{"k": 0, "cond": "fan", "model": "zipformer-stream", "saved": []}
+{"k": 0, "cond": "fan", "model": "zipformer-stream", "saved": [66, 67]}
 {"k": 0, "cond": "hum", "model": "moonshine-tiny", "saved": []}
-{"k": 0, "cond": "hum", "model": "moonshine-base", "saved": []}
+{"k": 0, "cond": "hum", "model": "moonshine-base", "saved": [65, 66]}
 {"k": 0, "cond": "hum", "model": "vosk-small", "saved": [66, 67]}
 {"k": 0, "cond": "hum", "model": "vosk-lgraph", "saved": []}
 {"k": 0, "cond": "hum", "model": "parakeet-tdt", "saved": [66, 67]}
-{"k": 0, "cond": "hum", "model": "canary-180m", "saved": []}
-{"k": 0, "cond": "hum", "model": "canary-180m-vad", "saved": []}
+{"k": 0, "cond": "hum", "model": "canary-180m", "saved": [66, 67]}
+{"k": 0, "cond": "hum", "model": "canary-180m-vad", "saved": [66, 67]}
 {"k": 0, "cond": "hum", "model": "conformer-ctc", "saved": []}
-{"k": 0, "cond": "hum", "model": "zipformer-stream", "saved": []}
+{"k": 0, "cond": "hum", "model": "zipformer-stream", "saved": [66, 67]}
 {"k": 0, "cond": "room-loud", "model": "vosk-small", "saved": []}
 {"k": 0, "cond": "typing", "model": "canary-180m", "saved": []}
 {"k": 1, "cond": "beeps", "model": "vosk-lgraph", "saved": []}
@@ -103,7 +103,7 @@
 {"k": 10, "cond": "hum", "model": "conformer-ctc", "saved": [22]}
 {"k": 10, "cond": "hum", "model": "zipformer-stream", "saved": [22]}
 {"k": 10, "cond": "white-quiet", "model": "vosk-small", "saved": []}
-{"k": 11, "cond": "beeps", "model": "conformer-ctc", "saved": []}
+{"k": 11, "cond": "beeps", "model": "conformer-ctc", "saved": [14]}
 {"k": 11, "cond": "hum", "model": "moonshine-tiny", "saved": [9, 10, 11, 12, 13, 14]}
 {"k": 11, "cond": "hum", "model": "moonshine-base", "saved": []}
 {"k": 11, "cond": "hum", "model": "vosk-small", "saved": []}
@@ -130,7 +130,7 @@
 {"k": 14, "cond": "white-quiet", "model": "vosk-small", "saved": []}
 {"k": 15, "cond": "room-loud", "model": "vosk-small", "saved": []}
 {"k": 15, "cond": "white-quiet", "model": "vosk-small", "saved": []}
-{"k": 16, "cond": "beeps", "model": "conformer-ctc", "saved": []}
+{"k": 16, "cond": "beeps", "model": "conformer-ctc", "saved": [40]}
 {"k": 16, "cond": "fan", "model": "vosk-small", "saved": []}
 {"k": 16, "cond": "room-loud", "model": "vosk-small", "saved": []}
 {"k": 16, "cond": "white-quiet", "model": "vosk-small", "saved": []}
@@ -140,7 +140,7 @@
 {"k": 17, "cond": "white-quiet", "model": "vosk-small", "saved": []}
 {"k": 18, "cond": "room-loud", "model": "vosk-small", "saved": []}
 {"k": 18, "cond": "room-loud", "model": "conformer-ctc", "saved": []}
-{"k": 18, "cond": "white-quiet", "model": "vosk-small", "saved": []}
+{"k": 18, "cond": "white-quiet", "model": "vosk-small", "saved": [10]}
 {"k": 19, "cond": "beeps", "model": "zipformer-stream", "saved": []}
 {"k": 19, "cond": "room-loud", "model": "vosk-small", "saved": []}
 {"k": 19, "cond": "white-quiet", "model": "vosk-small", "saved": []}
@@ -184,10 +184,10 @@
 {"k": 29, "cond": "white-quiet", "model": "vosk-small", "saved": []}
 {"k": 30, "cond": "fan", "model": "vosk-small", "saved": []}
 {"k": 30, "cond": "room-loud", "model": "vosk-small", "saved": []}
-{"k": 30, "cond": "room-loud", "model": "conformer-ctc", "saved": []}
+{"k": 30, "cond": "room-loud", "model": "conformer-ctc", "saved": [13]}
 {"k": 30, "cond": "white-quiet", "model": "vosk-small", "saved": []}
-{"k": 30, "cond": "white-quiet", "model": "conformer-ctc", "saved": []}
-{"k": 31, "cond": "beeps", "model": "conformer-ctc", "saved": []}
+{"k": 30, "cond": "white-quiet", "model": "conformer-ctc", "saved": [13]}
+{"k": 31, "cond": "beeps", "model": "conformer-ctc", "saved": [23]}
 {"k": 31, "cond": "fan", "model": "moonshine-tiny", "saved": [33]}
 {"k": 31, "cond": "fan", "model": "vosk-small", "saved": [34]}
 {"k": 31, "cond": "fan", "model": "conformer-ctc", "saved": [34]}

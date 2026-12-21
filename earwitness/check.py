@@ -179,10 +179,15 @@ def doubles(words):
         for i in range(n - 2 * L + 1):
             if not all(t[i:i + L]) or t[i:i + L] != t[i + L:i + 2 * L]:
                 continue
-            # a third copy on either side makes it a loop
-            if (i - L >= 0 and t[i - L:i] == t[i:i + L]) or t[i + 2 * L:i + 3 * L] == t[i:i + L]:
+            # a third copy nearby makes it a loop ("Nothing. Nothing. Yeah. Nothing.")
+            near = range(max(0, i - 6), min(n - L + 1, i + 2 * L + 6))
+            if sum(t[j:j + L] == t[i:i + L] for j in near) >= 3:
                 continue
             pair = [words[idx[j]] for j in range(i, i + 2 * L)]
+            # part of a longer struck passage ("bulk. A bit of bulk.")? leave it
+            edge = [words[idx[j]] for j in (i - 1, i + 2 * L) if 0 <= j < n]
+            if any(w["verdict"] == "unheard" for w in edge):
+                continue
             if sum(w["verdict"] == "unheard" for w in pair) <= L:
                 for w in pair:
                     if w["verdict"] == "unheard":

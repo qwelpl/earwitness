@@ -141,3 +141,11 @@ def test_doubles_leaves_one_extra_copy_but_not_loops():
         doubles(ws)
     assert all(w["verdict"] != "unheard" for w in pair)
     assert [w["verdict"] for w in loop[1:]] == ["unheard", "unheard"]
+
+
+def test_doubles_skips_a_loop_broken_by_another_word():
+    from earwitness.check import doubles
+    ws = [said("Nothing.", "heard", 1.0), said("Yeah.", "heard", 1.0), said("Nothing.", "heard", 1.0),
+          said("Nothing.", "unheard", 0.9), said("right", "heard", 1.0)]
+    doubles(ws)
+    assert ws[3]["verdict"] == "unheard"
