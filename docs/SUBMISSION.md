@@ -127,9 +127,10 @@ The hard part wasn't detecting silence. It was making sure the evidence for each
 
 ## Limits
 
+- Not ready for real conversations yet: on 57 real GP consultations (PriMock57) it caught 7 of 16 made-up passages and wrongly flagged 2 to 4% of real words. Whisper made up no doses there. Report: eval/primock/REPORT.md.
 - English only.
-- Tested on Whisper, Vosk and Moonshine. Only Whisper and Vosk hallucinated in our tests, so outside Whisper the catch rate is measured on few examples.
-- The real-voice tests use read speech with added gaps. Spontaneous conversation, crosstalk and real hold music still need testing.
+- Tested on Whisper and 9 non-Whisper setups. Their hallucinations were filler runs and repetition loops, not fluent sentences; false flags rise next to loud hum and fan noise.
+- The headline numbers come from read speech with added gaps. Real hold music is still untested.
 - It finds text with no sound behind it, not every recognition error. Sound-alike swaps ("Euston" written as "Houston") aren't flagged.
 - Very long recordings need to be checked in chunks.
 

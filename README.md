@@ -132,6 +132,7 @@ Hosted demo: `deploy/vercel.sh` builds a slim copy (models bundled, no PyAV; the
 ## Limitations
 
 - English only (the acoustic model is English-only).
+- **Not ready for real conversations yet.** On all 57 PriMock57 consultations (8.6 h of real GPs on video calls, unedited), Whisper tiny.en made up only 13 passages and base.en 3, none with a dose, drug or number. Earwitness caught 7 of those 16 and wrongly flagged 2 to 4% of real words, mostly short words like "you" and "okay" in casual speech; it flags 4.8% even of the human transcript there. Read speech is where the numbers above hold. Full report and every passage: [eval/primock/REPORT.md](eval/primock/REPORT.md).
 - Tested on Whisper and 9 non-Whisper setups (Moonshine, Vosk, Parakeet, Canary, FastConformer, Zipformer). Their hallucinations were filler runs and repetition loops, not fluent sentences, and false flags rise next to loud hum and fan noise.
 - A short word that Whisper slips into the middle of real speech usually isn't caught: there is sound behind it.
 - Audio is aligned in one pass; past a few minutes memory use grows (states x frames). Long recordings should be checked in chunks.
