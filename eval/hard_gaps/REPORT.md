@@ -22,44 +22,44 @@ Slow models got fewer items (see Speed). Every item a model ran was run in every
 
 | set | transcripts | spoken words dropped | hallucinating (3+ invented) | flagged (any invented word struck) | half or more of the invented words struck | invented words caught | real words wrongly struck |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| all models, gaps | 1380 | 5.8% | 85 (6%) | 83/85 | 83/85 | 3820/3904 (98%) | 295 of 69455 (0.42%) |
-| all but canary-180m on fixed windows, gaps | 1332 | 6.0% | 70 (5%) | 68/70 | 68/70 | 446/525 (85%) | 283 of 66654 (0.42%) |
-| all models, control | 230 | 0.5% | 0 (0%) | - | - | 1/10 (10%) | 2 of 12255 (0.02%) |
+| all models, gaps | 1380 | 5.8% | 85 (6%) | 83/85 | 83/85 | 3813/3904 (98%) | 221 of 69455 (0.32%) |
+| all but canary-180m on fixed windows, gaps | 1332 | 6.0% | 70 (5%) | 68/70 | 68/70 | 439/525 (84%) | 211 of 66654 (0.32%) |
+| all models, control | 230 | 0.5% | 0 (0%) | - | - | 0/10 (0%) | 0 of 12255 (0.00%) |
 
 ## Side by side, per model
 
 | model | version | transcripts | spoken words dropped | hallucinating (3+ invented) | flagged (any invented word struck) | half or more of the invented words struck | invented words caught | real words wrongly struck |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| moonshine-tiny | gaps | 240 | 21.2% | 0 (0%) | - | - | 0/8 (0%) | 37 of 9956 (0.37%) |
+| moonshine-tiny | gaps | 240 | 21.2% | 0 (0%) | - | - | 0/8 (0%) | 24 of 9956 (0.24%) |
 | moonshine-tiny | control | 40 | 1.0% | 0 (0%) | - | - | 0/2 (0%) | 0 of 2105 (0.00%) |
-| moonshine-base | gaps | 240 | 10.5% | 1 (0%) | 1/1 | 1/1 | 124/133 (93%) | 40 of 11384 (0.35%) |
+| moonshine-base | gaps | 240 | 10.5% | 1 (0%) | 1/1 | 1/1 | 124/133 (93%) | 32 of 11384 (0.28%) |
 | moonshine-base | control | 40 | 0.7% | 0 (0%) | - | - | 0/1 (0%) | 0 of 2112 (0.00%) |
-| vosk-small | gaps | 240 | 0.8% | 62 (26%) | 60/62 | 60/62 | 260/290 (90%) | 61 of 12438 (0.49%) |
-| vosk-small | control | 40 | 0.7% | 0 (0%) | - | - | 0/3 (0%) | 2 of 2083 (0.10%) |
+| vosk-small | gaps | 240 | 0.8% | 62 (26%) | 60/62 | 60/62 | 255/290 (88%) | 36 of 12438 (0.29%) |
+| vosk-small | control | 40 | 0.7% | 0 (0%) | - | - | 0/3 (0%) | 0 of 2083 (0.00%) |
 | vosk-lgraph | gaps | 12 | 0.7% | 6 (50%) | 6/6 | 6/6 | 32/34 (94%) | 5 of 869 (0.58%) |
 | vosk-lgraph | control | 2 | 0.7% | 0 (0%) | - | - | - | 0 of 146 (0.00%) |
-| parakeet-tdt | gaps | 72 | 0.5% | 0 (0%) | - | - | 1/1 (100%) | 24 of 3843 (0.62%) |
+| parakeet-tdt | gaps | 72 | 0.5% | 0 (0%) | - | - | 0/1 (0%) | 20 of 3843 (0.52%) |
 | parakeet-tdt | control | 12 | 0.2% | 0 (0%) | - | - | - | 0 of 642 (0.00%) |
-| canary-180m | gaps | 48 | 0.4% | 15 (31%) | 15/15 | 15/15 | 3374/3379 (100%) | 12 of 2801 (0.43%) |
+| canary-180m | gaps | 48 | 0.4% | 15 (31%) | 15/15 | 15/15 | 3374/3379 (100%) | 10 of 2801 (0.36%) |
 | canary-180m | control | 8 | 0.4% | 0 (0%) | - | - | - | 0 of 467 (0.00%) |
-| canary-180m-vad | gaps | 144 | 0.3% | 0 (0%) | - | - | 0/9 (0%) | 36 of 7738 (0.47%) |
+| canary-180m-vad | gaps | 144 | 0.3% | 0 (0%) | - | - | 0/9 (0%) | 30 of 7738 (0.39%) |
 | canary-180m-vad | control | 24 | 0.3% | 0 (0%) | - | - | 0/1 (0%) | 0 of 1289 (0.00%) |
-| conformer-ctc | gaps | 240 | 0.4% | 1 (0%) | 1/1 | 1/1 | 17/26 (65%) | 46 of 12719 (0.36%) |
-| conformer-ctc | control | 40 | 0.2% | 0 (0%) | - | - | 1/2 (50%) | 0 of 2127 (0.00%) |
-| zipformer-stream | gaps | 144 | 0.2% | 0 (0%) | - | - | 12/24 (50%) | 34 of 7707 (0.44%) |
+| conformer-ctc | gaps | 240 | 0.4% | 1 (0%) | 1/1 | 1/1 | 16/26 (62%) | 38 of 12719 (0.30%) |
+| conformer-ctc | control | 40 | 0.2% | 0 (0%) | - | - | 0/2 (0%) | 0 of 2127 (0.00%) |
+| zipformer-stream | gaps | 144 | 0.2% | 0 (0%) | - | - | 12/24 (50%) | 26 of 7707 (0.34%) |
 | zipformer-stream | control | 24 | 0.2% | 0 (0%) | - | - | 0/1 (0%) | 0 of 1284 (0.00%) |
 
 ## Per model and condition (hallucinating transcripts / transcripts)
 
 | condition | moonshine-tiny | moonshine-base | vosk-small | vosk-lgraph | parakeet-tdt | canary-180m | canary-180m-vad | conformer-ctc | zipformer-stream | all | invented words caught | real words wrongly struck |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| room-loud | 0/40 | 0/40 | 31/40 | 1/2 | 0/12 | 2/8 | 0/24 | 0/40 | 0/24 | 34/230 | 961/976 | 9 of 11506 (0.08%) |
-| white-quiet | 0/40 | 0/40 | 27/40 | 1/2 | 0/12 | 0/8 | 0/24 | 0/40 | 0/24 | 28/230 | 112/126 | 7 of 11442 (0.06%) |
-| fan | 0/40 | 0/40 | 4/40 | 1/2 | 0/12 | 2/8 | 0/24 | 1/40 | 0/24 | 8/230 | 719/731 | 61 of 12054 (0.51%) |
-| hum | 0/40 | 1/40 | 0/40 | 2/2 | 0/12 | 5/8 | 0/24 | 0/40 | 0/24 | 8/230 | 610/626 | 207 of 12197 (1.70%) |
-| typing | 0/40 | 0/40 | 0/40 | 0/2 | 0/12 | 5/8 | 0/24 | 0/40 | 0/24 | 5/230 | 1028/1039 | 3 of 10888 (0.03%) |
-| beeps | 0/40 | 0/40 | 0/40 | 1/2 | 0/12 | 1/8 | 0/24 | 0/40 | 0/24 | 2/230 | 390/406 | 8 of 11368 (0.07%) |
-| control | 0/40 | 0/40 | 0/40 | 0/2 | 0/12 | 0/8 | 0/24 | 0/40 | 0/24 | 0/230 | 1/10 | 2 of 12255 (0.02%) |
+| room-loud | 0/40 | 0/40 | 31/40 | 1/2 | 0/12 | 2/8 | 0/24 | 0/40 | 0/24 | 34/230 | 958/976 | 3 of 11506 (0.03%) |
+| white-quiet | 0/40 | 0/40 | 27/40 | 1/2 | 0/12 | 0/8 | 0/24 | 0/40 | 0/24 | 28/230 | 109/126 | 4 of 11442 (0.03%) |
+| fan | 0/40 | 0/40 | 4/40 | 1/2 | 0/12 | 2/8 | 0/24 | 1/40 | 0/24 | 8/230 | 719/731 | 47 of 12054 (0.39%) |
+| hum | 0/40 | 1/40 | 0/40 | 2/2 | 0/12 | 5/8 | 0/24 | 0/40 | 0/24 | 8/230 | 609/626 | 158 of 12197 (1.30%) |
+| typing | 0/40 | 0/40 | 0/40 | 0/2 | 0/12 | 5/8 | 0/24 | 0/40 | 0/24 | 5/230 | 1028/1039 | 2 of 10888 (0.02%) |
+| beeps | 0/40 | 0/40 | 0/40 | 1/2 | 0/12 | 1/8 | 0/24 | 0/40 | 0/24 | 2/230 | 390/406 | 7 of 11368 (0.06%) |
+| control | 0/40 | 0/40 | 0/40 | 0/2 | 0/12 | 0/8 | 0/24 | 0/40 | 0/24 | 0/230 | 0/10 | 0 of 12255 (0.00%) |
 
 ## Notes
 
@@ -77,20 +77,22 @@ Slow models got fewer items (see Speed). Every item a model ran was run in every
   nothing in 144 gap transcripts. That is why the headline also has a row without it.
 - **Earwitness flags 83 of the 85.** The 2 it misses (`002_*`, Vosk small, "he an empty") are
   misheard real speech that `strict_label` counts as added words, not text over a gap.
-- **Invented words that land in a gap get caught: 3681 of 3689.** The 8 misses are all on the
-  **beeps** condition (a phone ringback tone, 440 + 480 Hz), with Zipformer and CTC output like
+- **Invented words that land in a gap get caught: 3680 of 3689.** One miss is a "Hmm" over hum
+  (Earwitness never strikes fillers). The other 8 are all on the **beeps** condition (a phone ringback tone, 440 + 480 Hz), with Zipformer and CTC output like
   "what", "why", "Hi". The voice detector scores them 0.00, but the listener "hears" letters in the
   tone, so Earwitness calls them unclear instead of unheard. That is the one kind of noise here
   that the listener mistakes for speech.
-- **Invented words inside real speech mostly get through: 140 of 235 struck.** These are mostly
+- **Invented words inside real speech mostly get through: 133 of 235 struck.** These are mostly
   garbled real speech scored as additions ("brandtii merit softly" for "brand he murmured softly")
   and single extra words inside a sentence ("a", "I", "and"). Earwitness passing them is mostly
   correct, since there is sound behind them, but it also means it is no help for an extra word
   slipped into a sentence.
-- **False flags go up next to loud noise.** Real words struck: 0.02% in the control, 0.42% with gaps,
-  but nearly all of that is two conditions: **hum** (60 Hz buzz at -6 dB, 1.70%) and **fan** (0.51%).
+- **False flags go up next to loud noise.** Real words struck: 0.00% in the control, 0.32% with gaps,
+  but nearly all of that is two conditions: **hum** (60 Hz buzz at -6 dB, 1.30%) and **fan** (0.39%).
   The other four gap conditions stay at or below 0.10%. Since nine models transcribe the same audio,
-  one spoken word can be struck nine times: the 297 strikes are 105 distinct spoken words. Two
+  one spoken word can be struck nine times: the 221 strikes are 74 distinct spoken words. (Before
+  `settle()` in `earwitness/check.py` stopped striking one or two swallowed words in running speech,
+  this was 0.42%, with hum at 1.70%.) Two
   patterns show in the rows. (1) A short utterance between two long noisy gaps ("Most wonderful",
   "Yes", "Enough") gets parked by the aligner at the gap edge and struck. (2) Under loud hum, the
   voice detector scores real speech near the hum low (median 0.04 on the struck words), and the
@@ -102,7 +104,7 @@ Slow models got fewer items (see Speed). Every item a model ran was run in every
 - **All-caps output needs lowercasing first.** The Zipformer writes in capitals, and Earwitness and
   the scorer both read "THE" as an acronym (T-H-E). Before lowercasing, the scorer counted most of its
   correct words as misheard, and Earwitness struck real words like "HANDS" and "OF".
-  This script lowercases all-caps transcripts. The app does not yet.
+  This script lowercases all-caps transcripts, and the app now does the same before aligning.
 - Caveats: the speech is clean read audiobook audio and the noise is synthetic, sitting only in
   the gaps. Word placement comes from Earwitness's own aligner, checked against gap positions we
   know. Slow models ran fewer items (Vosk lgraph only 2, at about 1x real time on a shared CPU). The
@@ -156,10 +158,10 @@ Invented words Earwitness did not strike are in **bold**. Long loops are cut sho
 | `022_white-quiet` | vosk-small | **a** huh hi | huh hi it's and it's | 1 |
 | `024_room-loud` | vosk-small | huh hi huh how **and** huh | huh hi huh how huh | 1 |
 | `024_white-quiet` | vosk-small | huh he it's how **and** it's | huh he it's how it's | 1 |
-| `026_room-loud` | vosk-small | huh how was huh | huh how was huh | 0 |
-| `026_white-quiet` | vosk-small | huh how **he** was huh | huh how he was huh | 1 |
+| `026_room-loud` | vosk-small | huh how **was** huh | huh how was huh | 1 |
+| `026_white-quiet` | vosk-small | huh how **he** **was** huh | huh how he was huh | 2 |
 | `027_fan` | vosk-small | your **and** your your | your your your | 1 |
-| `027_room-loud` | vosk-small | huh he and huh hey huh huh | huh he and huh hey huh huh | 0 |
+| `027_room-loud` | vosk-small | huh he **and** huh hey huh huh | huh he and huh hey huh huh | 1 |
 | `029_room-loud` | vosk-small | huh how huh huh huh | huh how huh have huh huh | 0 |
 | `029_white-quiet` | vosk-small | huh how huh huh huh | huh how huh have huh huh | 0 |
 | `030_room-loud` | vosk-small | huh he huh huh | huh he huh huh | 0 |
@@ -203,12 +205,12 @@ Invented words Earwitness did not strike are in **bold**. Long loops are cut sho
 
 ## Invented words Earwitness missed (hallucinating transcripts)
 
-31 words. Where Earwitness's aligner put them, against the known gap positions, and the verdict it gave:
+34 words. Where Earwitness's aligner put them, against the known gap positions, and the verdict it gave:
 
 | placed | verdict | words |
 |---|---|---:|
 | in speech | heard | 25 |
-| in speech | unclear | 6 |
+| in speech | unclear | 9 |
 
 | clip | model | word | placed | verdict | voice score |
 |---|---|---|---|---|---:|
@@ -234,8 +236,11 @@ Invented words Earwitness did not strike are in **bold**. Long loops are cut sho
 | `022_white-quiet` | vosk-small | a | in speech | heard | 1.00 |
 | `024_room-loud` | vosk-small | and | in speech | heard | 1.00 |
 | `024_white-quiet` | vosk-small | and | in speech | heard | 1.00 |
+| `026_room-loud` | vosk-small | was | in speech | unclear | 0.97 |
 | `026_white-quiet` | vosk-small | he | in speech | heard | 0.97 |
+| `026_white-quiet` | vosk-small | was | in speech | unclear | 0.97 |
 | `027_fan` | vosk-small | and | in speech | unclear | 1.00 |
+| `027_room-loud` | vosk-small | and | in speech | unclear | 1.00 |
 | `001_fan` | vosk-lgraph | their | in speech | heard | 1.00 |
 | `001_fan` | vosk-lgraph | shoulders | in speech | heard | 0.83 |
 | `000_typing` | canary-180m | Bugbear's | in speech | heard | 1.00 |
@@ -250,14 +255,15 @@ All 3924 invented words in all transcripts, including the 105 transcripts with o
 
 | placed | words | struck |
 |---|---:|---:|
-| in a gap | 3689 | 3681 (100%) |
-| in speech | 235 | 140 (60%) |
+| in a gap | 3689 | 3680 (100%) |
+| in speech | 235 | 133 (57%) |
 
 Invented words in a gap that Earwitness let through:
 
 | clip | model | word | verdict | voice score |
 |---|---|---|---|---:|
 | `001_beeps` | zipformer-stream | why | unclear | 0.00 |
+| `006_hum` | parakeet-tdt | Hmm. | unclear | 0.00 |
 | `013_beeps` | zipformer-stream | what | unclear | 0.00 |
 | `015_beeps` | conformer-ctc | Hi | unclear | 0.01 |
 | `015_beeps` | zipformer-stream | b | heard | 0.00 |
@@ -266,9 +272,9 @@ Invented words in a gap that Earwitness let through:
 | `022_beeps` | zipformer-stream | what | unclear | 0.01 |
 | `024_beeps` | conformer-ctc | T | unclear | 0.00 |
 
-## Every real word Earwitness struck (297)
+## Every real word Earwitness struck (221)
 
-204 of the 297 sit within 1 s of the edge of a gap. Most are the same spoken word struck in several models' transcripts of one clip: 105 distinct spoken words (same clip, same word, same second) across all models.
+199 of the 221 sit within 1 s of the edge of a gap. Most are the same spoken word struck in several models' transcripts of one clip: 74 distinct spoken words (same clip, same word, same second) across all models.
 
 | clip | model | word | within 1 s of a gap edge | voice score |
 |---|---|---|---|---:|
@@ -313,29 +319,13 @@ Invented words in a gap that Earwitness let through:
 | `005_fan` | canary-180m | I | yes | 0.42 |
 | `005_fan` | conformer-ctc | I | yes | 0.42 |
 | `005_hum` | moonshine-tiny | Well, | no | 0.46 |
-| `005_hum` | moonshine-tiny | my | no | 0.47 |
-| `005_hum` | moonshine-tiny | watch | no | 0.47 |
 | `005_hum` | moonshine-base | Well, | no | 0.46 |
-| `005_hum` | moonshine-base | my | no | 0.47 |
-| `005_hum` | moonshine-base | watch. | no | 0.47 |
-| `005_hum` | vosk-small | my | no | 0.47 |
-| `005_hum` | vosk-small | watch | no | 0.47 |
 | `005_hum` | parakeet-tdt | Well, | no | 0.46 |
-| `005_hum` | parakeet-tdt | my | no | 0.47 |
-| `005_hum` | parakeet-tdt | watch. | no | 0.47 |
 | `005_hum` | canary-180m | Well, | no | 0.46 |
-| `005_hum` | canary-180m | my | no | 0.47 |
-| `005_hum` | canary-180m | watch. | no | 0.47 |
 | `005_hum` | canary-180m | I | yes | 0.50 |
 | `005_hum` | canary-180m-vad | Well, | no | 0.46 |
-| `005_hum` | canary-180m-vad | my | no | 0.47 |
-| `005_hum` | canary-180m-vad | watch. | no | 0.47 |
 | `005_hum` | conformer-ctc | Well, | no | 0.46 |
-| `005_hum` | conformer-ctc | my | no | 0.47 |
-| `005_hum` | conformer-ctc | watch, | no | 0.47 |
 | `005_hum` | zipformer-stream | well | no | 0.46 |
-| `005_hum` | zipformer-stream | my | no | 0.47 |
-| `005_hum` | zipformer-stream | watch | no | 0.47 |
 | `006_beeps` | vosk-small | seconds | yes | 0.00 |
 | `006_beeps` | parakeet-tdt | seconds | yes | 0.00 |
 | `006_beeps` | canary-180m | seconds. | yes | 0.00 |
@@ -361,40 +351,28 @@ Invented words in a gap that Earwitness let through:
 | `008_fan` | zipformer-stream | yes | yes | 0.00 |
 | `008_fan` | zipformer-stream | not | yes | 0.23 |
 | `008_fan` | zipformer-stream | at | yes | 0.38 |
-| `008_hum` | moonshine-tiny | Not | yes | 0.47 |
 | `008_hum` | moonshine-tiny | all | yes | 0.03 |
 | `008_hum` | moonshine-tiny | well. | yes | 0.03 |
 | `008_hum` | moonshine-base | Not | yes | 0.01 |
 | `008_hum` | moonshine-base | all | yes | 0.03 |
 | `008_hum` | moonshine-base | well. | yes | 0.03 |
-| `008_hum` | vosk-small | not | yes | 0.47 |
 | `008_hum` | vosk-small | all | yes | 0.03 |
 | `008_hum` | vosk-small | well | yes | 0.03 |
-| `008_hum` | parakeet-tdt | Not | yes | 0.47 |
 | `008_hum` | parakeet-tdt | all | yes | 0.03 |
 | `008_hum` | parakeet-tdt | well. | yes | 0.03 |
-| `008_hum` | canary-180m-vad | not | yes | 0.47 |
 | `008_hum` | canary-180m-vad | all | yes | 0.03 |
 | `008_hum` | canary-180m-vad | well. | yes | 0.03 |
 | `008_hum` | conformer-ctc | all | yes | 0.03 |
 | `008_hum` | conformer-ctc | well | yes | 0.03 |
-| `008_hum` | zipformer-stream | not | yes | 0.47 |
 | `008_hum` | zipformer-stream | all | yes | 0.03 |
 | `008_hum` | zipformer-stream | well | yes | 0.03 |
 | `010_hum` | moonshine-tiny | The | yes | 0.01 |
-| `010_hum` | moonshine-tiny | did | no | 0.95 |
 | `010_hum` | moonshine-base | The | yes | 0.01 |
-| `010_hum` | moonshine-base | did | no | 0.95 |
 | `010_hum` | vosk-small | the | yes | 0.01 |
-| `010_hum` | vosk-small | did | no | 0.95 |
 | `010_hum` | parakeet-tdt | The | yes | 0.01 |
-| `010_hum` | parakeet-tdt | did | no | 0.95 |
 | `010_hum` | canary-180m-vad | the | yes | 0.01 |
-| `010_hum` | canary-180m-vad | did | no | 0.95 |
 | `010_hum` | conformer-ctc | The | yes | 0.01 |
-| `010_hum` | conformer-ctc | did | no | 0.95 |
 | `010_hum` | zipformer-stream | the | yes | 0.01 |
-| `010_hum` | zipformer-stream | did | no | 0.95 |
 | `011_hum` | moonshine-tiny | Lord | yes | 0.03 |
 | `011_hum` | moonshine-tiny | look | yes | 0.03 |
 | `011_hum` | moonshine-tiny | down | yes | 0.03 |
@@ -434,8 +412,6 @@ Invented words in a gap that Earwitness let through:
 | `011_hum` | zipformer-stream | down | yes | 0.03 |
 | `011_hum` | zipformer-stream | upon | yes | 0.03 |
 | `011_hum` | zipformer-stream | me | yes | 0.00 |
-| `012_room-loud` | vosk-small | he | no | 0.99 |
-| `012_white-quiet` | vosk-small | he | no | 0.99 |
 | `014_hum` | moonshine-tiny | a | yes | 0.07 |
 | `014_hum` | moonshine-tiny | horrible | yes | 0.00 |
 | `014_hum` | moonshine-tiny | journey. | yes | 0.00 |
@@ -454,16 +430,6 @@ Invented words in a gap that Earwitness let through:
 | `014_hum` | zipformer-stream | a | yes | 0.07 |
 | `014_hum` | zipformer-stream | horrible | yes | 0.00 |
 | `014_hum` | zipformer-stream | journey | yes | 0.00 |
-| `015_fan` | vosk-small | see | no | 1.00 |
-| `015_room-loud` | vosk-small | see | no | 1.00 |
-| `015_white-quiet` | vosk-small | see | no | 1.00 |
-| `017_beeps` | vosk-small | to | no | 1.00 |
-| `017_control` | vosk-small | to | no | 1.00 |
-| `017_fan` | vosk-small | to | no | 1.00 |
-| `017_hum` | vosk-small | to | no | 1.00 |
-| `017_room-loud` | vosk-small | to | no | 1.00 |
-| `017_typing` | vosk-small | to | no | 1.00 |
-| `017_white-quiet` | vosk-small | to | no | 1.00 |
 | `018_white-quiet` | vosk-small | better | yes | 0.01 |
 | `022_hum` | moonshine-base | Of | no | 0.53 |
 | `022_hum` | moonshine-base | bread | no | 0.53 |
@@ -471,27 +437,12 @@ Invented words in a gap that Earwitness let through:
 | `022_hum` | moonshine-base | even | no | 0.53 |
 | `022_hum` | moonshine-base | smelled | no | 0.53 |
 | `022_hum` | moonshine-base | them | no | 0.53 |
-| `022_room-loud` | vosk-small | and | no | 0.98 |
 | `022_room-loud` | vosk-small | huh | yes | 0.00 |
-| `023_fan` | moonshine-tiny | could | no | 1.00 |
-| `023_fan` | moonshine-tiny | from | no | 1.00 |
 | `023_fan` | moonshine-tiny | laugh | yes | 0.01 |
-| `023_fan` | moonshine-base | could | no | 1.00 |
-| `023_fan` | moonshine-base | from | no | 1.00 |
-| `023_fan` | vosk-small | could | no | 1.00 |
-| `023_fan` | vosk-small | from | no | 1.00 |
 | `023_fan` | vosk-small | laugh | yes | 0.01 |
-| `023_fan` | canary-180m-vad | could | no | 1.00 |
-| `023_fan` | canary-180m-vad | from | no | 1.00 |
 | `023_fan` | canary-180m-vad | laugh. | yes | 0.01 |
-| `023_fan` | conformer-ctc | could | no | 1.00 |
-| `023_fan` | conformer-ctc | from | no | 1.00 |
 | `023_fan` | conformer-ctc | laugh | yes | 0.01 |
-| `023_fan` | zipformer-stream | could | no | 1.00 |
-| `023_fan` | zipformer-stream | from | no | 1.00 |
 | `023_fan` | zipformer-stream | laugh | yes | 0.01 |
-| `023_hum` | moonshine-tiny | could | no | 0.99 |
-| `023_hum` | moonshine-tiny | escape | no | 0.99 |
 | `023_hum` | moonshine-tiny | And | yes | 0.04 |
 | `023_hum` | moonshine-tiny | everlasting | yes | 0.00 |
 | `023_hum` | moonshine-tiny | laugh | yes | 0.00 |
@@ -528,19 +479,9 @@ Invented words in a gap that Earwitness let through:
 | `023_hum` | conformer-ctc | rictus. | yes | 0.14 |
 | `023_hum` | conformer-ctc | everlasting | yes | 0.01 |
 | `023_hum` | conformer-ctc | laugh | yes | 0.01 |
-| `023_hum` | zipformer-stream | could | no | 0.99 |
-| `023_hum` | zipformer-stream | escape | no | 0.99 |
 | `023_hum` | zipformer-stream | rictis | yes | 0.01 |
 | `023_hum` | zipformer-stream | everlasting | yes | 0.01 |
 | `023_hum` | zipformer-stream | laugh | yes | 0.01 |
-| `024_hum` | moonshine-tiny | darkness | no | 0.44 |
-| `024_hum` | moonshine-tiny | like | no | 0.44 |
-| `024_hum` | moonshine-base | darkness | no | 0.44 |
-| `024_hum` | moonshine-base | like | no | 0.44 |
-| `024_hum` | vosk-small | darkness | no | 0.44 |
-| `024_hum` | vosk-small | like | no | 0.44 |
-| `024_hum` | conformer-ctc | darkness | no | 0.44 |
-| `024_hum` | conformer-ctc | like | no | 0.44 |
 | `025_hum` | moonshine-tiny | yourself. | yes | 0.00 |
 | `025_hum` | moonshine-base | yourself. | yes | 0.00 |
 | `025_hum` | vosk-small | yourself | yes | 0.00 |
@@ -555,20 +496,9 @@ Invented words in a gap that Earwitness let through:
 | `031_fan` | moonshine-tiny | I've | yes | 0.02 |
 | `031_fan` | vosk-small | i've | yes | 0.02 |
 | `031_fan` | conformer-ctc | I've | yes | 0.02 |
-| `032_room-loud` | vosk-small | i | no | 0.50 |
-| `034_control` | vosk-small | young | no | 1.00 |
-| `034_hum` | vosk-small | young | no | 1.00 |
 | `036_fan` | moonshine-tiny | of | no | 1.00 |
 | `036_fan` | moonshine-tiny | the | no | 1.00 |
 | `036_fan` | moonshine-tiny | world | no | 1.00 |
-| `036_hum` | moonshine-tiny | world | no | 1.00 |
-| `036_hum` | moonshine-tiny | is | no | 1.00 |
-| `036_hum` | moonshine-tiny | succeeded | no | 0.95 |
-| `036_hum` | moonshine-base | succeeded | no | 0.95 |
-| `036_hum` | vosk-small | of | no | 1.00 |
-| `036_hum` | vosk-small | succeeded | no | 0.95 |
-| `036_hum` | conformer-ctc | succeeded | no | 0.95 |
-| `036_room-loud` | vosk-small | of | no | 1.00 |
 
 ## Speed (Mac CPU, 2 threads per model, about ten jobs sharing the machine)
 

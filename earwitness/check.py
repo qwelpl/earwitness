@@ -1,3 +1,4 @@
+import re
 import time
 
 import numpy as np
@@ -57,6 +58,71 @@ def verdict(w):
     if w["support"] < UNCLEAR:
         return "unclear"
     return "heard"
+
+
+FILLERS = {"uh", "um", "umm", "uhm", "er", "erm", "hmm", "mm", "mhm"}
+
+
+def bare(word):
+    return re.sub(r"[^a-z']", "", word.lower())
+
+
+def voiced(w):
+    """A neighbour that is plainly part of someone talking."""
+    return w is not None and w["verdict"] != "unheard" and (w["speech"] or 0) >= 0.5
+
+
+def settle(words):
+    """Second pass over the verdicts, for natural conversation.
+
+    In casual speech the listener misses short, swallowed words ("you", "of",
+    "okay") all the time, so the aligner skips them even though someone is
+    talking. A made-up passage looks different: three or more words, or a word
+    stuck on repeat, or words sitting where nobody is speaking. So one or two
+    unheard words with someone audibly talking on both sides are only kept when
+    there's no voice under them.
+    Fillers are never struck; a made-up "um" can't hurt anyone.
+    """
+    for w in words:
+        if w["verdict"] == "unheard" and bare(w["word"]) in FILLERS:
+            w["verdict"] = "unclear"
+    scored = [i for i, w in enumerate(words) if w["verdict"] != "unscored"]
+    k = 0
+    while k < len(scored):
+        if words[scored[k]]["verdict"] != "unheard":
+            k += 1
+            continue
+        m = k
+        while m < len(scored) and words[scored[m]]["verdict"] == "unheard":
+            m += 1
+        run = [words[i] for i in scored[k:m]]
+        sides = [words[scored[k - 1]] if k > 0 else None, words[scored[m]] if m < len(scored) else None]
+        k = m
+        if len(run) >= 3 or not all(voiced(w) for w in sides):
+            continue
+        speech = [w["speech"] for w in run if w["speech"] is not None]
+        if not speech or sum(speech) / len(speech) < QUIET:
+            continue
+        # part of a loop ("Nothing. Nothing. Nothing.")? keep it
+        i = scored.index(words.index(run[0]))
+        same = bare(run[0]["word"])
+        loop = 1
+        for d in (-1, 1):
+            j = i + d
+            while 0 <= j < len(scored) and bare(words[scored[j]]["word"]) == same and same:
+                loop += 1
+                j += d
+        if loop - 1 + len(run) >= 3 and all(bare(w["word"]) == same for w in run):
+            continue
+        for w in run:
+            w["verdict"] = "unclear"
+
+
+def resettle(text, verdicts, speech):
+    """settle() applied to verdicts saved by an older version, for the evals."""
+    words = [{"word": w, "verdict": v, "speech": sp} for w, v, sp in zip(tokenize(text), verdicts, speech)]
+    settle(words)
+    return [w["verdict"] for w in words]
 
 
 def claims(words):
@@ -155,6 +221,7 @@ def check(audio, transcript=None, model="base.en"):
         if w.get("suggest"):
             w["verdict"] = "unclear"
 
+    settle(words)
     found = claims(words)
     for c in found:
         if c["start"] is not None:

@@ -162,6 +162,49 @@ def run(root, n):
             print(f"{k + 1}/{len(groups)} {item}", flush=True)
 
 
+def rescore(root, shard, of):
+    """Re-check every stored Whisper transcript against the same audio with the
+    current Earwitness, without calling Whisper again. Writes rescored.<shard>.jsonl;
+    `--merge` folds them back into runs.jsonl."""
+    rows = [json.loads(l) for l in (OUT / "runs.jsonl").read_text().splitlines()]
+    rng = random.Random(5)
+    groups = items(root, 120, rng)
+    out = OUT / f"rescored.{shard}.jsonl"
+    done = set()
+    if out.exists():
+        done = {(r["item"], r["version"], r["model"]) for r in map(json.loads, out.read_text().splitlines())}
+    with out.open("a") as f:
+        for k, group in enumerate(groups):
+            if k % of != shard:
+                continue
+            kind = FILLERS[k % len(FILLERS)]
+            item = f"{k:03d}_{kind}"
+            gapped, control, _ = build(group, kind, k)
+            for row in rows:
+                if row["item"] != item or (item, row["version"], row["model"]) in done:
+                    continue
+                x = gapped if row["version"] == "gaps" else control
+                r = check(x, row["whisper"] or "(nothing)")
+                row["flags"] = [w["verdict"] == "unheard" for w in r["words"]]
+                row["struck"] = [w["word"] for w in r["words"] if w["verdict"] == "unheard"]
+                f.write(json.dumps(row) + "\n")
+                f.flush()
+            print(f"{k + 1}/{len(groups)} {item}", flush=True)
+
+
+def merge():
+    new = {}
+    for p in sorted(OUT.glob("rescored.*.jsonl")):
+        for r in map(json.loads, p.read_text().splitlines()):
+            new[(r["item"], r["version"], r["model"])] = r
+    rows = [json.loads(l) for l in (OUT / "runs.jsonl").read_text().splitlines()]
+    missing = [k for k in ((r["item"], r["version"], r["model"]) for r in rows) if k not in new]
+    assert not missing, f"{len(missing)} rows not rescored yet"
+    (OUT / "runs.jsonl").write_text("".join(json.dumps(new[(r["item"], r["version"], r["model"])]) + "\n" for r in rows))
+    for p in OUT.glob("rescored.*.jsonl"):
+        p.unlink()
+
+
 def invented_words(tags):
     """Inserted words, counting a repeated pair as one copy's worth."""
     n = sum(t == "inserted" for t in tags)
@@ -229,7 +272,12 @@ def report():
 
 
 if __name__ == "__main__":
-    if sys.argv[1:2] != ["--report"]:
+    if sys.argv[1:2] == ["--rescore"]:
+        rescore(Path(sys.argv[2]).expanduser(), int(sys.argv[3]), int(sys.argv[4]))
+        sys.exit()
+    if sys.argv[1:2] == ["--merge"]:
+        merge()
+    elif sys.argv[1:2] != ["--report"]:
         run(Path(sys.argv[1]).expanduser(), int(sys.argv[2]) if len(sys.argv) > 2 else 120)
     report()
     print("wrote", OUT / "REPORT.md")

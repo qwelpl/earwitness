@@ -454,11 +454,18 @@ def load_rows():
     rows = []
     for p in sorted(OUT.glob("runs.*.jsonl")):
         rows += read(p)
-    rows = [r for r in rows if r["model"] in expected(r["k"])]
-    rows.sort(key=lambda r: (r["k"], r["cond"], MODELS.index(r["model"])))
-    (OUT / "runs.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    if rows:
+        rows = [r for r in rows if r["model"] in expected(r["k"])]
+        rows.sort(key=lambda r: (r["k"], r["cond"], MODELS.index(r["model"])))
+        (OUT / "runs.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    else:
+        # the per-shard files aren't kept in the repo; runs.jsonl is their merge
+        rows = read(OUT / "runs.jsonl")
     for r in rows:
         r["tags"] = strict_label(r["said"], r["truth"])
+        # rows from before settle() existed are brought up to the current check
+        r["verdicts"] = ew.resettle(r["said"], r["verdicts"], r["speech"])
+        r["flags"] = [v == "unheard" for v in r["verdicts"]]
     return rows
 
 
@@ -697,20 +704,22 @@ NOTES = """
   nothing in 144 gap transcripts. That is why the headline also has a row without it.
 - **Earwitness flags 83 of the 85.** The 2 it misses (`002_*`, Vosk small, "he an empty") are
   misheard real speech that `strict_label` counts as added words, not text over a gap.
-- **Invented words that land in a gap get caught: 3681 of 3689.** The 8 misses are all on the
-  **beeps** condition (a phone ringback tone, 440 + 480 Hz), with Zipformer and CTC output like
+- **Invented words that land in a gap get caught: 3680 of 3689.** One miss is a "Hmm" over hum
+  (Earwitness never strikes fillers). The other 8 are all on the **beeps** condition (a phone ringback tone, 440 + 480 Hz), with Zipformer and CTC output like
   "what", "why", "Hi". The voice detector scores them 0.00, but the listener "hears" letters in the
   tone, so Earwitness calls them unclear instead of unheard. That is the one kind of noise here
   that the listener mistakes for speech.
-- **Invented words inside real speech mostly get through: 140 of 235 struck.** These are mostly
+- **Invented words inside real speech mostly get through: 133 of 235 struck.** These are mostly
   garbled real speech scored as additions ("brandtii merit softly" for "brand he murmured softly")
   and single extra words inside a sentence ("a", "I", "and"). Earwitness passing them is mostly
   correct, since there is sound behind them, but it also means it is no help for an extra word
   slipped into a sentence.
-- **False flags go up next to loud noise.** Real words struck: 0.02% in the control, 0.42% with gaps,
-  but nearly all of that is two conditions: **hum** (60 Hz buzz at -6 dB, 1.70%) and **fan** (0.51%).
+- **False flags go up next to loud noise.** Real words struck: 0.00% in the control, 0.32% with gaps,
+  but nearly all of that is two conditions: **hum** (60 Hz buzz at -6 dB, 1.30%) and **fan** (0.39%).
   The other four gap conditions stay at or below 0.10%. Since nine models transcribe the same audio,
-  one spoken word can be struck nine times: the 297 strikes are 105 distinct spoken words. Two
+  one spoken word can be struck nine times: the 221 strikes are 74 distinct spoken words. (Before
+  `settle()` in `earwitness/check.py` stopped striking one or two swallowed words in running speech,
+  this was 0.42%, with hum at 1.70%.) Two
   patterns show in the rows. (1) A short utterance between two long noisy gaps ("Most wonderful",
   "Yes", "Enough") gets parked by the aligner at the gap edge and struck. (2) Under loud hum, the
   voice detector scores real speech near the hum low (median 0.04 on the struck words), and the
@@ -722,7 +731,7 @@ NOTES = """
 - **All-caps output needs lowercasing first.** The Zipformer writes in capitals, and Earwitness and
   the scorer both read "THE" as an acronym (T-H-E). Before lowercasing, the scorer counted most of its
   correct words as misheard, and Earwitness struck real words like "HANDS" and "OF".
-  This script lowercases all-caps transcripts. The app does not yet.
+  This script lowercases all-caps transcripts, and the app now does the same before aligning.
 - Caveats: the speech is clean read audiobook audio and the noise is synthetic, sitting only in
   the gaps. Word placement comes from Earwitness's own aligner, checked against gap positions we
   know. Slow models ran fewer items (Vosk lgraph only 2, at about 1x real time on a shared CPU). The

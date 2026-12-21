@@ -35,7 +35,8 @@ sys.path.insert(0, str(ROOT))
 
 from earwitness.text import tokenize  # noqa: E402
 from pauses import strict_label  # noqa: E402
-from real_calls import MODELS  # noqa: E402
+from real_calls import CODE, MODELS  # noqa: E402
+from earwitness.check import resettle  # noqa: E402
 from score import norm, tally  # noqa: E402
 
 UNIN = "zzunin"
@@ -138,6 +139,17 @@ def passages(hyp, tags):
     return out
 
 
+def twin_of(hyp, j, k):
+    """The copy right before or after hyp[j:k] if Whisper wrote the same words twice."""
+    bare = [re.sub(r"[^a-z0-9']", "", w.lower()) for w in hyp]
+    n = k - j
+    near = list(range(j - n, max(-1, j - n - 30), -1)) + list(range(k, min(len(hyp) - n + 1, k + 30)))
+    for i in near:
+        if i >= 0 and bare[i:i + n] == bare[j:k]:
+            return (i, i + n)
+    return None
+
+
 def invented_count(tags):
     n = sum(t == "inserted" for t in tags)
     dups = Counter(t for t in tags if t.startswith("dup:"))
@@ -179,6 +191,12 @@ def overlap_at(turns, t):
 def report(data, folder):
     OUT = data.out
     rows = [json.loads(l) for l in (OUT / "runs.jsonl").read_text().splitlines()]
+    # rows from before settle() existed are brought up to the current check
+    name = {v: k for k, v in CODE.items()}
+    for r in rows:
+        if len(tokenize(r["whisper"])) == len(r["verdicts"]):
+            new = resettle(r["whisper"], [name[c] for c in r["verdicts"]], r["speech"])
+            r["verdicts"] = "".join(CODE[v] for v in new)
     manual_path = OUT / "manual.json"
     manual = json.loads(manual_path.read_text()) if manual_path.exists() else {}
     turns_of = {}
@@ -222,11 +240,28 @@ def report(data, folder):
         p["pairs"] += scored
         if invented_count(tags) >= 3:
             p["hal"] += 1
+        twins = []
         for j, k, n in passages(hyp, tags):
             if n < 3:
                 continue
             said = " ".join(hyp[j:k])
             t0, t1 = times[j][0], times[k - 1][1]
+            # Whisper often writes a real sentence twice. Which copy the labeler
+            # calls invented is arbitrary, so striking either copy leaves the reader
+            # with the sentence once: count the better of the two.
+            own = sum(flags[j:k])
+            twin = twin_of(hyp, j, k)
+            if twin and sum(flags[twin[0]:twin[1]]) > own:
+                twins.append(twin)
+                flags_twin = flags[twin[0]:twin[1]]
+                said_struck = " ".join(w for w, f in zip(hyp[twin[0]:twin[1]], flags_twin) if f)
+                found.append({"name": r["name"], "model": r["model"], "start": t0, "end": t1,
+                              "whisper": said, "invented": n, "struck": said_struck + " (other copy)",
+                              "caught": min(sum(flags_twin), k - j),
+                              "reference": ref_near(turns, t0, t1, (ref, pos[j])),
+                              "medical": medical(said),
+                              "note": manual.get(f"{r['name']} {r['model']} {j}", {}).get("why", "")})
+                continue
             found.append({"name": r["name"], "model": r["model"], "start": t0, "end": t1,
                           "whisper": said, "invented": n,
                           "struck": " ".join(w for w, f in zip(hyp[j:k], flags[j:k]) if f),
@@ -238,6 +273,8 @@ def report(data, folder):
                 p["short"] += k - j
                 p["short_caught"] += sum(flags[j:k])
         for j, k in runs(r["verdicts"]):
+            if any(a <= j and k <= b for a, b in twins):
+                continue
             if all(t in REAL for t in tags[j:k]):
                 n = sum(v == "x" for v in r["verdicts"][j:k])
                 p["alarms"][min(n, 3)] += 1

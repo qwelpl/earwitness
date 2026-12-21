@@ -60,3 +60,34 @@ def test_unclear_word_ends_a_claim():
 
 def test_no_claims_when_everything_is_heard():
     assert claims(report("heard", "unclear", "unscored", "heard")) == []
+
+
+def said(text, verdict, speech):
+    return {"word": text, "verdict": verdict, "speech": speech}
+
+
+def test_settle_keeps_a_swallowed_word_in_running_speech():
+    from earwitness.check import settle
+    ws = [said("how", "heard", 1.0), said("you", "unheard", 0.9), said("doing", "heard", 1.0)]
+    settle(ws)
+    assert ws[1]["verdict"] == "unclear"
+
+
+def test_settle_still_strikes_words_over_silence_and_long_runs():
+    from earwitness.check import settle
+    quiet = [said("fine", "heard", 1.0), said("five", "unheard", 0.05), said("ml", "heard", 1.0)]
+    long = [said("ok", "heard", 1.0)] + [said(w, "unheard", 0.9) for w in "five ml a day".split()] + [said("ok", "heard", 1.0)]
+    loop = [said("Nothing.", "heard", 1.0), said("Nothing.", "heard", 1.0), said("Nothing.", "unheard", 0.9),
+            said("right", "heard", 1.0)]
+    for ws in (quiet, long, loop):
+        settle(ws)
+    assert quiet[1]["verdict"] == "unheard"
+    assert all(w["verdict"] == "unheard" for w in long[1:-1])
+    assert loop[2]["verdict"] == "unheard"
+
+
+def test_settle_never_strikes_fillers():
+    from earwitness.check import settle
+    ws = [said("um,", "unheard", 0.0)]
+    settle(ws)
+    assert ws[0]["verdict"] == "unclear"
