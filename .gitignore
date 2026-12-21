@@ -16,3 +16,4 @@ demo/out/
 models
 .env*
 eval/pauses/rescored.*.jsonl
+eval/primock/cache/

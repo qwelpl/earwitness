@@ -13,6 +13,10 @@ WILDCARD = 3.0
 # far more than this to force onto silence or someone else's speech.
 SKIP = 2.5
 SKIP_BASE = 3.0
+# long recordings are cut where at least RUN words in a row (LETTERS letters) are plainly heard;
+# shorter runs let common phrases ("I don't know") match in the wrong place
+RUN = 5
+LETTERS = 16
 
 
 def word_letters(words, vocab):
@@ -184,7 +188,7 @@ def heard_words(lp, vocab, blank):
     return out
 
 
-def anchors(words, lp, vocab, blank, run=3):
+def anchors(words, lp, vocab, blank, run=None):
     """Transcript words the listener plainly heard, in order: (word index, first frame).
 
     Matches the transcript against the listener's greedy reading and keeps runs of
@@ -192,13 +196,14 @@ def anchors(words, lp, vocab, blank, run=3):
     (Whisper writing something else entirely) gets no anchors, so the long
     alignment can't be dragged off course by it."""
     import difflib
+    run = run or RUN
     inv = {v: k for k, v in vocab.items()}
     said = ["".join(inv[c] for c in ls) for ls in word_letters(words, vocab)]
     heard = heard_words(lp, vocab, blank)
     m = difflib.SequenceMatcher(None, said, [h[0] for h in heard], autojunk=False)
     out = []
     for a, b, n in m.get_matching_blocks():
-        if n >= run and sum(len(said[a + k]) for k in range(n)) >= 8:
+        if n >= run and sum(len(said[a + k]) for k in range(n)) >= LETTERS:
             out += [(a + k, heard[b + k][1]) for k in range(n)]
     return out
 
