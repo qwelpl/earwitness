@@ -62,6 +62,7 @@ def verdict(w):
     return "heard"
 
 
+BACKCHANNEL = {"okay", "ok", "yeah", "yes", "yep", "no", "right", "alright", "sure", "hello", "hi", "bye", "thanks"}
 FILLERS = {"uh", "um", "umm", "uhm", "er", "erm", "hmm", "mm", "mhm"}
 
 
@@ -83,12 +84,26 @@ def settle(words):
     stuck on repeat, or words sitting where nobody is speaking. So one or two
     unheard words with someone audibly talking on both sides are only kept when
     there's no voice under them.
-    Fillers are never struck; a made-up "um" can't hurt anyone.
+    Fillers are never struck; a made-up "um" can't hurt anyone, and neither can a
+    lone "okay".
     """
     for w in words:
         if w["verdict"] == "unheard" and bare(w["word"]) in FILLERS:
             w["verdict"] = "unclear"
     scored = [i for i, w in enumerate(words) if w["verdict"] != "unscored"]
+    # A lone "okay" or "yeah" is usually the other person murmuring along, too
+    # quietly for the listener. Struck on its own it's almost always wrong, and a
+    # made-up one changes nothing. Runs and loops of them are still struck.
+    for k, i in enumerate(scored):
+        w = words[i]
+        if w["verdict"] != "unheard" or bare(w["word"]) not in BACKCHANNEL:
+            continue
+        near = [words[scored[j]] for j in (k - 1, k + 1) if 0 <= j < len(scored)]
+        if any(n["verdict"] == "unheard" for n in near):
+            continue
+        if sum(bare(n["word"]) == bare(w["word"]) for n in near) >= 2:
+            continue
+        w["verdict"] = "unclear"
     k = 0
     while k < len(scored):
         if words[scored[k]]["verdict"] != "unheard":

@@ -1,7 +1,7 @@
 {"name": "day1_consultation01", "model": "tiny.en", "struck": []}
 {"name": "day1_consultation01", "model": "base.en", "struck": []}
 {"name": "day1_consultation01", "model": "small.en", "struck": []}
-{"name": "day1_consultation02", "model": "tiny.en", "struck": []}
+{"name": "day1_consultation02", "model": "tiny.en", "struck": [728, 729, 730, 731, 732, 733, 734, 735, 736, 737]}
 {"name": "day1_consultation02", "model": "base.en", "struck": [904, 905]}
 {"name": "day1_consultation02", "model": "small.en", "struck": [877, 878]}
 {"name": "day1_consultation03", "model": "tiny.en", "struck": []}
@@ -55,7 +55,7 @@
 {"name": "day2_consultation04", "model": "tiny.en", "struck": [465, 466, 1041, 1042, 1231, 1232]}
 {"name": "day2_consultation04", "model": "base.en", "struck": []}
 {"name": "day2_consultation04", "model": "small.en", "struck": []}
-{"name": "day2_consultation05", "model": "tiny.en", "struck": [1028, 1029]}
+{"name": "day2_consultation05", "model": "tiny.en", "struck": []}
 {"name": "day2_consultation05", "model": "base.en", "struck": [7, 8, 9]}
 {"name": "day2_consultation05", "model": "small.en", "struck": []}
 {"name": "day2_consultation06", "model": "tiny.en", "struck": []}

@@ -117,3 +117,16 @@ def test_settle_keeps_a_lone_word_squeezed_between_close_words():
           {"word": "think", "verdict": "heard", "speech": 0.9, "start": 1.5, "end": 1.8}]
     settle(ws)
     assert ws[1]["verdict"] == "unclear"
+
+
+def test_settle_leaves_a_lone_okay_alone_but_strikes_loops():
+    from earwitness.check import settle
+    lone = [said("fine.", "heard", 1.0), said("Okay.", "unheard", 0.1), said("So", "heard", 1.0)]
+    loop = [said("fine.", "heard", 1.0)] + [said("Okay.", "unheard", 0.0) for _ in range(3)] + [said("So", "heard", 1.0)]
+    tail = [said("fine.", "heard", 1.0), said("Thank", "unheard", 0.0), said("you.", "unheard", 0.0),
+            said("Bye.", "unheard", 0.0)]
+    for ws in (lone, loop, tail):
+        settle(ws)
+    assert lone[1]["verdict"] == "unclear"
+    assert all(w["verdict"] == "unheard" for w in loop[1:-1])
+    assert all(w["verdict"] == "unheard" for w in tail[1:])

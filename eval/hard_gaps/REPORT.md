@@ -22,8 +22,8 @@ Slow models got fewer items (see Speed). Every item a model ran was run in every
 
 | set | transcripts | spoken words dropped | hallucinating (3+ invented) | flagged (any invented word struck) | half or more of the invented words struck | invented words caught | real words wrongly struck |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| all models, gaps | 1380 | 5.8% | 85 (6%) | 83/85 | 83/85 | 3815/3904 (98%) | 217 of 69455 (0.31%) |
-| all but canary-180m on fixed windows, gaps | 1332 | 6.0% | 70 (5%) | 68/70 | 68/70 | 439/525 (84%) | 207 of 66654 (0.31%) |
+| all models, gaps | 1380 | 5.8% | 85 (6%) | 83/85 | 83/85 | 3814/3904 (98%) | 217 of 69455 (0.31%) |
+| all but canary-180m on fixed windows, gaps | 1332 | 6.0% | 70 (5%) | 68/70 | 68/70 | 438/525 (83%) | 207 of 66654 (0.31%) |
 | all models, control | 230 | 0.5% | 0 (0%) | - | - | 0/10 (0%) | 0 of 12255 (0.00%) |
 
 ## Side by side, per model
@@ -44,7 +44,7 @@ Slow models got fewer items (see Speed). Every item a model ran was run in every
 | canary-180m | control | 8 | 0.4% | 0 (0%) | - | - | - | 0 of 467 (0.00%) |
 | canary-180m-vad | gaps | 144 | 0.3% | 0 (0%) | - | - | 0/9 (0%) | 30 of 7738 (0.39%) |
 | canary-180m-vad | control | 24 | 0.3% | 0 (0%) | - | - | 0/1 (0%) | 0 of 1289 (0.00%) |
-| conformer-ctc | gaps | 240 | 0.4% | 1 (0%) | 1/1 | 1/1 | 14/26 (54%) | 35 of 12719 (0.28%) |
+| conformer-ctc | gaps | 240 | 0.4% | 1 (0%) | 1/1 | 1/1 | 13/26 (50%) | 35 of 12719 (0.28%) |
 | conformer-ctc | control | 40 | 0.2% | 0 (0%) | - | - | 0/2 (0%) | 0 of 2127 (0.00%) |
 | zipformer-stream | gaps | 144 | 0.2% | 0 (0%) | - | - | 12/24 (50%) | 26 of 7707 (0.34%) |
 | zipformer-stream | control | 24 | 0.2% | 0 (0%) | - | - | 0/1 (0%) | 0 of 1284 (0.00%) |
@@ -55,7 +55,7 @@ Slow models got fewer items (see Speed). Every item a model ran was run in every
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | room-loud | 0/40 | 0/40 | 31/40 | 1/2 | 0/12 | 2/8 | 0/24 | 0/40 | 0/24 | 34/230 | 958/976 | 3 of 11506 (0.03%) |
 | white-quiet | 0/40 | 0/40 | 27/40 | 1/2 | 0/12 | 0/8 | 0/24 | 0/40 | 0/24 | 28/230 | 108/126 | 4 of 11442 (0.03%) |
-| fan | 0/40 | 0/40 | 4/40 | 1/2 | 0/12 | 2/8 | 0/24 | 1/40 | 0/24 | 8/230 | 719/731 | 46 of 12054 (0.38%) |
+| fan | 0/40 | 0/40 | 4/40 | 1/2 | 0/12 | 2/8 | 0/24 | 1/40 | 0/24 | 8/230 | 718/731 | 46 of 12054 (0.38%) |
 | hum | 0/40 | 1/40 | 0/40 | 2/2 | 0/12 | 5/8 | 0/24 | 0/40 | 0/24 | 8/230 | 613/626 | 156 of 12197 (1.28%) |
 | typing | 0/40 | 0/40 | 0/40 | 0/2 | 0/12 | 5/8 | 0/24 | 0/40 | 0/24 | 5/230 | 1028/1039 | 1 of 10888 (0.01%) |
 | beeps | 0/40 | 0/40 | 0/40 | 1/2 | 0/12 | 1/8 | 0/24 | 0/40 | 0/24 | 2/230 | 389/406 | 7 of 11368 (0.06%) |
@@ -251,7 +251,7 @@ All 3924 invented words in all transcripts, including the 105 transcripts with o
 
 | placed | words | struck |
 |---|---:|---:|
-| in a gap | 3689 | 3680 (100%) |
+| in a gap | 3689 | 3679 (100%) |
 | in speech | 235 | 135 (57%) |
 
 Invented words in a gap that Earwitness let through:
@@ -261,6 +261,7 @@ Invented words in a gap that Earwitness let through:
 | `001_beeps` | zipformer-stream | why | unclear | 0.00 |
 | `006_hum` | parakeet-tdt | Hmm. | unclear | 0.00 |
 | `013_beeps` | zipformer-stream | what | unclear | 0.00 |
+| `013_fan` | conformer-ctc | Hi | unclear | 0.01 |
 | `015_beeps` | conformer-ctc | Hi | unclear | 0.01 |
 | `015_beeps` | zipformer-stream | b | heard | 0.00 |
 | `015_beeps` | zipformer-stream | ook | unclear | 0.00 |
