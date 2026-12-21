@@ -36,7 +36,9 @@
    "2": 31,
    "1": 166,
    "3": 47
-  }
+  },
+  "events": 11,
+  "events_caught": 8
  },
  "base.en": {
   "consultations": 57,
@@ -74,7 +76,9 @@
    "1": 180,
    "3": 18,
    "2": 35
-  }
+  },
+  "events": 2,
+  "events_caught": 1
  },
  "small.en": {
   "consultations": 21,

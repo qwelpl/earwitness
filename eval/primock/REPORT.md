@@ -44,6 +44,11 @@ Word counts above are dominated by one- and two-word differences against a conve
 | base.en | 3 | 1 | 0 | 2 | 9/19 | 351 (16) | 180 | 35 | 18 | 27 (2.1 of 3+) |
 | small.en | 0 | 0 | 0 | 0 | 0/0 | 159 (3) | 63 | 15 | 11 | 27 (3.3 of 3+) |
 
+Per event (passages of one transcript under 10 s apart taken together):
+
+- **tiny.en**: 8 of 11 events caught
+- **base.en**: 1 of 2 events caught
+
 ### False alarms of 3 or more words
 
 | consultation | model | at | struck stretch | reference around it | both talking |

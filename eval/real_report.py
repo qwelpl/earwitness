@@ -418,6 +418,24 @@ def write(data, per, found, false_flags, review, aside, alarms, total):
         summary[m].update({"passages_caught": caught, "passages_missed": none,
                            "short_insertions": p["short"], "short_caught": p["short_caught"],
                            "false_alarms": {str(k): v for k, v in a.items()}})
+    # One repeat often comes out as two or three passages (the labeler splits it
+    # around the words it matched). Rolled up per event: passages of the same
+    # transcript less than 10 s apart, caught if half their words are struck.
+    md += ["", "Per event (passages of one transcript under 10 s apart taken together):", ""]
+    for m in MODELS:
+        mine = sorted((f for f in found if f["model"] == m), key=lambda f: (f["name"], f["start"]))
+        events = []
+        for f in mine:
+            if events and events[-1][-1]["name"] == f["name"] and f["start"] - events[-1][-1]["end"] < 10:
+                events[-1].append(f)
+            else:
+                events.append([f])
+        if not events:
+            continue
+        got = sum(1 for e in events if 2 * sum(f["caught"] for f in e) >= sum(len(f["whisper"].split()) for f in e))
+        md.append(f"- **{m}**: {got} of {len(events)} events caught")
+        summary[m]["events"] = len(events)
+        summary[m]["events_caught"] = got
     if alarms:
         md += ["", "### False alarms of 3 or more words", "",
                "| consultation | model | at | struck stretch | reference around it | both talking |",
