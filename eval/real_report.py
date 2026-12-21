@@ -337,9 +337,12 @@ def write(data, per, found, false_flags, review, aside, alarms, total):
            "On natural conversation with nothing added, Whisper rarely invents whole passages, and the "
            "ones it does invent are mostly repetition loops (\"Bye. Bye. Bye.\", \"Nothing. Nothing.\") "
            "and stock phrases, not clinical content. Earwitness catches about half of them. The bigger "
-           "problem is false alarms: on this audio it strikes a few percent of words that were really "
-           "said, mostly short words (you, okay, of, the) in fast, continuous speech that the aligner "
-           "skips" + (f"; only {sum(f['overlap'] for f in false_flags)} of {len(false_flags)} of those "
+           "problem was false alarms: the aligner skips short words (you, okay, of, the) in fast, "
+           "continuous speech. `settle()` in `earwitness/check.py` now keeps one or two skipped words "
+           "with someone audibly talking on both sides as *unclear* instead of striking them, and never "
+           "strikes fillers; that cut false alarms about 4x here (it was tuned on day 1 only, and on the "
+           "42 held-out consultations of days 2 to 5 it went from 158 to 52 an hour for tiny.en with the "
+           "same passages caught). What is left still mostly sits in running speech" + (f"; only {sum(f['overlap'] for f in false_flags)} of {len(false_flags)} of those "
            "flags fall where both people are talking, so crosstalk is not the main cause" if data.timed else
            " (this transcript has no timings, so overlap can't be measured here)") + ". That is a "
            "weak result for real conversations and it should be read that way.", ""] + lines + [
@@ -389,7 +392,10 @@ def write(data, per, found, false_flags, review, aside, alarms, total):
            "Word counts above are dominated by one- and two-word differences against a "
            "conversational reference. A reader acts on passages, so: a **hallucinated passage** "
            "is a run of 3+ invented words that survived the rules and a manual check (listed "
-           "below). It is **caught** when Earwitness strikes at least half its words. A **false "
+           "below). It is **caught** when Earwitness strikes at least half its words. When Whisper "
+           "wrote a real sentence twice, which copy the labeler calls invented is arbitrary, so "
+           "striking the other copy counts too (marked *other copy* below; 3 passages) and those "
+           "strikes are not counted as false alarms. A **false "
            "alarm** is a claim (a run of struck words, as the app shows it) lying entirely on "
            "words the reference confirms.", "",
            "| model | hallucinated passages | caught | partly struck | missed | words in passages caught | "
