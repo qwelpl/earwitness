@@ -130,3 +130,14 @@ def test_settle_leaves_a_lone_okay_alone_but_strikes_loops():
     assert lone[1]["verdict"] == "unclear"
     assert all(w["verdict"] == "unheard" for w in loop[1:-1])
     assert all(w["verdict"] == "unheard" for w in tail[1:])
+
+
+def test_doubles_leaves_one_extra_copy_but_not_loops():
+    from earwitness.check import doubles
+    pair = [said("fine.", "heard", 1.0), said("Thank", "heard", 1.0), said("you.", "heard", 1.0),
+            said("Thank", "unheard", 0.9), said("you.", "unheard", 0.9)]
+    loop = [said("Nothing.", "heard", 1.0)] + [said("Nothing.", "unheard", 0.9) for _ in range(2)]
+    for ws in (pair, loop):
+        doubles(ws)
+    assert all(w["verdict"] != "unheard" for w in pair)
+    assert [w["verdict"] for w in loop[1:]] == ["unheard", "unheard"]

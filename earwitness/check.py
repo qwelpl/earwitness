@@ -168,6 +168,27 @@ def repeats(words):
         i += k * L
 
 
+def doubles(words):
+    """One extra copy of a word or two ("Thank you. Thank you.", "I, I") is
+    left alone: people do it all the time, and if Whisper made it up it changes
+    nothing a reader would act on. Three copies or more are still struck."""
+    idx = [i for i, w in enumerate(words) if w["verdict"] != "unscored"]
+    t = [bare(words[i]["word"]) for i in idx]
+    n = len(idx)
+    for L in (2, 1):
+        for i in range(n - 2 * L + 1):
+            if not all(t[i:i + L]) or t[i:i + L] != t[i + L:i + 2 * L]:
+                continue
+            # a third copy on either side makes it a loop
+            if (i - L >= 0 and t[i - L:i] == t[i:i + L]) or t[i + 2 * L:i + 3 * L] == t[i:i + L]:
+                continue
+            pair = [words[idx[j]] for j in range(i, i + 2 * L)]
+            if sum(w["verdict"] == "unheard" for w in pair) <= L:
+                for w in pair:
+                    if w["verdict"] == "unheard":
+                        w["verdict"] = "unclear"
+
+
 def resettle(text, verdicts, speech, starts=None, ends=None):
     """settle() applied to verdicts saved by an older version, for the evals."""
     n = len(verdicts)
@@ -176,6 +197,7 @@ def resettle(text, verdicts, speech, starts=None, ends=None):
              for w, v, sp, a, b in zip(tokenize(text), verdicts, speech, starts, ends)]
     settle(words)
     repeats(words)
+    doubles(words)
     return [w["verdict"] for w in words]
 
 
@@ -277,6 +299,7 @@ def check(audio, transcript=None, model="base.en", second_opinion=None):
 
     settle(words)
     repeats(words)
+    doubles(words)
     if second_opinion is None:
         second_opinion = os.environ.get("EARWITNESS_SECOND_OPINION") == "1" and crosscheck.available()
     if second_opinion:
