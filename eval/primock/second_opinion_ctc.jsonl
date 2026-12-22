@@ -1,0 +1,135 @@
+{"name": "day1_consultation01", "model": "tiny.en", "struck": [1353, 1354], "rescued": []}
+{"name": "day1_consultation01", "model": "base.en", "struck": [1249, 1250], "rescued": []}
+{"name": "day1_consultation01", "model": "small.en", "struck": [1253, 1254], "rescued": []}
+{"name": "day1_consultation02", "model": "tiny.en", "struck": [], "rescued": []}
+{"name": "day1_consultation02", "model": "base.en", "struck": [904, 905], "rescued": []}
+{"name": "day1_consultation02", "model": "small.en", "struck": [877, 878], "rescued": []}
+{"name": "day1_consultation03", "model": "tiny.en", "struck": [917, 918], "rescued": []}
+{"name": "day1_consultation03", "model": "base.en", "struck": [833, 834, 835, 836, 890, 891], "rescued": []}
+{"name": "day1_consultation03", "model": "small.en", "struck": [2, 3, 846, 847, 848, 849, 903, 904], "rescued": []}
+{"name": "day1_consultation04", "model": "tiny.en", "struck": [1456, 1457, 1458, 1459], "rescued": []}
+{"name": "day1_consultation04", "model": "base.en", "struck": [234, 235, 381, 382, 952, 953, 982, 983, 1262, 1263, 1264, 1265, 1558, 1559], "rescued": []}
+{"name": "day1_consultation04", "model": "small.en", "struck": [265, 266, 1609, 1610], "rescued": []}
+{"name": "day1_consultation05", "model": "tiny.en", "struck": [432, 433, 543, 544, 545, 546, 547, 888, 889, 890, 1565, 1566, 1567, 1568, 1569, 1570, 1571, 1572, 1573], "rescued": [112, 601, 602, 603, 613, 614, 615, 616]}
+{"name": "day1_consultation05", "model": "base.en", "struck": [461, 462, 565, 566, 567, 568, 569], "rescued": [117, 622, 623, 624]}
+{"name": "day1_consultation05", "model": "small.en", "struck": [433, 434, 531, 532, 533, 534, 535], "rescued": [112, 586, 587, 588]}
+{"name": "day1_consultation06", "model": "tiny.en", "struck": [], "rescued": [120, 121, 1448]}
+{"name": "day1_consultation06", "model": "base.en", "struck": [654, 655, 656, 657, 1024, 1025, 1762, 1763, 1764, 1765], "rescued": [126, 127, 567, 1123]}
+{"name": "day1_consultation06", "model": "small.en", "struck": [587, 588, 589, 798, 799, 907, 908, 1597, 1598], "rescued": [125, 126, 253, 516, 1307]}
+{"name": "day1_consultation07", "model": "tiny.en", "struck": [], "rescued": [568, 569, 570, 1276, 1466, 1474]}
+{"name": "day1_consultation07", "model": "base.en", "struck": [228, 229], "rescued": [632, 633, 634, 1497, 1524]}
+{"name": "day1_consultation07", "model": "small.en", "struck": [630, 631], "rescued": [585, 586, 587, 1294, 1482]}
+{"name": "day1_consultation08", "model": "tiny.en", "struck": [], "rescued": []}
+{"name": "day1_consultation08", "model": "base.en", "struck": [], "rescued": []}
+{"name": "day1_consultation08", "model": "small.en", "struck": [612, 613, 649, 650], "rescued": []}
+{"name": "day1_consultation09", "model": "tiny.en", "struck": [445, 446, 1445, 1446], "rescued": [4, 6]}
+{"name": "day1_consultation09", "model": "base.en", "struck": [627, 628, 629, 630], "rescued": []}
+{"name": "day1_consultation09", "model": "small.en", "struck": [], "rescued": [4, 6]}
+{"name": "day1_consultation10", "model": "tiny.en", "struck": [1014, 1015], "rescued": [169]}
+{"name": "day1_consultation10", "model": "base.en", "struck": [], "rescued": [175]}
+{"name": "day1_consultation10", "model": "small.en", "struck": [634, 635], "rescued": [522]}
+{"name": "day1_consultation11", "model": "tiny.en", "struck": [], "rescued": [1298]}
+{"name": "day1_consultation11", "model": "base.en", "struck": [], "rescued": [328, 1309]}
+{"name": "day1_consultation11", "model": "small.en", "struck": [], "rescued": [323, 708, 1355, 2009]}
+{"name": "day1_consultation12", "model": "tiny.en", "struck": [], "rescued": [383, 384]}
+{"name": "day1_consultation12", "model": "base.en", "struck": [], "rescued": [376, 377, 799]}
+{"name": "day1_consultation12", "model": "small.en", "struck": [], "rescued": [378, 379]}
+{"name": "day1_consultation13", "model": "tiny.en", "struck": [], "rescued": []}
+{"name": "day1_consultation13", "model": "base.en", "struck": [], "rescued": []}
+{"name": "day1_consultation13", "model": "small.en", "struck": [], "rescued": []}
+{"name": "day1_consultation14", "model": "tiny.en", "struck": [171, 172, 173, 174, 175], "rescued": [1383, 1384]}
+{"name": "day1_consultation14", "model": "base.en", "struck": [], "rescued": []}
+{"name": "day1_consultation14", "model": "small.en", "struck": [1135, 1136], "rescued": []}
+{"name": "day1_consultation15", "model": "tiny.en", "struck": [844, 845, 846, 847, 848, 849], "rescued": []}
+{"name": "day1_consultation15", "model": "base.en", "struck": [810, 811, 812, 813, 814, 815, 1151, 1152], "rescued": []}
+{"name": "day1_consultation15", "model": "small.en", "struck": [852, 853, 854, 855, 856, 857], "rescued": [473, 474, 475]}
+{"name": "day2_consultation01", "model": "tiny.en", "struck": [676, 677], "rescued": [108, 109, 110, 116, 117, 118, 141, 160]}
+{"name": "day2_consultation01", "model": "base.en", "struck": [], "rescued": [111, 112, 113, 119, 120, 121, 144, 163]}
+{"name": "day2_consultation01", "model": "small.en", "struck": [], "rescued": [113, 114, 115, 121, 122, 123, 146, 165]}
+{"name": "day2_consultation02", "model": "tiny.en", "struck": [192, 193], "rescued": [95, 237]}
+{"name": "day2_consultation02", "model": "base.en", "struck": [190, 191, 496, 497], "rescued": [233, 322, 1122]}
+{"name": "day2_consultation02", "model": "small.en", "struck": [], "rescued": [220]}
+{"name": "day2_consultation03", "model": "tiny.en", "struck": [], "rescued": [66, 468, 469, 902]}
+{"name": "day2_consultation03", "model": "base.en", "struck": [], "rescued": [70, 469, 470, 744, 879, 880]}
+{"name": "day2_consultation03", "model": "small.en", "struck": [15, 16, 17, 18], "rescued": [72, 472, 473, 737, 871, 872, 894, 895]}
+{"name": "day2_consultation04", "model": "tiny.en", "struck": [465, 466, 1041, 1042, 1231, 1232], "rescued": [711, 1497, 1498, 1499, 1655, 1656, 1657]}
+{"name": "day2_consultation04", "model": "base.en", "struck": [], "rescued": [705, 1465, 1466, 1467, 1620, 1621, 1622]}
+{"name": "day2_consultation04", "model": "small.en", "struck": [], "rescued": [691, 1476, 1477, 1478, 1633, 1634, 1635]}
+{"name": "day2_consultation05", "model": "tiny.en", "struck": [], "rescued": [204, 253]}
+{"name": "day2_consultation05", "model": "base.en", "struck": [7, 8, 9], "rescued": [36, 159, 191, 207, 1618]}
+{"name": "day2_consultation05", "model": "small.en", "struck": [], "rescued": [157, 176, 192, 202, 235, 411, 1585, 1586, 1587, 1588, 1622]}
+{"name": "day2_consultation06", "model": "tiny.en", "struck": [13, 14], "rescued": [1668]}
+{"name": "day2_consultation06", "model": "base.en", "struck": [10, 11], "rescued": [1684]}
+{"name": "day2_consultation06", "model": "small.en", "struck": [11, 12], "rescued": [1682]}
+{"name": "day2_consultation07", "model": "tiny.en", "struck": [25, 26, 27, 28, 98, 99, 627, 628, 740, 741, 742, 743, 1171, 1172, 1173], "rescued": [707, 708]}
+{"name": "day2_consultation07", "model": "base.en", "struck": [95, 96, 97, 783, 784, 785], "rescued": []}
+{"name": "day2_consultation08", "model": "tiny.en", "struck": [], "rescued": [71, 491]}
+{"name": "day2_consultation08", "model": "base.en", "struck": [], "rescued": [73, 508]}
+{"name": "day2_consultation09", "model": "tiny.en", "struck": [12, 13], "rescued": [263]}
+{"name": "day2_consultation09", "model": "base.en", "struck": [12, 13, 913, 914], "rescued": [258]}
+{"name": "day2_consultation10", "model": "tiny.en", "struck": [1729, 1730], "rescued": []}
+{"name": "day2_consultation10", "model": "base.en", "struck": [], "rescued": []}
+{"name": "day3_consultation01", "model": "tiny.en", "struck": [832, 833, 889, 890, 980, 981, 982, 1140, 1141, 1146, 1147, 1148, 1149, 1154, 1155, 1156, 1157], "rescued": [19, 20, 99]}
+{"name": "day3_consultation01", "model": "base.en", "struck": [], "rescued": [18, 19, 98]}
+{"name": "day3_consultation02", "model": "tiny.en", "struck": [], "rescued": [98, 99, 396, 397, 867]}
+{"name": "day3_consultation02", "model": "base.en", "struck": [], "rescued": [95, 96, 395, 396, 893]}
+{"name": "day3_consultation03", "model": "tiny.en", "struck": [], "rescued": []}
+{"name": "day3_consultation03", "model": "base.en", "struck": [], "rescued": []}
+{"name": "day3_consultation04", "model": "tiny.en", "struck": [293, 294, 295, 639, 640], "rescued": [37]}
+{"name": "day3_consultation04", "model": "base.en", "struck": [], "rescued": []}
+{"name": "day3_consultation05", "model": "tiny.en", "struck": [62, 63, 563, 564], "rescued": [0, 1, 72]}
+{"name": "day3_consultation05", "model": "base.en", "struck": [63, 64], "rescued": [0, 1, 73]}
+{"name": "day3_consultation06", "model": "tiny.en", "struck": [], "rescued": [230]}
+{"name": "day3_consultation06", "model": "base.en", "struck": [], "rescued": [226]}
+{"name": "day3_consultation07", "model": "tiny.en", "struck": [643, 644, 645, 646, 716, 717], "rescued": [319]}
+{"name": "day3_consultation07", "model": "base.en", "struck": [449, 450, 468, 469, 642, 643, 644, 645, 718, 719], "rescued": [319, 726]}
+{"name": "day3_consultation08", "model": "tiny.en", "struck": [], "rescued": []}
+{"name": "day3_consultation08", "model": "base.en", "struck": [], "rescued": []}
+{"name": "day3_consultation09", "model": "tiny.en", "struck": [], "rescued": []}
+{"name": "day3_consultation09", "model": "base.en", "struck": [799, 800], "rescued": []}
+{"name": "day3_consultation10", "model": "tiny.en", "struck": [259, 260, 261, 325, 326, 327, 328, 564, 565, 619, 620, 621, 622], "rescued": []}
+{"name": "day3_consultation10", "model": "base.en", "struck": [273, 274, 275], "rescued": []}
+{"name": "day4_consultation01", "model": "tiny.en", "struck": [1191, 1192, 1193, 1194], "rescued": [170]}
+{"name": "day4_consultation01", "model": "base.en", "struck": [], "rescued": []}
+{"name": "day4_consultation02", "model": "tiny.en", "struck": [], "rescued": [876, 1128]}
+{"name": "day4_consultation02", "model": "base.en", "struck": [], "rescued": [859]}
+{"name": "day4_consultation03", "model": "tiny.en", "struck": [], "rescued": [446, 620]}
+{"name": "day4_consultation03", "model": "base.en", "struck": [], "rescued": [437, 612]}
+{"name": "day4_consultation04", "model": "tiny.en", "struck": [], "rescued": [99]}
+{"name": "day4_consultation04", "model": "base.en", "struck": [], "rescued": [70, 588, 589]}
+{"name": "day4_consultation05", "model": "tiny.en", "struck": [1397, 1398, 1399, 1402, 1403], "rescued": [460, 894, 895, 896]}
+{"name": "day4_consultation05", "model": "base.en", "struck": [946, 947, 1341, 1342, 1343, 1346, 1347], "rescued": [429, 648, 847, 848, 849]}
+{"name": "day4_consultation06", "model": "tiny.en", "struck": [426, 427, 428, 1574, 1575, 1576], "rescued": [743]}
+{"name": "day4_consultation06", "model": "base.en", "struck": [], "rescued": [694]}
+{"name": "day4_consultation07", "model": "tiny.en", "struck": [], "rescued": [1309]}
+{"name": "day4_consultation07", "model": "base.en", "struck": [], "rescued": []}
+{"name": "day4_consultation08", "model": "tiny.en", "struck": [1062, 1063, 1131, 1132, 1486, 1487], "rescued": [350, 1044]}
+{"name": "day4_consultation08", "model": "base.en", "struck": [3, 4], "rescued": [355, 620, 916, 917, 1013]}
+{"name": "day4_consultation09", "model": "tiny.en", "struck": [250, 251, 459, 460, 461], "rescued": [420, 421, 1540]}
+{"name": "day4_consultation09", "model": "base.en", "struck": [26, 27, 1499, 1500], "rescued": [278, 381]}
+{"name": "day4_consultation10", "model": "tiny.en", "struck": [1292, 1293], "rescued": [55, 1380]}
+{"name": "day4_consultation10", "model": "base.en", "struck": [], "rescued": [49, 259, 260, 548, 1353]}
+{"name": "day5_consultation01", "model": "tiny.en", "struck": [], "rescued": [267, 852]}
+{"name": "day5_consultation01", "model": "base.en", "struck": [1172, 1173, 1174, 1175, 1176, 1177, 1178, 1179, 1180, 1181, 1182, 1183], "rescued": [260, 917]}
+{"name": "day5_consultation02", "model": "tiny.en", "struck": [84, 85, 457, 458, 459, 460, 461, 462, 463, 464], "rescued": [62]}
+{"name": "day5_consultation02", "model": "base.en", "struck": [86, 87, 454, 455, 456, 481, 482], "rescued": [63]}
+{"name": "day5_consultation03", "model": "tiny.en", "struck": [], "rescued": [832, 1899]}
+{"name": "day5_consultation03", "model": "base.en", "struck": [], "rescued": [768, 769, 825, 1526, 1906]}
+{"name": "day5_consultation04", "model": "tiny.en", "struck": [28, 29, 30, 31, 32, 321, 322, 323, 324, 325, 522, 523, 938, 939, 1174, 1175, 1182, 1183], "rescued": [918]}
+{"name": "day5_consultation04", "model": "base.en", "struck": [], "rescued": [515, 678, 680, 681]}
+{"name": "day5_consultation05", "model": "tiny.en", "struck": [30, 31, 32, 33, 34, 35, 36, 37], "rescued": [40]}
+{"name": "day5_consultation05", "model": "base.en", "struck": [], "rescued": []}
+{"name": "day5_consultation06", "model": "tiny.en", "struck": [], "rescued": [693, 694, 870, 1231]}
+{"name": "day5_consultation06", "model": "base.en", "struck": [], "rescued": [686, 687, 1223]}
+{"name": "day5_consultation07", "model": "tiny.en", "struck": [33, 34, 163, 164], "rescued": [447]}
+{"name": "day5_consultation07", "model": "base.en", "struck": [], "rescued": [436]}
+{"name": "day5_consultation08", "model": "tiny.en", "struck": [719, 720, 721, 722], "rescued": []}
+{"name": "day5_consultation08", "model": "base.en", "struck": [676, 677, 678, 679, 756, 757, 798, 799, 1220, 1221, 1222, 1223, 1224, 1225, 1226, 1227, 1228], "rescued": [684, 685]}
+{"name": "day5_consultation09", "model": "tiny.en", "struck": [983, 984], "rescued": [211, 529, 1001]}
+{"name": "day5_consultation09", "model": "base.en", "struck": [], "rescued": [209, 399, 516, 944]}
+{"name": "day5_consultation10", "model": "tiny.en", "struck": [], "rescued": [268]}
+{"name": "day5_consultation10", "model": "base.en", "struck": [870, 871, 872, 873, 874, 875, 876, 877, 1005, 1006], "rescued": [262, 1208]}
+{"name": "day5_consultation11", "model": "tiny.en", "struck": [], "rescued": [1799, 1809]}
+{"name": "day5_consultation11", "model": "base.en", "struck": [], "rescued": [603, 1796]}
+{"name": "day5_consultation12", "model": "tiny.en", "struck": [411, 412, 413, 414, 415, 416, 570, 571, 572, 573], "rescued": []}
+{"name": "day5_consultation12", "model": "base.en", "struck": [], "rescued": []}

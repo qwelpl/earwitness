@@ -10,6 +10,7 @@ eval/primock/second_opinion_heard.jsonl; the positions struck go to
 eval/primock/second_opinion.jsonl. Resumable.
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -23,6 +24,8 @@ from earwitness.text import tokenize  # noqa: E402
 from real_calls import CODE, OUT, MODELS  # noqa: E402
 
 NAME = {v: k for k, v in CODE.items()}
+# EARWITNESS_SECOND_TAG names the files when the second recognizer isn't Parakeet
+TAG = os.environ.get("EARWITNESS_SECOND_TAG", "")
 
 
 def words_of(r):
@@ -32,7 +35,8 @@ def words_of(r):
 
 
 def main(folder):
-    cache_path, out_path = OUT / "second_opinion_heard.jsonl", OUT / "second_opinion.jsonl"
+    tag = TAG
+    cache_path, out_path = OUT / f"second_opinion{tag}_heard.jsonl", OUT / f"second_opinion{tag}.jsonl"
     cache = {}
     if cache_path.exists():
         for d in map(json.loads, cache_path.read_text().splitlines()):

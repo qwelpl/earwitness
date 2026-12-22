@@ -25,6 +25,7 @@ assumptions, so on top of it:
 """
 import difflib
 import json
+import os
 import re
 import sys
 from collections import Counter
@@ -196,7 +197,7 @@ def report(data, folder):
     # with --second-opinion, add what eval/crosscheck_calls.py struck
     second, saved = {}, {}
     if SECOND:
-        for d in map(json.loads, (OUT / "second_opinion.jsonl").read_text().splitlines()):
+        for d in map(json.loads, (OUT / f"second_opinion{os.environ.get('EARWITNESS_SECOND_TAG', '')}.jsonl").read_text().splitlines()):
             second[(d["name"], d["model"])] = d["struck"]
             saved[(d["name"], d["model"])] = d.get("rescued", [])
     # rows from before settle() existed are brought up to the current check

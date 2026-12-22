@@ -38,9 +38,13 @@ def recognizer():
     if _rec is None:
         import sherpa_onnx as so
         f = lambda pat: str(sorted(MODEL_DIR.glob(pat))[0])  # noqa: E731
-        _rec = so.OfflineRecognizer.from_transducer(
-            f("encoder*.onnx"), f("decoder*.onnx"), f("joiner*.onnx"), str(MODEL_DIR / "tokens.txt"),
-            num_threads=2, model_type="nemo_transducer")
+        if list(MODEL_DIR.glob("encoder*.onnx")):
+            _rec = so.OfflineRecognizer.from_transducer(
+                f("encoder*.onnx"), f("decoder*.onnx"), f("joiner*.onnx"), str(MODEL_DIR / "tokens.txt"),
+                num_threads=2, model_type="nemo_transducer")
+        else:
+            # a single-file NeMo CTC model (FastConformer), small enough to host
+            _rec = so.OfflineRecognizer.from_nemo_ctc(f("model*.onnx"), str(MODEL_DIR / "tokens.txt"), num_threads=2)
     return _rec
 
 

@@ -20,6 +20,9 @@ ZIP = "https://ndownloader.figshare.com/files/30598530"
 # a fixed spread over the case types, first few of each
 SAMPLE = ["CAR0001", "CAR0002", "CAR0003", "DER0001", "GAS0001", "GAS0002", "GEN0001",
           "MSK0001", "MSK0003", "RES0001", "RES0002", "RES0003"]
+# 36 more, drawn once with random.Random(7).sample from the other 260 interviews
+# (added 2026-12-22, after all tuning; nothing here was looked at before scoring)
+SAMPLE += ["MSK0007", "MSK0010", "MSK0012", "MSK0013", "MSK0015", "MSK0020", "MSK0021", "MSK0022", "MSK0029", "MSK0036", "RES0008", "RES0011", "RES0015", "RES0031", "RES0049", "RES0057", "RES0063", "RES0064", "RES0067", "RES0085", "RES0093", "RES0097", "RES0100", "RES0103", "RES0105", "RES0117", "RES0118", "RES0122", "RES0160", "RES0168", "RES0169", "RES0187", "RES0190", "RES0194", "RES0208", "RES0214"]
 
 
 class Remote(io.RawIOBase):
