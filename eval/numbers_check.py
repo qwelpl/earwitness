@@ -69,7 +69,7 @@ def main():
                     md.append(f"| {data.__name__} | {r['name']} | {r['model']} | {w['word']} {ws[k + 1]['word']} | "
                               f"{w['suggest']} | {around} | {near} |")
                     print(r["name"], r["model"], w["word"], "->", w["suggest"], "|", around, flush=True)
-    md[2:2] = [f"Words right before a dose or time unit: {n_slots}. Numbers questioned: {n_fired}.", ""]
+    md[2:2] = [f"Words right before a dose, time or count unit: {n_slots}. The check only looks before dose units. Numbers questioned: {n_fired}.", ""]
     (ROOT / "eval" / "numbers.md").write_text("\n".join(md) + "\n")
 
 
