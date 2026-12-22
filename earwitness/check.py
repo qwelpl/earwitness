@@ -306,7 +306,7 @@ def check(audio, transcript=None, model="base.en", second_opinion=None):
     repeats(words)
     doubles(words)
     if second_opinion is None:
-        on = os.environ.get("EARWITNESS_SECOND_OPINION", "1" if (crosscheck.BUNDLED / "tokens.txt").exists() else "0")
+        on = os.environ.get("EARWITNESS_SECOND_OPINION", "1" if (crosscheck.BUNDLED / "url.txt").exists() else "0")
         second_opinion = on == "1" and crosscheck.available()
     if second_opinion:
         t = time.time()

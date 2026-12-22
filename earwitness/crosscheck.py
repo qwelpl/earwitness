@@ -22,25 +22,44 @@ from pathlib import Path
 
 from .audio import SR
 
-# a model bundled with the app (the FRONTIER demo ships FastConformer CTC here)
-# wins over the Parakeet download in the cache
+# The FRONTIER demo ships models/second/url.txt naming a small model (NeMo
+# FastConformer CTC, sherpa-onnx's release) that is fetched into /tmp on first
+# use, since it doesn't fit in the function bundle. Otherwise Parakeet from the cache.
 BUNDLED = Path(__file__).resolve().parent.parent / "models" / "second"
+FETCHED = Path("/tmp/earwitness-second")
 MODEL_DIR = Path(os.environ.get(
     "EARWITNESS_PARAKEET",
-    BUNDLED if (BUNDLED / "tokens.txt").exists()
+    FETCHED if (BUNDLED / "url.txt").exists()
     else Path.home() / ".cache" / "earwitness-asr" / "sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8"))
+
+
+def fetch():
+    """Downloads and unpacks the model named in models/second/url.txt."""
+    import tarfile
+    import urllib.request
+    url = (BUNDLED / "url.txt").read_text().strip()
+    FETCHED.mkdir(parents=True, exist_ok=True)
+    with urllib.request.urlopen(url) as r, tarfile.open(fileobj=r, mode="r|bz2") as t:
+        for m in t:
+            name = Path(m.name).name
+            if m.isfile() and name in ("model.int8.onnx", "tokens.txt"):
+                part = FETCHED / (name + ".part")
+                part.write_bytes(t.extractfile(m).read())
+                part.rename(FETCHED / name)
 MATCH = 0.6
 _rec = None
 
 
 def available():
-    return (MODEL_DIR / "tokens.txt").exists()
+    return (MODEL_DIR / "tokens.txt").exists() or (BUNDLED / "url.txt").exists()
 
 
 def recognizer():
     global _rec
     if _rec is None:
         import sherpa_onnx as so
+        if not (MODEL_DIR / "model.int8.onnx").exists() and (BUNDLED / "url.txt").exists():
+            fetch()
         f = lambda pat: str(sorted(MODEL_DIR.glob(pat))[0])  # noqa: E731
         if list(MODEL_DIR.glob("encoder*.onnx")):
             _rec = so.OfflineRecognizer.from_transducer(
