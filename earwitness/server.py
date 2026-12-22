@@ -11,7 +11,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from .audio import SR, load
-from .check import acoustic, check, vad, whisper_transcribe
+from .check import acoustic, check, second_opinion_on, vad, whisper_transcribe
 
 ROOT = Path(__file__).resolve().parent.parent
 SAMPLES = ROOT / "samples"
@@ -36,6 +36,11 @@ lock = threading.Lock()
 @app.get("/api/models")
 def models():
     return MODELS
+
+
+@app.get("/api/info")
+def info():
+    return {"second_opinion": second_opinion_on()}
 
 
 @app.get("/api/samples")

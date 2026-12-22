@@ -19,6 +19,16 @@ async function loadModels() {
   for (const o of [...$("model").options]) if (!have.includes(o.value)) o.remove();
 }
 
+// numbers from eval/primock/HELDOUT.md, Whisper tiny on 42 consultations never used for tuning
+async function loadInfo() {
+  const info = await (await fetch("/api/info")).json();
+  $("howSecond").hidden = !info.second_opinion;
+  const [caught, alarms] = info.second_opinion ? [9, 10] : [7, 16];
+  $("howClinic").textContent =
+    `On 42 real doctor and patient consultations (PriMock57, 6.2 hours) that were never used to tune it, Whisper tiny made up 10 passages. ` +
+    `This demo's settings catch ${caught} of them, with about ${alarms} false alarms per hour of talk.`;
+}
+
 async function loadSamples() {
   const list = await (await fetch("/api/samples")).json();
   const box = $("samples");
@@ -597,3 +607,4 @@ window.addEventListener("resize", () => {
 });
 loadModels();
 loadSamples();
+loadInfo();

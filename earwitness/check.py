@@ -231,6 +231,11 @@ def claims(words):
     return out
 
 
+def second_opinion_on():
+    on = os.environ.get("EARWITNESS_SECOND_OPINION", "1" if (crosscheck.BUNDLED / "url.txt").exists() else "0")
+    return on == "1" and crosscheck.available()
+
+
 def check(audio, transcript=None, model="base.en", second_opinion=None):
     t = time.time()
     x = load(audio) if not isinstance(audio, np.ndarray) else audio
@@ -306,8 +311,7 @@ def check(audio, transcript=None, model="base.en", second_opinion=None):
     repeats(words)
     doubles(words)
     if second_opinion is None:
-        on = os.environ.get("EARWITNESS_SECOND_OPINION", "1" if (crosscheck.BUNDLED / "url.txt").exists() else "0")
-        second_opinion = on == "1" and crosscheck.available()
+        second_opinion = second_opinion_on()
     if second_opinion:
         t = time.time()
         struck = crosscheck.crosscheck(words, x)
