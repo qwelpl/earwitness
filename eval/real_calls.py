@@ -184,7 +184,7 @@ def run(data, folder, only, models):
                 said, segs = transcribe(x, m)
                 t_whisper = time.time() - t
                 t = time.time()
-                r = ew.check(x, said or "(nothing)")
+                r = ew.check(x, said or "(nothing)", segments=segs)
                 t_check = time.time() - t
                 row = {
                     "name": name, "model": m, "seconds": round(len(x) / SR, 1),
