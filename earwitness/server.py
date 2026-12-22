@@ -7,7 +7,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from .audio import SR, load
@@ -136,6 +136,13 @@ def run_check(
             raise HTTPException(422, str(e))
     r["name"] = name
     return r
+
+
+@app.get("/study")
+@app.get("/study/")
+def study():
+    # the hosted demo doesn't serve folder indexes, so send people to the page itself
+    return RedirectResponse("/study/index.html")
 
 
 app.mount("/", StaticFiles(directory=WEB, html=True), name="web")
