@@ -68,7 +68,7 @@ Whisper's real hallucinations on the same set (tiny and base, 97 hallucinated wo
 |---|---:|---:|
 | forced | 24/97 | 0 |
 | no_letters | 52/97 | 0 |
-| full | 45/97 | 0 |
+| full | 44/97 | 0 |
 
 Rerun on 20 Dec 2026 with the current verdict rules (`settle()` and `repeats()` in `earwitness/check.py`). What this says: when hallucinations sit in silence, almost any alignment finds them, and Whisper's own timestamps do too, at about five times the false flags. Standard forced alignment with the same verdict rules does as well as Earwitness here (fewer false flags, slightly fewer catches). When there is no silence, standard forced alignment smears the hallucinated words over real speech and misses four out of five. The skip edges in the alignment graph are what make the difference. The per-letter evidence adds little on top of the voice check in these tests.
 
