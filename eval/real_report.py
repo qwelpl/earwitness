@@ -519,12 +519,17 @@ def write(data, per, found, false_flags, review, aside, alarms, total):
                "measured before `settle()`; rerun `real_calls.py floor` for the current number.)", ""]
         summary["floor"] = {"consultations": len(fl), "words": w, "struck": st}
     summary["false_flags"] = false_flags
-    tail = "-second-opinion" if SECOND else ""
+    tag = os.environ.get("EARWITNESS_SECOND_TAG", "")
+    tail = "-second-opinion" + tag.replace("_", "-") if SECOND else ""
     if SECOND:
+        who = ("NVIDIA's FastConformer CTC (the small model the FRONTIER demo runs)" if tag == "_ctc"
+               else "NVIDIA's Parakeet TDT 0.6B")
         md[0] += " (with the second opinion)"
-        md.insert(2, "Same as REPORT.md, plus the optional second opinion from `earwitness/crosscheck.py`: "
-                     "every whole sentence Whisper wrote twice or more in a row is played to Parakeet, and "
-                     "copies it doesn't hear are struck. Run `eval/crosscheck_calls.py`, then "
-                     "`real_calls.py report --second-opinion`.\n")
+        md.insert(2, "Same as REPORT.md, plus the optional second opinion from `earwitness/crosscheck.py`, "
+                     f"here {who}: every whole sentence Whisper wrote twice or more in a row is played to it, "
+                     "and copies it doesn't hear are struck; around every struck run it listens again, and "
+                     "words it plainly hears in place are unstruck. Run `eval/crosscheck_calls.py`, then "
+                     "`real_calls.py report --second-opinion` (set EARWITNESS_PARAKEET and "
+                     "EARWITNESS_SECOND_TAG=_ctc for the small model).\n")
     (OUT / f"summary{tail}.json").write_text(json.dumps(summary, indent=1))
     (OUT / f"REPORT{tail}.md").write_text("\n".join(md) + "\n")

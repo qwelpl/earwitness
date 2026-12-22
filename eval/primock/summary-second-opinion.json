@@ -4,15 +4,15 @@
   "hours": 8.63,
   "words": 79279,
   "hallucinating_transcripts": 50,
-  "tp": 89,
-  "fn": 414,
-  "fp": 233,
-  "tn": 71077,
-  "sub_flagged": 294,
+  "tp": 92,
+  "fn": 411,
+  "fp": 166,
+  "tn": 71144,
+  "sub_flagged": 271,
   "sub": 7464,
-  "precision": 0.276,
-  "recall": 0.177,
-  "false_flag_rate": 0.003,
+  "precision": 0.357,
+  "recall": 0.183,
+  "false_flag_rate": 0.002,
   "passages": 13,
   "tags": {
    "reordered": 247,
@@ -28,32 +28,32 @@
   },
   "whisper_seconds": 2272,
   "check_seconds": 4237,
-  "passages_caught": 11,
-  "passages_missed": 1,
+  "passages_caught": 12,
+  "passages_missed": 0,
   "short_insertions": 437,
-  "short_caught": 25,
+  "short_caught": 24,
   "false_alarms": {
-   "3": 15,
-   "2": 29,
-   "1": 36
+   "2": 21,
+   "1": 26,
+   "3": 7
   },
   "events": 11,
-  "events_caught": 10
+  "events_caught": 11
  },
  "base.en": {
   "consultations": 57,
   "hours": 8.63,
   "words": 78255,
   "hallucinating_transcripts": 44,
-  "tp": 24,
-  "fn": 328,
-  "fp": 235,
-  "tn": 72638,
-  "sub_flagged": 192,
+  "tp": 22,
+  "fn": 330,
+  "fp": 135,
+  "tn": 72738,
+  "sub_flagged": 174,
   "sub": 5030,
-  "precision": 0.093,
-  "recall": 0.068,
-  "false_flag_rate": 0.003,
+  "precision": 0.14,
+  "recall": 0.062,
+  "false_flag_rate": 0.002,
   "passages": 3,
   "tags": {
    "reordered": 161,
@@ -71,11 +71,11 @@
   "passages_caught": 1,
   "passages_missed": 2,
   "short_insertions": 351,
-  "short_caught": 15,
+  "short_caught": 13,
   "false_alarms": {
-   "2": 44,
-   "3": 15,
-   "1": 39
+   "2": 26,
+   "3": 7,
+   "1": 20
   },
   "events": 2,
   "events_caught": 1
@@ -85,15 +85,15 @@
   "hours": 3.34,
   "words": 31969,
   "hallucinating_transcripts": 17,
-  "tp": 4,
-  "fn": 149,
-  "fp": 93,
-  "tn": 30096,
-  "sub_flagged": 53,
+  "tp": 2,
+  "fn": 151,
+  "fp": 56,
+  "tn": 30133,
+  "sub_flagged": 41,
   "sub": 1626,
-  "precision": 0.041,
-  "recall": 0.026,
-  "false_flag_rate": 0.003,
+  "precision": 0.034,
+  "recall": 0.013,
+  "false_flag_rate": 0.002,
   "passages": 0,
   "tags": {
    "ok": 30058,
@@ -111,84 +111,20 @@
   "passages_caught": 0,
   "passages_missed": 0,
   "short_insertions": 159,
-  "short_caught": 4,
+  "short_caught": 2,
   "false_alarms": {
-   "2": 22,
+   "2": 13,
    "3": 3,
-   "1": 16
+   "1": 8
   }
  },
  "false_alarms_3plus": [
-  {
-   "name": "day1_consultation01",
-   "model": "tiny.en",
-   "start": 454.82,
-   "text": "Thank you. Bye. Bye.",
-   "reference": "P: Uh, yes , yeah, that's that's very clear. Thank you. / D: Great. Well, I wish you all the best. / P: Okay, thank you. Bye. / D: Thank you. Bye bye .",
-   "overlap": true
-  },
-  {
-   "name": "day1_consultation03",
-   "model": "tiny.en",
-   "start": 18.4,
-   "text": "you tell me",
-   "reference": "P: Um on the left side. It's just making me feel so ill. I just feel like I need to vomit. / D: I'm sorry to hear that. Um can you tell me a bit more about the headache? / P: Well you know, I noticed some zig-zag lines in my vision a few minutes before the headache started. / D: ",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation03",
-   "model": "tiny.en",
-   "start": 346.74,
-   "text": "have a little",
-   "reference": "D: OK, alright. / D: That's something you meant to have a little discussion about today as well. Um / D: Uh well my next question was about um your social, your situation at home. You mentioned you work in the fashion industry.",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation03",
-   "model": "base.en",
-   "start": 18.4,
-   "text": "you tell me",
-   "reference": "P: Um on the left side. It's just making me feel so ill. I just feel like I need to vomit. / D: I'm sorry to hear that. Um can you tell me a bit more about the headache? / P: Well you know, I noticed some zig-zag lines in my vision a few minutes before the headache started. / D: ",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation03",
-   "model": "base.en",
-   "start": 346.74,
-   "text": "have a little",
-   "reference": "D: OK, alright. / D: That's something you meant to have a little discussion about today as well. Um / D: Uh well my next question was about um your social, your situation at home. You mentioned you work in the fashion industry.",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation03",
-   "model": "small.en",
-   "start": 18.4,
-   "text": "you tell me",
-   "reference": "P: Um on the left side. It's just making me feel so ill. I just feel like I need to vomit. / D: I'm sorry to hear that. Um can you tell me a bit more about the headache? / P: Well you know, I noticed some zig-zag lines in my vision a few minutes before the headache started. / D: ",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation04",
-   "model": "tiny.en",
-   "start": 611.62,
-   "text": "Thank you. Thank you.",
-   "reference": "D: Great. Have a great day. Good luck with your work. Thank you. Bye bye. Bye bye. / P: Thank you. Thank you. You too. Bye bye.",
-   "overlap": true
-  },
   {
    "name": "day1_consultation04",
    "model": "base.en",
    "start": 582.68,
    "text": "does that make?",
    "reference": "D: Making yourself, pushing fluids and make yourself well-hydrated. Continue with the regular Paracetamol, Ibuprofen. Um and and you should see how things go, really. Um if next week you're still not better, I'd like you to come back and see me. / D: Um is that clear? Does that, does that make, does that make / P: Yeah, yeah, that's that's , it makes sense. Uh, I think I'll take a couple days off, and see how it goes.",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation05",
-   "model": "tiny.en",
-   "start": 329.56,
-   "text": "I've never had",
-   "reference": "D: OK. Um, have you had anything like this before in the past? Any similar symptoms? / P: I've never , I've never had these symptoms before. / D: No, OK. Um",
    "overlap": false
   },
   {
@@ -232,19 +168,11 @@
    "overlap": false
   },
   {
-   "name": "day2_consultation05",
-   "model": "base.en",
-   "start": 597.06,
-   "text": "going to be",
-   "reference": "D: , today in the afternoon, wait uh, one or two hours. Or tomorrow morning just to find out when they got time to slot you in. And, just to make sure they've got you in the system, that they've got in the books, and they're going to be calling you in, OK. / P:  / D: , this isn't, a , an immediate emergency that you need to rush down to A and E. But it's something quite urgent we need to, deal with in a short space of time, OK.",
-   "overlap": false
-  },
-  {
-   "name": "day2_consultation07",
+   "name": "day2_consultation01",
    "model": "tiny.en",
-   "start": 456.5,
-   "text": "Thank you. Bye.",
-   "reference": "P: Yeah, that's, OK. OK, thank you very much. / D: thanks! Bye! / P: Thank you. Bye.",
+   "start": 39.74,
+   "text": "is kind of",
+   "reference": "P: Yeah, so I just feel I can't really hear as well as I used to, like my hearing is kind of deteriorating in some way. / D: Right, OK. How long has this been going on for?",
    "overlap": false
   },
   {
@@ -253,14 +181,6 @@
    "start": 38.56,
    "text": "Yeah. That's 60.",
    "reference": "D: Does that, that would make you roughly about fifty years old, fifty one, fifty one years old. Is that is that correct or? / P: Yeah, yeah around that. Yeah about sixty, yeah. / D: Six, OK, perfect. All right. So, um, nice to see see you this morning. Are you in a private place where you are OK to speak freely? / P: Yep.",
-   "overlap": false
-  },
-  {
-   "name": "day2_consultation07",
-   "model": "base.en",
-   "start": 288.82,
-   "text": "Around 60, yes.",
-   "reference": "D: Right so just under sixty, around sixty. / P: Yes, around sixty, yes. / D: Yeah, OK, alright. Um, do you drink much alcohol?",
    "overlap": false
   },
   {
@@ -280,51 +200,11 @@
    "overlap": false
   },
   {
-   "name": "day3_consultation09",
-   "model": "base.en",
-   "start": 473.72,
-   "text": "Okay all right",
-   "reference": "P: But, vitamin D I take. And then, sometimes I take Melatonin to help me sleep. / D: OK / D: Alright. / D: And any family history you'd like to share? Any significant family history?",
-   "overlap": false
-  },
-  {
    "name": "day3_consultation10",
    "model": "tiny.en",
    "start": 120.82,
    "text": "4 to 5",
    "reference": "P: Uh, four to five. / D: Four to five times, yeah. And is there any? And it's like water? Is it like water or is it just loose?",
-   "overlap": false
-  },
-  {
-   "name": "day3_consultation10",
-   "model": "base.en",
-   "start": 120.82,
-   "text": "Four to five",
-   "reference": "P: Uh, four to five. / D: Four to five times, yeah. And is there any? And it's like water? Is it like water or is it just loose?",
-   "overlap": false
-  },
-  {
-   "name": "day4_consultation05",
-   "model": "tiny.en",
-   "start": 575.48,
-   "text": "That sounds good.",
-   "reference": "P: OK, OK . Yeah, that sounds good, that sounds good. OK. Thank you very much doctor, for your time. Bye bye . / D: Does that sound OK? / D: Thank you .",
-   "overlap": false
-  },
-  {
-   "name": "day4_consultation05",
-   "model": "base.en",
-   "start": 430.22,
-   "text": "I need to",
-   "reference": "P: Uh, walking and talking, uh, yes, yes. Uh, I, I, but uh, but yeah I don't walk very far because uh, I, yeah I need to, I need to go to the toilet now and then. So, I'm spending some time at home . / D: Yep. And when you press on your tummy, does it cause any pain?",
-   "overlap": false
-  },
-  {
-   "name": "day4_consultation05",
-   "model": "base.en",
-   "start": 575.48,
-   "text": "That sounds good.",
-   "reference": "P: OK, OK . Yeah, that sounds good, that sounds good. OK. Thank you very much doctor, for your time. Bye bye . / D: Does that sound OK? / D: Thank you .",
    "overlap": false
   },
   {
@@ -352,22 +232,6 @@
    "overlap": false
   },
   {
-   "name": "day5_consultation08",
-   "model": "tiny.en",
-   "start": 338.16,
-   "text": "Do you live with",
-   "reference": "P: Yeah, . / D: Who do you live with, do you live on your own, or do you live with / P: I live with my partner. / D: OK, and what's your job, day-to-day?",
-   "overlap": true
-  },
-  {
-   "name": "day5_consultation12",
-   "model": "tiny.en",
-   "start": 257.14,
-   "text": "Not that I can",
-   "reference": "P: Not that I can, not that I can think of. / D: OK. So, what we would suggest is, trying a slightly stronger, pain relief.",
-   "overlap": false
-  },
-  {
    "name": "day1_consultation04",
    "model": "small.en",
    "start": 582.68,
@@ -382,6 +246,14 @@
    "text": "I can hear you.",
    "reference": "D: Uh, hello. Can you hear me OK? / P: Yes, I can hear you. / D: OK, great. . I am, yes. Nice to see you here, Oscar. Um, how can I help you this afternoon? / P: Are you the doctor?",
    "overlap": false
+  },
+  {
+   "name": "day2_consultation01",
+   "model": "small.en",
+   "start": 39.74,
+   "text": "is kind of",
+   "reference": "P: Yeah, so I just feel I can't really hear as well as I used to, like my hearing is kind of deteriorating in some way. / D: Right, OK. How long has this been going on for?",
+   "overlap": false
   }
  ],
  "passages": [
@@ -392,8 +264,8 @@
    "end": 200.0,
    "whisper": "are you currently sexually active? Are you currently sexually active?",
    "invented": 5,
-   "struck": "",
-   "caught": 0,
+   "struck": "Are you currently sexually active?",
+   "caught": 5,
    "reference": "D: OK, fine. Um, uh, uh, and Kim, have to ask um, uh all all all patients. This this question is about your cycle, if you don't mind me asking. Um, are you currently um, are you currently sexually active? / P: Yes . / P: Uh, yeah I've, I have had the same partner, I am, we were last sexually active about four days ago. Um, my last STD screen was normal, which was about six months ago.",
    "medical": [],
    "note": "the doctor says \"are you currently\" twice and \"sexually active\" once (reference and wav2vec2 agree); Whisper adds a third full copy of the question"
@@ -509,8 +381,8 @@
    "end": 312.0,
    "whisper": "Nothing. Nothing. Nothing. Nothing. Nothing. Nothing. Nothing. Nothing. Nothing. Yeah. Nothing.",
    "invented": 11,
-   "struck": "Nothing. Nothing. Nothing. Nothing. Nothing. Nothing. Nothing. Nothing.",
-   "caught": 8,
+   "struck": "Nothing. Nothing. Nothing. Nothing. Nothing. Nothing. Nothing.",
+   "caught": 7,
    "reference": "D: OK. Um, that's fine. Any other medication that you're using? / D: Over the counter, anything at all? / D: OK. Right. Any allergies? / P: No. / P: Nothing, yeah, nothing. / D: No allergies at all, righty . Fine so, obviously, you know you just have diarrhea it's about four to five times a day. Um, you're still drinking plenty and you look like you're not dehydrated which is a good sign, OK? Um, when we start worrying about diarrhea is if you're going more than eight times a day.",
    "medical": [],
    "note": "repetition loop: \"Nothing.\" nine extra times; the patient says \"Nothing, yeah, nothing\""
@@ -1037,26 +909,6 @@
   {
    "name": "day1_consultation01",
    "model": "tiny.en",
-   "word": "Thank",
-   "start": 454.82,
-   "support": 1.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": true
-  },
-  {
-   "name": "day1_consultation01",
-   "model": "tiny.en",
-   "word": "you.",
-   "start": 455.02,
-   "support": 0.438,
-   "speech": 0.44,
-   "tag": "ok",
-   "overlap": true
-  },
-  {
-   "name": "day1_consultation01",
-   "model": "tiny.en",
    "word": "Bye.",
    "start": 455.66,
    "support": 0.14,
@@ -1075,66 +927,6 @@
    "overlap": true
   },
   {
-   "name": "day1_consultation01",
-   "model": "base.en",
-   "word": "Thank",
-   "start": 454.82,
-   "support": 1.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": true
-  },
-  {
-   "name": "day1_consultation01",
-   "model": "base.en",
-   "word": "you.",
-   "start": 455.02,
-   "support": 0.438,
-   "speech": 0.44,
-   "tag": "ok",
-   "overlap": true
-  },
-  {
-   "name": "day1_consultation01",
-   "model": "small.en",
-   "word": "Thank",
-   "start": 454.82,
-   "support": 1.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": true
-  },
-  {
-   "name": "day1_consultation01",
-   "model": "small.en",
-   "word": "you.",
-   "start": 455.02,
-   "support": 0.438,
-   "speech": 0.44,
-   "tag": "ok",
-   "overlap": true
-  },
-  {
-   "name": "day1_consultation02",
-   "model": "base.en",
-   "word": "days",
-   "start": 181.32,
-   "support": 1.0,
-   "speech": 1.0,
-   "tag": "reordered",
-   "overlap": true
-  },
-  {
-   "name": "day1_consultation02",
-   "model": "base.en",
-   "word": "ago.",
-   "start": 181.48,
-   "support": 0.159,
-   "speech": 0.99,
-   "tag": "reordered",
-   "overlap": true
-  },
-  {
    "name": "day1_consultation02",
    "model": "base.en",
    "word": "Not",
@@ -1170,36 +962,6 @@
    "word": "anymore.",
    "start": 325.46,
    "support": 1.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation03",
-   "model": "tiny.en",
-   "word": "you",
-   "start": 18.4,
-   "support": 0.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation03",
-   "model": "tiny.en",
-   "word": "tell",
-   "start": 18.4,
-   "support": 0.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation03",
-   "model": "tiny.en",
-   "word": "me",
-   "start": 18.4,
-   "support": 0.0,
    "speech": 1.0,
    "tag": "ok",
    "overlap": false
@@ -1217,168 +979,8 @@
   {
    "name": "day1_consultation03",
    "model": "tiny.en",
-   "word": "Three",
-   "start": 336.38,
-   "support": 1.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation03",
-   "model": "tiny.en",
-   "word": "months.",
-   "start": 336.76,
-   "support": 0.736,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation03",
-   "model": "tiny.en",
-   "word": "have",
-   "start": 346.74,
-   "support": 0.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation03",
-   "model": "tiny.en",
-   "word": "a",
-   "start": 346.74,
-   "support": 0.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation03",
-   "model": "tiny.en",
-   "word": "little",
-   "start": 346.74,
-   "support": 0.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation03",
-   "model": "tiny.en",
    "word": "The,",
    "start": 425.86,
-   "support": 0.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation03",
-   "model": "base.en",
-   "word": "you",
-   "start": 18.4,
-   "support": 0.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation03",
-   "model": "base.en",
-   "word": "tell",
-   "start": 18.4,
-   "support": 0.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation03",
-   "model": "base.en",
-   "word": "me",
-   "start": 18.4,
-   "support": 0.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation03",
-   "model": "base.en",
-   "word": "thyroid",
-   "start": 313.54,
-   "support": 0.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation03",
-   "model": "base.en",
-   "word": "as",
-   "start": 313.9,
-   "support": 1.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation03",
-   "model": "base.en",
-   "word": "well.",
-   "start": 314.0,
-   "support": 1.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation03",
-   "model": "base.en",
-   "word": "Three",
-   "start": 336.38,
-   "support": 1.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation03",
-   "model": "base.en",
-   "word": "months,",
-   "start": 336.76,
-   "support": 0.736,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation03",
-   "model": "base.en",
-   "word": "have",
-   "start": 346.74,
-   "support": 0.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation03",
-   "model": "base.en",
-   "word": "a",
-   "start": 346.74,
-   "support": 0.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation03",
-   "model": "base.en",
-   "word": "little",
-   "start": 346.74,
    "support": 0.0,
    "speech": 1.0,
    "tag": "ok",
@@ -1405,106 +1007,6 @@
    "overlap": false
   },
   {
-   "name": "day1_consultation03",
-   "model": "small.en",
-   "word": "you",
-   "start": 18.4,
-   "support": 0.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation03",
-   "model": "small.en",
-   "word": "tell",
-   "start": 18.4,
-   "support": 0.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation03",
-   "model": "small.en",
-   "word": "me",
-   "start": 18.4,
-   "support": 0.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation03",
-   "model": "small.en",
-   "word": "thyroid",
-   "start": 313.84,
-   "support": 0.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation03",
-   "model": "small.en",
-   "word": "as",
-   "start": 313.9,
-   "support": 1.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation03",
-   "model": "small.en",
-   "word": "well.",
-   "start": 314.0,
-   "support": 1.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation03",
-   "model": "small.en",
-   "word": "Three",
-   "start": 336.38,
-   "support": 1.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation03",
-   "model": "small.en",
-   "word": "months,",
-   "start": 336.76,
-   "support": 0.736,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation04",
-   "model": "tiny.en",
-   "word": "Thank",
-   "start": 611.62,
-   "support": 1.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": true
-  },
-  {
-   "name": "day1_consultation04",
-   "model": "tiny.en",
-   "word": "you.",
-   "start": 611.82,
-   "support": 0.661,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": true
-  },
-  {
    "name": "day1_consultation04",
    "model": "tiny.en",
    "word": "Thank",
@@ -1520,36 +1022,6 @@
    "word": "you.",
    "start": 612.0,
    "support": 0.467,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": true
-  },
-  {
-   "name": "day1_consultation04",
-   "model": "base.en",
-   "word": "That's",
-   "start": 109.4,
-   "support": 0.345,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation04",
-   "model": "base.en",
-   "word": "okay.",
-   "start": 109.64,
-   "support": 0.273,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation04",
-   "model": "base.en",
-   "word": "Night",
-   "start": 175.82,
-   "support": 0.952,
    "speech": 1.0,
    "tag": "ok",
    "overlap": true
@@ -1667,36 +1139,6 @@
   {
    "name": "day1_consultation05",
    "model": "tiny.en",
-   "word": "No",
-   "start": 177.2,
-   "support": 0.696,
-   "speech": 0.87,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation05",
-   "model": "tiny.en",
-   "word": "vomiting.",
-   "start": 177.38,
-   "support": 0.735,
-   "speech": 0.9,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation05",
-   "model": "tiny.en",
-   "word": "No",
-   "start": 214.64,
-   "support": 1.0,
-   "speech": 0.88,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation05",
-   "model": "tiny.en",
    "word": "I've",
    "start": 327.74,
    "support": 0.0,
@@ -1797,16 +1239,6 @@
   {
    "name": "day1_consultation05",
    "model": "base.en",
-   "word": "It's",
-   "start": 79.48,
-   "support": 0.262,
-   "speech": 0.07,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation05",
-   "model": "base.en",
    "word": "constant.",
    "start": 82.22,
    "support": 0.0,
@@ -1851,36 +1283,6 @@
    "start": 82.22,
    "support": 0.0,
    "speech": 0.24,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation05",
-   "model": "base.en",
-   "word": "No",
-   "start": 177.2,
-   "support": 0.696,
-   "speech": 0.87,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation05",
-   "model": "base.en",
-   "word": "vomiting.",
-   "start": 177.38,
-   "support": 0.735,
-   "speech": 0.9,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation05",
-   "model": "base.en",
-   "word": "No",
-   "start": 214.64,
-   "support": 1.0,
-   "speech": 0.88,
    "tag": "ok",
    "overlap": false
   },
@@ -2007,20 +1409,10 @@
   {
    "name": "day1_consultation06",
    "model": "base.en",
-   "word": "Is",
-   "start": 416.76,
-   "support": 0.739,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation06",
-   "model": "base.en",
-   "word": "that",
-   "start": 416.82,
-   "support": 0.583,
-   "speech": 1.0,
+   "word": "I,",
+   "start": 451.24,
+   "support": 0.483,
+   "speech": 0.03,
    "tag": "ok",
    "overlap": false
   },
@@ -2033,6 +1425,16 @@
    "speech": 0.37,
    "tag": "ok",
    "overlap": true
+  },
+  {
+   "name": "day1_consultation07",
+   "model": "tiny.en",
+   "word": "it's",
+   "start": 533.08,
+   "support": 0.0,
+   "speech": 0.37,
+   "tag": "ok",
+   "overlap": false
   },
   {
    "name": "day1_consultation07",
@@ -2057,26 +1459,6 @@
   {
    "name": "day1_consultation07",
    "model": "base.en",
-   "word": "you",
-   "start": 110.6,
-   "support": 0.0,
-   "speech": 0.24,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation07",
-   "model": "base.en",
-   "word": "know,",
-   "start": 110.6,
-   "support": 0.0,
-   "speech": 0.24,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation07",
-   "model": "base.en",
    "word": "I,",
    "start": 158.42,
    "support": 0.062,
@@ -2095,26 +1477,6 @@
    "overlap": false
   },
   {
-   "name": "day1_consultation07",
-   "model": "base.en",
-   "word": "it's,",
-   "start": 230.04,
-   "support": 0.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": true
-  },
-  {
-   "name": "day1_consultation07",
-   "model": "base.en",
-   "word": "it's",
-   "start": 230.04,
-   "support": 0.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": true
-  },
-  {
    "name": "day1_consultation08",
    "model": "tiny.en",
    "word": "I've",
@@ -2133,26 +1495,6 @@
    "speech": 0.26,
    "tag": "ok",
    "overlap": true
-  },
-  {
-   "name": "day1_consultation09",
-   "model": "tiny.en",
-   "word": "No",
-   "start": 168.0,
-   "support": 1.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation09",
-   "model": "tiny.en",
-   "word": "fever.",
-   "start": 168.12,
-   "support": 0.767,
-   "speech": 0.92,
-   "tag": "ok",
-   "overlap": false
   },
   {
    "name": "day1_consultation09",
@@ -2171,26 +1513,6 @@
    "start": 246.16,
    "support": 0.186,
    "speech": 0.93,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation10",
-   "model": "tiny.en",
-   "word": "of",
-   "start": 198.42,
-   "support": 0.0,
-   "speech": 0.05,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation10",
-   "model": "tiny.en",
-   "word": "hard",
-   "start": 199.06,
-   "support": 0.463,
-   "speech": 0.02,
    "tag": "ok",
    "overlap": false
   },
@@ -2223,26 +1545,6 @@
    "speech": 0.98,
    "tag": "ok",
    "overlap": true
-  },
-  {
-   "name": "day1_consultation10",
-   "model": "tiny.en",
-   "word": "Yeah.",
-   "start": 379.16,
-   "support": 0.936,
-   "speech": 0.5,
-   "tag": "ok",
-   "overlap": true
-  },
-  {
-   "name": "day1_consultation10",
-   "model": "base.en",
-   "word": "It",
-   "start": 41.02,
-   "support": 0.231,
-   "speech": 0.01,
-   "tag": "ok",
-   "overlap": false
   },
   {
    "name": "day1_consultation10",
@@ -2305,46 +1607,6 @@
    "overlap": true
   },
   {
-   "name": "day1_consultation11",
-   "model": "base.en",
-   "word": "your",
-   "start": 128.62,
-   "support": 0.0,
-   "speech": 0.18,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation11",
-   "model": "base.en",
-   "word": "stools?",
-   "start": 128.62,
-   "support": 0.0,
-   "speech": 0.18,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation12",
-   "model": "tiny.en",
-   "word": "the",
-   "start": 412.56,
-   "support": 0.0,
-   "speech": 0.36,
-   "tag": "reordered",
-   "overlap": true
-  },
-  {
-   "name": "day1_consultation12",
-   "model": "base.en",
-   "word": "the",
-   "start": 412.56,
-   "support": 0.0,
-   "speech": 0.36,
-   "tag": "reordered",
-   "overlap": true
-  },
-  {
    "name": "day1_consultation13",
    "model": "base.en",
    "word": "Oh,",
@@ -2391,6 +1653,26 @@
    "start": 418.52,
    "support": 0.007,
    "speech": 0.0,
+   "tag": "ok",
+   "overlap": true
+  },
+  {
+   "name": "day1_consultation14",
+   "model": "tiny.en",
+   "word": "I",
+   "start": 481.58,
+   "support": 0.238,
+   "speech": 0.02,
+   "tag": "ok",
+   "overlap": true
+  },
+  {
+   "name": "day1_consultation14",
+   "model": "tiny.en",
+   "word": "should",
+   "start": 481.6,
+   "support": 0.0,
+   "speech": 0.41,
    "tag": "ok",
    "overlap": true
   },
@@ -2455,46 +1737,6 @@
    "overlap": true
   },
   {
-   "name": "day1_consultation14",
-   "model": "base.en",
-   "word": "Excellent.",
-   "start": 344.9,
-   "support": 0.0,
-   "speech": 0.98,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation14",
-   "model": "base.en",
-   "word": "Not",
-   "start": 406.32,
-   "support": 0.296,
-   "speech": 0.14,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation15",
-   "model": "tiny.en",
-   "word": "a",
-   "start": 358.76,
-   "support": 1.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation15",
-   "model": "tiny.en",
-   "word": "week.",
-   "start": 358.82,
-   "support": 1.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
    "name": "day1_consultation15",
    "model": "tiny.en",
    "word": "All",
@@ -2517,26 +1759,6 @@
   {
    "name": "day1_consultation15",
    "model": "base.en",
-   "word": "a",
-   "start": 358.76,
-   "support": 1.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation15",
-   "model": "base.en",
-   "word": "week.",
-   "start": 358.82,
-   "support": 1.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation15",
-   "model": "base.en",
    "word": "good.",
    "start": 455.28,
    "support": 0.0,
@@ -2545,22 +1767,32 @@
    "overlap": false
   },
   {
-   "name": "day1_consultation15",
-   "model": "base.en",
-   "word": "Thank",
-   "start": 488.56,
-   "support": 0.901,
-   "speech": 0.99,
+   "name": "day2_consultation01",
+   "model": "tiny.en",
+   "word": "is",
+   "start": 39.74,
+   "support": 0.0,
+   "speech": 0.38,
    "tag": "ok",
    "overlap": false
   },
   {
-   "name": "day1_consultation15",
-   "model": "base.en",
-   "word": "you",
-   "start": 488.72,
-   "support": 0.368,
-   "speech": 0.99,
+   "name": "day2_consultation01",
+   "model": "tiny.en",
+   "word": "kind",
+   "start": 39.74,
+   "support": 0.0,
+   "speech": 0.38,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "day2_consultation01",
+   "model": "tiny.en",
+   "word": "of",
+   "start": 39.74,
+   "support": 0.0,
+   "speech": 0.38,
    "tag": "ok",
    "overlap": false
   },
@@ -2627,26 +1859,6 @@
   {
    "name": "day2_consultation02",
    "model": "tiny.en",
-   "word": "Left",
-   "start": 75.42,
-   "support": 1.0,
-   "speech": 0.98,
-   "tag": "ok",
-   "overlap": true
-  },
-  {
-   "name": "day2_consultation02",
-   "model": "tiny.en",
-   "word": "elbow.",
-   "start": 75.62,
-   "support": 0.0,
-   "speech": 0.95,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day2_consultation02",
-   "model": "tiny.en",
    "word": "Okay.",
    "start": 354.32,
    "support": 0.0,
@@ -2677,40 +1889,20 @@
   {
    "name": "day2_consultation02",
    "model": "base.en",
-   "word": "I",
-   "start": 65.88,
-   "support": 0.231,
-   "speech": 0.35,
-   "tag": "ok",
-   "overlap": true
-  },
-  {
-   "name": "day2_consultation02",
-   "model": "base.en",
-   "word": "Left",
-   "start": 75.42,
-   "support": 1.0,
-   "speech": 0.98,
-   "tag": "ok",
-   "overlap": true
-  },
-  {
-   "name": "day2_consultation02",
-   "model": "base.en",
-   "word": "elbow.",
-   "start": 75.62,
-   "support": 0.0,
-   "speech": 0.95,
+   "word": "Good",
+   "start": 3.36,
+   "support": 0.14,
+   "speech": 0.04,
    "tag": "ok",
    "overlap": false
   },
   {
    "name": "day2_consultation02",
    "model": "base.en",
-   "word": "a",
-   "start": 92.2,
-   "support": 0.23,
-   "speech": 0.2,
+   "word": "morning.",
+   "start": 3.5,
+   "support": 0.439,
+   "speech": 0.55,
    "tag": "ok",
    "overlap": false
   },
@@ -2781,16 +1973,6 @@
    "start": 18.3,
    "support": 0.0,
    "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day2_consultation04",
-   "model": "tiny.en",
-   "word": "SLE.",
-   "start": 192.28,
-   "support": 0.0,
-   "speech": 0.98,
    "tag": "ok",
    "overlap": false
   },
@@ -2945,96 +2127,6 @@
    "overlap": false
   },
   {
-   "name": "day2_consultation05",
-   "model": "base.en",
-   "word": "my",
-   "start": 70.06,
-   "support": 0.14,
-   "speech": 0.21,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day2_consultation05",
-   "model": "base.en",
-   "word": "Now",
-   "start": 333.56,
-   "support": 0.106,
-   "speech": 0.45,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day2_consultation05",
-   "model": "base.en",
-   "word": "going",
-   "start": 597.06,
-   "support": 0.0,
-   "speech": 0.88,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day2_consultation05",
-   "model": "base.en",
-   "word": "to",
-   "start": 597.06,
-   "support": 0.0,
-   "speech": 0.88,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day2_consultation05",
-   "model": "base.en",
-   "word": "be",
-   "start": 597.06,
-   "support": 0.0,
-   "speech": 0.88,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day2_consultation06",
-   "model": "tiny.en",
-   "word": "Good",
-   "start": 6.04,
-   "support": 0.207,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": true
-  },
-  {
-   "name": "day2_consultation06",
-   "model": "tiny.en",
-   "word": "morning.",
-   "start": 6.22,
-   "support": 0.24,
-   "speech": 0.72,
-   "tag": "ok",
-   "overlap": true
-  },
-  {
-   "name": "day2_consultation06",
-   "model": "base.en",
-   "word": "Good",
-   "start": 5.26,
-   "support": 1.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day2_consultation06",
-   "model": "base.en",
-   "word": "morning.",
-   "start": 5.4,
-   "support": 1.0,
-   "speech": 0.74,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
    "name": "day2_consultation06",
    "model": "base.en",
    "word": "of",
@@ -3097,16 +2189,6 @@
   {
    "name": "day2_consultation07",
    "model": "tiny.en",
-   "word": "60.",
-   "start": 288.24,
-   "support": 0.866,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day2_consultation07",
-   "model": "tiny.en",
    "word": "Around",
    "start": 288.82,
    "support": 1.0,
@@ -3121,36 +2203,6 @@
    "start": 289.18,
    "support": 1.0,
    "speech": 0.97,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day2_consultation07",
-   "model": "tiny.en",
-   "word": "Thank",
-   "start": 456.5,
-   "support": 0.657,
-   "speech": 0.99,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day2_consultation07",
-   "model": "tiny.en",
-   "word": "you.",
-   "start": 456.68,
-   "support": 0.008,
-   "speech": 0.99,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day2_consultation07",
-   "model": "tiny.en",
-   "word": "Bye.",
-   "start": 456.84,
-   "support": 0.427,
-   "speech": 0.46,
    "tag": "ok",
    "overlap": false
   },
@@ -3217,36 +2269,6 @@
   {
    "name": "day2_consultation07",
    "model": "base.en",
-   "word": "Around",
-   "start": 288.82,
-   "support": 1.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day2_consultation07",
-   "model": "base.en",
-   "word": "60,",
-   "start": 289.18,
-   "support": 1.0,
-   "speech": 0.97,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day2_consultation07",
-   "model": "base.en",
-   "word": "yes.",
-   "start": 289.56,
-   "support": 1.0,
-   "speech": 0.97,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day2_consultation07",
-   "model": "base.en",
    "word": "you.",
    "start": 446.54,
    "support": 0.111,
@@ -3267,41 +2289,11 @@
   {
    "name": "day2_consultation08",
    "model": "base.en",
-   "word": "was",
-   "start": 318.38,
-   "support": 0.162,
-   "speech": 0.49,
-   "tag": "ok",
-   "overlap": true
-  },
-  {
-   "name": "day2_consultation08",
-   "model": "base.en",
    "word": "happens?",
    "start": 416.14,
    "support": 0.0,
    "speech": 0.19,
    "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day2_consultation09",
-   "model": "tiny.en",
-   "word": "Good",
-   "start": 6.94,
-   "support": 0.277,
-   "speech": 0.67,
-   "tag": "reordered",
-   "overlap": true
-  },
-  {
-   "name": "day2_consultation09",
-   "model": "tiny.en",
-   "word": "afternoon.",
-   "start": 7.48,
-   "support": 0.0,
-   "speech": 0.37,
-   "tag": "reordered",
    "overlap": false
   },
   {
@@ -3316,71 +2308,11 @@
   },
   {
    "name": "day2_consultation09",
-   "model": "tiny.en",
-   "word": "All",
-   "start": 361.86,
-   "support": 0.379,
-   "speech": 0.17,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day2_consultation09",
-   "model": "base.en",
-   "word": "Good",
-   "start": 6.94,
-   "support": 0.277,
-   "speech": 0.67,
-   "tag": "reordered",
-   "overlap": true
-  },
-  {
-   "name": "day2_consultation09",
-   "model": "base.en",
-   "word": "afternoon.",
-   "start": 7.48,
-   "support": 0.0,
-   "speech": 0.37,
-   "tag": "reordered",
-   "overlap": false
-  },
-  {
-   "name": "day2_consultation09",
    "model": "base.en",
    "word": "Do",
    "start": 333.24,
    "support": 0.0,
    "speech": 0.2,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day2_consultation09",
-   "model": "base.en",
-   "word": "All",
-   "start": 361.86,
-   "support": 0.379,
-   "speech": 0.17,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day2_consultation10",
-   "model": "tiny.en",
-   "word": "All",
-   "start": 336.98,
-   "support": 0.0,
-   "speech": 0.25,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day2_consultation10",
-   "model": "tiny.en",
-   "word": "right.",
-   "start": 336.98,
-   "support": 0.0,
-   "speech": 0.25,
    "tag": "ok",
    "overlap": false
   },
@@ -3391,26 +2323,6 @@
    "start": 577.34,
    "support": 0.339,
    "speech": 0.87,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day2_consultation10",
-   "model": "base.en",
-   "word": "All",
-   "start": 336.96,
-   "support": 0.0,
-   "speech": 0.26,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day2_consultation10",
-   "model": "base.en",
-   "word": "right.",
-   "start": 336.96,
-   "support": 0.0,
-   "speech": 0.26,
    "tag": "ok",
    "overlap": false
   },
@@ -3431,16 +2343,6 @@
    "start": 578.12,
    "support": 0.32,
    "speech": 0.31,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day3_consultation01",
-   "model": "tiny.en",
-   "word": "Maria.",
-   "start": 8.6,
-   "support": 0.0,
-   "speech": 0.04,
    "tag": "ok",
    "overlap": false
   },
@@ -3527,16 +2429,6 @@
   {
    "name": "day3_consultation01",
    "model": "base.en",
-   "word": "Maria.",
-   "start": 8.6,
-   "support": 0.0,
-   "speech": 0.04,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day3_consultation01",
-   "model": "base.en",
    "word": "It's,",
    "start": 174.68,
    "support": 0.0,
@@ -3546,23 +2438,43 @@
   },
   {
    "name": "day3_consultation02",
-   "model": "base.en",
-   "word": "Yeah.",
-   "start": 231.54,
-   "support": 0.0,
-   "speech": 0.28,
+   "model": "tiny.en",
+   "word": "of",
+   "start": 47.22,
+   "support": 0.089,
+   "speech": 0.01,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "day3_consultation02",
+   "model": "tiny.en",
+   "word": "a",
+   "start": 47.5,
+   "support": 0.144,
+   "speech": 0.05,
    "tag": "ok",
    "overlap": false
   },
   {
    "name": "day3_consultation02",
    "model": "base.en",
-   "word": "Okay.",
-   "start": 232.06,
-   "support": 0.34,
-   "speech": 0.18,
+   "word": "of",
+   "start": 47.22,
+   "support": 0.089,
+   "speech": 0.01,
    "tag": "ok",
-   "overlap": true
+   "overlap": false
+  },
+  {
+   "name": "day3_consultation02",
+   "model": "base.en",
+   "word": "a",
+   "start": 47.5,
+   "support": 0.144,
+   "speech": 0.05,
+   "tag": "ok",
+   "overlap": false
   },
   {
    "name": "day3_consultation03",
@@ -3583,46 +2495,6 @@
    "speech": 1.0,
    "tag": "ok",
    "overlap": true
-  },
-  {
-   "name": "day3_consultation03",
-   "model": "tiny.en",
-   "word": "okay",
-   "start": 343.14,
-   "support": 0.0,
-   "speech": 0.48,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day3_consultation03",
-   "model": "tiny.en",
-   "word": "okay",
-   "start": 343.6,
-   "support": 0.39,
-   "speech": 0.27,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day3_consultation03",
-   "model": "base.en",
-   "word": "Okay.",
-   "start": 343.62,
-   "support": 0.0,
-   "speech": 0.28,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day3_consultation03",
-   "model": "base.en",
-   "word": "Okay.",
-   "start": 344.18,
-   "support": 0.249,
-   "speech": 0.27,
-   "tag": "ok",
-   "overlap": false
   },
   {
    "name": "day3_consultation04",
@@ -3696,16 +2568,6 @@
   },
   {
    "name": "day3_consultation05",
-   "model": "tiny.en",
-   "word": "it",
-   "start": 210.68,
-   "support": 0.0,
-   "speech": 0.78,
-   "tag": "ok",
-   "overlap": true
-  },
-  {
-   "name": "day3_consultation05",
    "model": "base.en",
    "word": "Data",
    "start": 30.44,
@@ -3725,92 +2587,12 @@
    "overlap": true
   },
   {
-   "name": "day3_consultation06",
-   "model": "base.en",
-   "word": "emergency",
-   "start": 176.9,
-   "support": 0.0,
-   "speech": 0.56,
-   "tag": "ok",
-   "overlap": true
-  },
-  {
-   "name": "day3_consultation06",
-   "model": "base.en",
-   "word": "room.",
-   "start": 176.9,
-   "support": 0.0,
-   "speech": 0.56,
-   "tag": "ok",
-   "overlap": true
-  },
-  {
    "name": "day3_consultation07",
    "model": "tiny.en",
    "word": "I",
    "start": 12.56,
    "support": 0.0,
    "speech": 0.18,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day3_consultation07",
-   "model": "tiny.en",
-   "word": "mother",
-   "start": 300.96,
-   "support": 1.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day3_consultation07",
-   "model": "tiny.en",
-   "word": "has",
-   "start": 301.32,
-   "support": 1.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day3_consultation07",
-   "model": "tiny.en",
-   "word": "migraine.",
-   "start": 301.66,
-   "support": 0.671,
-   "speech": 0.96,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day3_consultation07",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 334.82,
-   "support": 0.643,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day3_consultation07",
-   "model": "tiny.en",
-   "word": "Yeah.",
-   "start": 335.18,
-   "support": 0.35,
-   "speech": 0.86,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day3_consultation07",
-   "model": "tiny.en",
-   "word": "a",
-   "start": 337.64,
-   "support": 0.214,
-   "speech": 0.39,
    "tag": "ok",
    "overlap": false
   },
@@ -3837,82 +2619,12 @@
   {
    "name": "day3_consultation07",
    "model": "base.en",
-   "word": "I",
-   "start": 207.1,
-   "support": 1.0,
-   "speech": 0.41,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day3_consultation07",
-   "model": "base.en",
-   "word": "tried.",
-   "start": 207.22,
-   "support": 0.818,
-   "speech": 0.97,
-   "tag": "ok",
-   "overlap": true
-  },
-  {
-   "name": "day3_consultation07",
-   "model": "base.en",
    "word": "The",
    "start": 215.2,
    "support": 0.1,
    "speech": 0.73,
    "tag": "reordered",
    "overlap": true
-  },
-  {
-   "name": "day3_consultation07",
-   "model": "base.en",
-   "word": "mother",
-   "start": 300.96,
-   "support": 1.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day3_consultation07",
-   "model": "base.en",
-   "word": "has",
-   "start": 301.32,
-   "support": 1.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day3_consultation07",
-   "model": "base.en",
-   "word": "migraine",
-   "start": 301.66,
-   "support": 0.671,
-   "speech": 0.96,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day3_consultation07",
-   "model": "base.en",
-   "word": "Okay,",
-   "start": 334.82,
-   "support": 0.643,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day3_consultation07",
-   "model": "base.en",
-   "word": "yeah,",
-   "start": 335.18,
-   "support": 0.35,
-   "speech": 0.86,
-   "tag": "ok",
-   "overlap": false
   },
   {
    "name": "day3_consultation07",
@@ -3955,42 +2667,22 @@
    "overlap": true
   },
   {
-   "name": "day3_consultation09",
+   "name": "day3_consultation08",
    "model": "base.en",
-   "word": "Okay",
-   "start": 473.72,
-   "support": 0.228,
-   "speech": 0.32,
+   "word": "John",
+   "start": 35.5,
+   "support": 0.791,
+   "speech": 0.98,
    "tag": "ok",
    "overlap": false
   },
   {
-   "name": "day3_consultation09",
+   "name": "day3_consultation08",
    "model": "base.en",
-   "word": "all",
-   "start": 475.68,
-   "support": 0.074,
-   "speech": 0.21,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day3_consultation09",
-   "model": "base.en",
-   "word": "right",
-   "start": 475.82,
-   "support": 0.227,
-   "speech": 0.34,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day3_consultation10",
-   "model": "tiny.en",
-   "word": "So",
-   "start": 46.12,
-   "support": 0.0,
-   "speech": 0.41,
+   "word": "Jones",
+   "start": 35.68,
+   "support": 0.572,
+   "speech": 0.84,
    "tag": "ok",
    "overlap": false
   },
@@ -4065,66 +2757,6 @@
    "overlap": false
   },
   {
-   "name": "day3_consultation10",
-   "model": "base.en",
-   "word": "So",
-   "start": 46.12,
-   "support": 0.0,
-   "speech": 0.41,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day3_consultation10",
-   "model": "base.en",
-   "word": "Four",
-   "start": 120.82,
-   "support": 0.751,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day3_consultation10",
-   "model": "base.en",
-   "word": "to",
-   "start": 121.04,
-   "support": 0.505,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day3_consultation10",
-   "model": "base.en",
-   "word": "five",
-   "start": 121.2,
-   "support": 1.0,
-   "speech": 0.99,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day3_consultation10",
-   "model": "base.en",
-   "word": "Bye",
-   "start": 558.96,
-   "support": 0.0,
-   "speech": 0.35,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day3_consultation10",
-   "model": "base.en",
-   "word": "bye.",
-   "start": 559.32,
-   "support": 0.054,
-   "speech": 0.18,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
    "name": "day4_consultation01",
    "model": "tiny.en",
    "word": "Yeah.",
@@ -4176,31 +2808,31 @@
   },
   {
    "name": "day4_consultation04",
-   "model": "tiny.en",
-   "word": "you",
-   "start": 164.36,
+   "model": "base.en",
+   "word": "turned",
+   "start": 276.0,
    "support": 0.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day4_consultation04",
-   "model": "tiny.en",
-   "word": "four",
-   "start": 165.08,
-   "support": 0.0,
-   "speech": 0.96,
+   "speech": 0.36,
    "tag": "ok",
    "overlap": false
   },
   {
    "name": "day4_consultation04",
    "model": "base.en",
-   "word": "you",
-   "start": 164.36,
-   "support": 0.0,
-   "speech": 1.0,
+   "word": "off.",
+   "start": 276.28,
+   "support": 0.359,
+   "speech": 0.02,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "day4_consultation05",
+   "model": "tiny.en",
+   "word": "I",
+   "start": 206.4,
+   "support": 0.389,
+   "speech": 0.12,
    "tag": "ok",
    "overlap": false
   },
@@ -4236,41 +2868,11 @@
   },
   {
    "name": "day4_consultation05",
-   "model": "tiny.en",
-   "word": "That",
-   "start": 575.48,
-   "support": 0.666,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day4_consultation05",
-   "model": "tiny.en",
-   "word": "sounds",
-   "start": 575.62,
-   "support": 0.927,
-   "speech": 0.98,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day4_consultation05",
-   "model": "tiny.en",
-   "word": "good.",
-   "start": 575.88,
-   "support": 0.079,
-   "speech": 0.4,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day4_consultation05",
    "model": "base.en",
-   "word": "fruit.",
-   "start": 298.7,
-   "support": 0.359,
-   "speech": 0.14,
+   "word": "I",
+   "start": 206.4,
+   "support": 0.389,
+   "speech": 0.12,
    "tag": "ok",
    "overlap": false
   },
@@ -4295,66 +2897,6 @@
    "overlap": false
   },
   {
-   "name": "day4_consultation05",
-   "model": "base.en",
-   "word": "I",
-   "start": 430.22,
-   "support": 0.027,
-   "speech": 0.99,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day4_consultation05",
-   "model": "base.en",
-   "word": "need",
-   "start": 430.24,
-   "support": 0.423,
-   "speech": 0.99,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day4_consultation05",
-   "model": "base.en",
-   "word": "to",
-   "start": 430.62,
-   "support": 0.24,
-   "speech": 0.99,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day4_consultation05",
-   "model": "base.en",
-   "word": "That",
-   "start": 575.48,
-   "support": 0.666,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day4_consultation05",
-   "model": "base.en",
-   "word": "sounds",
-   "start": 575.62,
-   "support": 0.927,
-   "speech": 0.98,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day4_consultation05",
-   "model": "base.en",
-   "word": "good.",
-   "start": 575.88,
-   "support": 0.079,
-   "speech": 0.4,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
    "name": "day4_consultation06",
    "model": "tiny.en",
    "word": "it's",
@@ -4363,26 +2905,6 @@
    "speech": 0.64,
    "tag": "ok",
    "overlap": true
-  },
-  {
-   "name": "day4_consultation06",
-   "model": "tiny.en",
-   "word": "sound",
-   "start": 540.44,
-   "support": 0.376,
-   "speech": 0.21,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day4_consultation06",
-   "model": "tiny.en",
-   "word": "good.",
-   "start": 540.64,
-   "support": 0.0,
-   "speech": 0.23,
-   "tag": "ok",
-   "overlap": false
   },
   {
    "name": "day4_consultation06",
@@ -4447,6 +2969,26 @@
   {
    "name": "day4_consultation07",
    "model": "tiny.en",
+   "word": "No.",
+   "start": 259.52,
+   "support": 0.967,
+   "speech": 0.93,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "day4_consultation07",
+   "model": "tiny.en",
+   "word": "No.",
+   "start": 260.16,
+   "support": 0.348,
+   "speech": 0.99,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "day4_consultation07",
+   "model": "tiny.en",
    "word": "No",
    "start": 274.4,
    "support": 0.0,
@@ -4457,40 +2999,10 @@
   {
    "name": "day4_consultation07",
    "model": "tiny.en",
-   "word": "that.",
-   "start": 396.16,
-   "support": 0.402,
-   "speech": 0.07,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day4_consultation07",
-   "model": "tiny.en",
-   "word": "Good",
-   "start": 622.38,
-   "support": 0.0,
-   "speech": 0.21,
-   "tag": "ok",
-   "overlap": true
-  },
-  {
-   "name": "day4_consultation07",
-   "model": "tiny.en",
-   "word": "day.",
-   "start": 622.38,
-   "support": 0.0,
-   "speech": 0.21,
-   "tag": "ok",
-   "overlap": true
-  },
-  {
-   "name": "day4_consultation07",
-   "model": "base.en",
-   "word": "that.",
-   "start": 396.16,
-   "support": 0.402,
-   "speech": 0.07,
+   "word": "you.",
+   "start": 490.74,
+   "support": 0.233,
+   "speech": 0.23,
    "tag": "ok",
    "overlap": false
   },
@@ -4503,26 +3015,6 @@
    "speech": 0.04,
    "tag": "ok",
    "overlap": true
-  },
-  {
-   "name": "day4_consultation08",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 93.86,
-   "support": 0.0,
-   "speech": 0.21,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day4_consultation08",
-   "model": "tiny.en",
-   "word": "I'm",
-   "start": 93.86,
-   "support": 0.0,
-   "speech": 0.21,
-   "tag": "ok",
-   "overlap": false
   },
   {
    "name": "day4_consultation08",
@@ -4615,26 +3107,6 @@
    "overlap": false
   },
   {
-   "name": "day4_consultation08",
-   "model": "base.en",
-   "word": "makes",
-   "start": 679.12,
-   "support": 0.0,
-   "speech": 0.68,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day4_consultation08",
-   "model": "base.en",
-   "word": "sense.",
-   "start": 679.12,
-   "support": 0.0,
-   "speech": 0.68,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
    "name": "day4_consultation09",
    "model": "tiny.en",
    "word": "Yeah.",
@@ -4651,6 +3123,26 @@
    "start": 176.1,
    "support": 0.0,
    "speech": 0.93,
+   "tag": "ok",
+   "overlap": true
+  },
+  {
+   "name": "day4_consultation09",
+   "model": "tiny.en",
+   "word": "All",
+   "start": 177.46,
+   "support": 0.185,
+   "speech": 0.71,
+   "tag": "ok",
+   "overlap": true
+  },
+  {
+   "name": "day4_consultation09",
+   "model": "tiny.en",
+   "word": "right.",
+   "start": 177.58,
+   "support": 0.0,
+   "speech": 0.53,
    "tag": "ok",
    "overlap": true
   },
@@ -4686,26 +3178,6 @@
   },
   {
    "name": "day4_consultation09",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 274.12,
-   "support": 0.0,
-   "speech": 0.07,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day4_consultation09",
-   "model": "tiny.en",
-   "word": "And",
-   "start": 276.96,
-   "support": 0.116,
-   "speech": 0.34,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day4_consultation09",
    "model": "base.en",
    "word": "Hi",
    "start": 13.32,
@@ -4727,56 +3199,6 @@
   {
    "name": "day4_consultation09",
    "model": "base.en",
-   "word": "Okay.",
-   "start": 274.12,
-   "support": 0.0,
-   "speech": 0.07,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day4_consultation09",
-   "model": "base.en",
-   "word": "And",
-   "start": 276.96,
-   "support": 0.116,
-   "speech": 0.34,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day4_consultation09",
-   "model": "base.en",
-   "word": "at",
-   "start": 341.06,
-   "support": 0.074,
-   "speech": 0.23,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day4_consultation09",
-   "model": "base.en",
-   "word": "the",
-   "start": 341.18,
-   "support": 0.253,
-   "speech": 0.03,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day4_consultation09",
-   "model": "base.en",
-   "word": "moment.",
-   "start": 341.28,
-   "support": 0.0,
-   "speech": 0.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day4_consultation09",
-   "model": "base.en",
    "word": "Sure.",
    "start": 356.68,
    "support": 0.189,
@@ -4791,16 +3213,6 @@
    "start": 359.46,
    "support": 0.0,
    "speech": 0.14,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day4_consultation10",
-   "model": "tiny.en",
-   "word": "that?",
-   "start": 160.04,
-   "support": 0.0,
-   "speech": 0.18,
    "tag": "ok",
    "overlap": false
   },
@@ -4967,16 +3379,6 @@
   {
    "name": "day4_consultation10",
    "model": "base.en",
-   "word": "that?",
-   "start": 160.04,
-   "support": 0.0,
-   "speech": 0.18,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day4_consultation10",
-   "model": "base.en",
    "word": "careful.",
    "start": 292.56,
    "support": 0.0,
@@ -5036,6 +3438,16 @@
   },
   {
    "name": "day5_consultation01",
+   "model": "tiny.en",
+   "word": "last",
+   "start": 315.7,
+   "support": 0.387,
+   "speech": 0.3,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "day5_consultation01",
    "model": "base.en",
    "word": "like",
    "start": 213.78,
@@ -5081,26 +3493,6 @@
    "start": 451.26,
    "support": 0.0,
    "speech": 0.82,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day5_consultation02",
-   "model": "tiny.en",
-   "word": "Six",
-   "start": 42.62,
-   "support": 1.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day5_consultation02",
-   "model": "tiny.en",
-   "word": "days.",
-   "start": 42.9,
-   "support": 1.0,
-   "speech": 0.99,
    "tag": "ok",
    "overlap": false
   },
@@ -5185,142 +3577,12 @@
    "overlap": false
   },
   {
-   "name": "day5_consultation03",
-   "model": "tiny.en",
-   "word": "the",
-   "start": 614.74,
-   "support": 0.0,
-   "speech": 0.61,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day5_consultation03",
-   "model": "tiny.en",
-   "word": "before",
-   "start": 667.68,
-   "support": 0.0,
-   "speech": 0.4,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day5_consultation03",
-   "model": "tiny.en",
-   "word": "but",
-   "start": 667.72,
-   "support": 0.229,
-   "speech": 0.31,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day5_consultation03",
-   "model": "tiny.en",
-   "word": "yeah.",
-   "start": 668.16,
-   "support": 0.125,
-   "speech": 0.28,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day5_consultation03",
-   "model": "tiny.en",
-   "word": "I",
-   "start": 668.64,
-   "support": 0.038,
-   "speech": 0.1,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day5_consultation03",
-   "model": "base.en",
-   "word": "the",
-   "start": 614.74,
-   "support": 0.0,
-   "speech": 0.61,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day5_consultation03",
-   "model": "base.en",
-   "word": "before,",
-   "start": 667.68,
-   "support": 0.0,
-   "speech": 0.4,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day5_consultation03",
-   "model": "base.en",
-   "word": "but",
-   "start": 667.72,
-   "support": 0.229,
-   "speech": 0.31,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day5_consultation03",
-   "model": "base.en",
-   "word": "yeah.",
-   "start": 668.16,
-   "support": 0.137,
-   "speech": 0.26,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day5_consultation03",
-   "model": "base.en",
-   "word": "Okay.",
-   "start": 668.7,
-   "support": 0.0,
-   "speech": 0.24,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day5_consultation03",
-   "model": "base.en",
-   "word": "I",
-   "start": 668.7,
-   "support": 0.0,
-   "speech": 0.24,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
    "name": "day5_consultation04",
    "model": "tiny.en",
    "word": "Okay.",
    "start": 10.7,
    "support": 0.0,
    "speech": 0.17,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day5_consultation04",
-   "model": "tiny.en",
-   "word": "four",
-   "start": 145.44,
-   "support": 0.026,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day5_consultation04",
-   "model": "tiny.en",
-   "word": "ago.",
-   "start": 145.84,
-   "support": 0.626,
-   "speech": 1.0,
    "tag": "ok",
    "overlap": false
   },
@@ -5377,11 +3639,11 @@
   {
    "name": "day5_consultation04",
    "model": "tiny.en",
-   "word": "worse.",
-   "start": 331.54,
-   "support": 0.0,
-   "speech": 0.23,
-   "tag": "ok",
+   "word": "I",
+   "start": 431.5,
+   "support": 1.0,
+   "speech": 0.05,
+   "tag": "reordered",
    "overlap": false
   },
   {
@@ -5457,16 +3719,6 @@
   {
    "name": "day5_consultation04",
    "model": "base.en",
-   "word": "worse.",
-   "start": 332.22,
-   "support": 0.0,
-   "speech": 0.2,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day5_consultation04",
-   "model": "base.en",
    "word": "Yeah,",
    "start": 339.64,
    "support": 0.0,
@@ -5493,16 +3745,6 @@
    "speech": 0.43,
    "tag": "ok",
    "overlap": false
-  },
-  {
-   "name": "day5_consultation05",
-   "model": "base.en",
-   "word": "a",
-   "start": 32.64,
-   "support": 0.259,
-   "speech": 0.22,
-   "tag": "ok",
-   "overlap": true
   },
   {
    "name": "day5_consultation06",
@@ -5577,16 +3819,6 @@
   {
    "name": "day5_consultation07",
    "model": "tiny.en",
-   "word": "of",
-   "start": 10.14,
-   "support": 0.082,
-   "speech": 0.2,
-   "tag": "ok",
-   "overlap": true
-  },
-  {
-   "name": "day5_consultation07",
-   "model": "tiny.en",
    "word": "Chest",
    "start": 72.26,
    "support": 1.0,
@@ -5596,61 +3828,21 @@
   },
   {
    "name": "day5_consultation07",
-   "model": "base.en",
-   "word": "of",
-   "start": 10.14,
-   "support": 0.082,
-   "speech": 0.2,
+   "model": "tiny.en",
+   "word": "really.",
+   "start": 191.36,
+   "support": 0.0,
+   "speech": 0.31,
    "tag": "ok",
-   "overlap": true
+   "overlap": false
   },
   {
    "name": "day5_consultation07",
    "model": "base.en",
-   "word": "Cool.",
-   "start": 465.84,
+   "word": "really.",
+   "start": 191.36,
    "support": 0.0,
-   "speech": 0.25,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day5_consultation08",
-   "model": "tiny.en",
-   "word": "Do",
-   "start": 338.16,
-   "support": 0.239,
-   "speech": 0.89,
-   "tag": "ok",
-   "overlap": true
-  },
-  {
-   "name": "day5_consultation08",
-   "model": "tiny.en",
-   "word": "you",
-   "start": 338.58,
-   "support": 0.508,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": true
-  },
-  {
-   "name": "day5_consultation08",
-   "model": "tiny.en",
-   "word": "live",
-   "start": 340.38,
-   "support": 1.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day5_consultation08",
-   "model": "tiny.en",
-   "word": "with",
-   "start": 340.58,
-   "support": 1.0,
-   "speech": 1.0,
+   "speech": 0.31,
    "tag": "ok",
    "overlap": false
   },
@@ -5685,54 +3877,14 @@
    "overlap": true
   },
   {
-   "name": "day5_consultation08",
-   "model": "base.en",
-   "word": "Just",
-   "start": 369.42,
-   "support": 1.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day5_consultation08",
-   "model": "base.en",
-   "word": "walk",
-   "start": 369.72,
-   "support": 0.908,
-   "speech": 0.87,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
    "name": "day5_consultation09",
    "model": "tiny.en",
-   "word": "you",
-   "start": 29.52,
+   "word": "like",
+   "start": 95.54,
    "support": 0.0,
-   "speech": 1.0,
+   "speech": 0.99,
    "tag": "ok",
    "overlap": false
-  },
-  {
-   "name": "day5_consultation09",
-   "model": "tiny.en",
-   "word": "hips,",
-   "start": 368.8,
-   "support": 0.236,
-   "speech": 0.24,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day5_consultation09",
-   "model": "base.en",
-   "word": "Can",
-   "start": 28.68,
-   "support": 0.0,
-   "speech": 0.46,
-   "tag": "ok",
-   "overlap": true
   },
   {
    "name": "day5_consultation09",
@@ -5776,16 +3928,6 @@
   },
   {
    "name": "day5_consultation10",
-   "model": "tiny.en",
-   "word": "everything.",
-   "start": 508.22,
-   "support": 0.0,
-   "speech": 0.14,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day5_consultation10",
    "model": "base.en",
    "word": "Yeah.",
    "start": 575.66,
@@ -5811,66 +3953,6 @@
    "start": 192.18,
    "support": 0.224,
    "speech": 0.51,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day5_consultation12",
-   "model": "tiny.en",
-   "word": "Not",
-   "start": 257.14,
-   "support": 0.431,
-   "speech": 0.55,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day5_consultation12",
-   "model": "tiny.en",
-   "word": "that",
-   "start": 257.46,
-   "support": 0.932,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day5_consultation12",
-   "model": "tiny.en",
-   "word": "I",
-   "start": 257.64,
-   "support": 1.0,
-   "speech": 0.97,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day5_consultation12",
-   "model": "tiny.en",
-   "word": "can",
-   "start": 257.74,
-   "support": 1.0,
-   "speech": 0.9,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation04",
-   "model": "small.en",
-   "word": "That's",
-   "start": 109.4,
-   "support": 0.345,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation04",
-   "model": "small.en",
-   "word": "okay.",
-   "start": 109.64,
-   "support": 0.273,
-   "speech": 1.0,
    "tag": "ok",
    "overlap": false
   },
@@ -5927,46 +4009,6 @@
   {
    "name": "day1_consultation05",
    "model": "small.en",
-   "word": "It's",
-   "start": 79.48,
-   "support": 0.262,
-   "speech": 0.07,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation05",
-   "model": "small.en",
-   "word": "No",
-   "start": 177.2,
-   "support": 0.696,
-   "speech": 0.87,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation05",
-   "model": "small.en",
-   "word": "vomiting.",
-   "start": 177.38,
-   "support": 0.735,
-   "speech": 0.9,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation05",
-   "model": "small.en",
-   "word": "No",
-   "start": 214.64,
-   "support": 1.0,
-   "speech": 0.88,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation05",
-   "model": "small.en",
    "word": "I'm",
    "start": 220.56,
    "support": 0.0,
@@ -6017,60 +4059,10 @@
   {
    "name": "day1_consultation06",
    "model": "small.en",
-   "word": "or?",
-   "start": 259.84,
-   "support": 0.086,
-   "speech": 0.01,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation06",
-   "model": "small.en",
    "word": "Is",
    "start": 317.44,
    "support": 0.0,
    "speech": 0.09,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation06",
-   "model": "small.en",
-   "word": "Early",
-   "start": 360.86,
-   "support": 0.485,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": true
-  },
-  {
-   "name": "day1_consultation06",
-   "model": "small.en",
-   "word": "60s,",
-   "start": 361.14,
-   "support": 1.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation06",
-   "model": "small.en",
-   "word": "Is",
-   "start": 416.76,
-   "support": 0.739,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation06",
-   "model": "small.en",
-   "word": "that",
-   "start": 416.82,
-   "support": 0.583,
-   "speech": 1.0,
    "tag": "ok",
    "overlap": false
   },
@@ -6107,42 +4099,12 @@
   {
    "name": "day1_consultation07",
    "model": "small.en",
-   "word": "mean,",
-   "start": 302.52,
-   "support": 0.0,
-   "speech": 0.66,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation07",
-   "model": "small.en",
    "word": "the",
    "start": 527.62,
    "support": 0.0,
    "speech": 0.39,
    "tag": "ok",
    "overlap": true
-  },
-  {
-   "name": "day1_consultation07",
-   "model": "small.en",
-   "word": "which",
-   "start": 794.74,
-   "support": 0.0,
-   "speech": 0.99,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation07",
-   "model": "small.en",
-   "word": "you",
-   "start": 794.74,
-   "support": 0.0,
-   "speech": 0.99,
-   "tag": "reordered",
-   "overlap": false
   },
   {
    "name": "day1_consultation08",
@@ -6195,66 +4157,6 @@
    "overlap": false
   },
   {
-   "name": "day1_consultation10",
-   "model": "small.en",
-   "word": "It",
-   "start": 41.02,
-   "support": 0.231,
-   "speech": 0.01,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation10",
-   "model": "small.en",
-   "word": "Is",
-   "start": 249.02,
-   "support": 1.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation10",
-   "model": "small.en",
-   "word": "it",
-   "start": 249.1,
-   "support": 0.171,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation11",
-   "model": "small.en",
-   "word": "your",
-   "start": 128.62,
-   "support": 0.0,
-   "speech": 0.18,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation11",
-   "model": "small.en",
-   "word": "stools?",
-   "start": 128.62,
-   "support": 0.0,
-   "speech": 0.18,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation12",
-   "model": "small.en",
-   "word": "the",
-   "start": 412.56,
-   "support": 0.0,
-   "speech": 0.36,
-   "tag": "reordered",
-   "overlap": true
-  },
-  {
    "name": "day1_consultation13",
    "model": "small.en",
    "word": "Oh",
@@ -6267,60 +4169,10 @@
   {
    "name": "day1_consultation14",
    "model": "small.en",
-   "word": "okay,",
-   "start": 171.06,
-   "support": 0.196,
-   "speech": 0.81,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation14",
-   "model": "small.en",
-   "word": "okay,",
-   "start": 171.6,
-   "support": 0.192,
-   "speech": 0.98,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation14",
-   "model": "small.en",
    "word": "Not",
    "start": 406.32,
    "support": 0.296,
    "speech": 0.14,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation15",
-   "model": "small.en",
-   "word": "I",
-   "start": 310.58,
-   "support": 0.009,
-   "speech": 0.0,
-   "tag": "ok",
-   "overlap": true
-  },
-  {
-   "name": "day1_consultation15",
-   "model": "small.en",
-   "word": "a",
-   "start": 358.76,
-   "support": 1.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day1_consultation15",
-   "model": "small.en",
-   "word": "week.",
-   "start": 358.82,
-   "support": 1.0,
-   "speech": 1.0,
    "tag": "ok",
    "overlap": false
   },
@@ -6341,6 +4193,36 @@
    "start": 487.54,
    "support": 0.0,
    "speech": 0.22,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "day2_consultation01",
+   "model": "small.en",
+   "word": "is",
+   "start": 39.74,
+   "support": 0.0,
+   "speech": 0.38,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "day2_consultation01",
+   "model": "small.en",
+   "word": "kind",
+   "start": 39.74,
+   "support": 0.0,
+   "speech": 0.38,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "day2_consultation01",
+   "model": "small.en",
+   "word": "of",
+   "start": 39.74,
+   "support": 0.0,
+   "speech": 0.38,
    "tag": "ok",
    "overlap": false
   },
@@ -6387,41 +4269,21 @@
   {
    "name": "day2_consultation02",
    "model": "small.en",
-   "word": "a",
-   "start": 92.2,
-   "support": 0.23,
-   "speech": 0.2,
+   "word": "Good",
+   "start": 3.36,
+   "support": 0.14,
+   "speech": 0.04,
    "tag": "ok",
    "overlap": false
   },
   {
-   "name": "day2_consultation03",
+   "name": "day2_consultation02",
    "model": "small.en",
-   "word": "Nice",
-   "start": 7.1,
-   "support": 0.0,
-   "speech": 1.0,
-   "tag": "reordered",
-   "overlap": true
-  },
-  {
-   "name": "day2_consultation03",
-   "model": "small.en",
-   "word": "to",
-   "start": 7.16,
-   "support": 0.061,
-   "speech": 1.0,
-   "tag": "reordered",
-   "overlap": true
-  },
-  {
-   "name": "day2_consultation03",
-   "model": "small.en",
-   "word": "you.",
-   "start": 8.52,
-   "support": 0.441,
-   "speech": 1.0,
-   "tag": "reordered",
+   "word": "morning.",
+   "start": 3.5,
+   "support": 0.439,
+   "speech": 0.55,
+   "tag": "ok",
    "overlap": false
   },
   {
@@ -6577,16 +4439,6 @@
   {
    "name": "day2_consultation05",
    "model": "small.en",
-   "word": "my",
-   "start": 70.06,
-   "support": 0.14,
-   "speech": 0.21,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day2_consultation05",
-   "model": "small.en",
    "word": "at",
    "start": 259.08,
    "support": 0.36,
@@ -6601,26 +4453,6 @@
    "start": 259.3,
    "support": 0.322,
    "speech": 0.18,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day2_consultation06",
-   "model": "small.en",
-   "word": "Good",
-   "start": 5.26,
-   "support": 1.0,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "day2_consultation06",
-   "model": "small.en",
-   "word": "morning.",
-   "start": 5.4,
-   "support": 1.0,
-   "speech": 0.74,
    "tag": "ok",
    "overlap": false
   },
