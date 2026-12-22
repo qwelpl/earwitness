@@ -1,4 +1,4 @@
-"""Scores the reading test (web/study). Put each code people sent back on its own
+"""Scores the reading test (eval/study/page, not deployed). Put each code people sent back on its own
 line in eval/study/codes.txt, then run python eval/study/score.py.
 
 For each person, the same reader is compared with and without Earwitness's marks
@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
-ITEMS = {it["id"]: it for it in json.loads((HERE.parent.parent / "web" / "study" / "items.json").read_text())}
+ITEMS = {it["id"]: it for it in json.loads((HERE / "page" / "items.json").read_text())}
 
 
 def read(line):

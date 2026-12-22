@@ -1,4 +1,4 @@
-"""Builds the reading test's excerpts (web/study/items.json) from the held-out
+"""Builds the reading test's excerpts (eval/study/page/items.json) from the held-out
 PriMock57 consultations, Whisper tiny, with the FRONTIER demo's settings
 (FastConformer second opinion).
 
@@ -24,7 +24,7 @@ from earwitness.check import resettle  # noqa: E402
 from earwitness.text import tokenize  # noqa: E402
 
 FOLDER = Path("~/Downloads/primock57-full").expanduser()
-OUT = ROOT / "web" / "study" / "items.json"
+OUT = ROOT / "eval" / "study" / "page" / "items.json"
 DAYS = ("day2", "day3", "day4", "day5")
 WORDS = 90  # about how long each excerpt is
 

@@ -104,6 +104,11 @@ UNITS = {"milligram", "milligrams", "mg", "mgs", "milliliter", "milliliters", "m
          "microgram", "micrograms", "mcg", "gram", "grams", "units", "tablet", "tablets", "pill", "pills",
          "puff", "puffs", "drop", "drops", "capsule", "capsules", "cc", "teaspoon", "teaspoons", "hours",
          "times", "doses", "days", "weeks", "percent"}
+DOSE_UNITS = UNITS - {"hours", "times", "days", "weeks", "percent", "doses"}
+NUMBER_WORDS = set("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
+                   "sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety "
+                   "hundred thousand half".split())
+QUANTIFIERS = set("few a an the some many more most several couple extra those these of any no".split())
 NUMBERS = list(range(1, 21)) + [25, 30, 40, 45, 50, 60, 75, 80, 90, 100, 125, 150, 200, 250, 300, 400, 500, 600,
                                  750, 800, 1000]
 
@@ -116,11 +121,18 @@ def suggest_numbers(words, lp, vocab, blank):
         w, nxt = words[k], words[k + 1]
         if w["start"] is None or w.get("suggest") or w.get("verdict") == "unheard":
             continue
-        if re.sub(r"[^a-z]", "", nxt["word"].lower()) not in UNITS:
+        unit = re.sub(r"[^a-z]", "", nxt["word"].lower())
+        if unit not in DOSE_UNITS:
             continue
         # a wrong number usually doesn't fit, so the aligner skips it and leaves it
         # the stretch between its neighbours; a written number is still worth checking there
-        if w["skipped"] and not re.fullmatch(r"\d+", w["word"].strip(".,;:!?")):
+        core = w["word"].strip(".,;:!?").lower()
+        is_number = bool(re.fullmatch(r"\d+", core)) or all(p in NUMBER_WORDS for p in re.split(r"[- ]", core))
+        if w["skipped"] and not is_number:
+            continue
+        # "Have milliliters" is a number Whisper misheard; "few milliliters" or "two times" in
+        # ordinary talk aren't doses, so a non-number only counts before a dose unit
+        if not is_number and (core in QUANTIFIERS or unit not in DOSE_UNITS):
             continue
         a = max(0, int(w["start"] / FRAME_S) - 3)
         b = int(w["end"] / FRAME_S) + 3
@@ -130,7 +142,7 @@ def suggest_numbers(words, lp, vocab, blank):
         own = spelling_score(seg, w["spelled"], vocab, blank)
         scored = [(spelling_score(seg, number_words(n), vocab, blank), n) for n in NUMBERS]
         best, n = max(scored)
-        if number_words(n).upper() == w["spelled"].replace("|", " ").upper():
+        if re.sub(r"[^A-Z]", "", number_words(n).upper()) == re.sub(r"[^A-Z]", "", w["spelled"].upper()):
             continue
         if best > own + MARGIN:
             w["suggest"] = str(n)
