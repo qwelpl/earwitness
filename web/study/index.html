@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find the made-up sentences</title>
+<style>
+@font-face { font-family: "Source Serif"; src: url(../fonts/SourceSerif4-var.ttf); font-weight: 200 900; }
+@font-face { font-family: "Public Sans"; src: url(../fonts/PublicSans-var.ttf); font-weight: 100 900; }
+:root { --bg: #f6f5f1; --card: #fff; --ink: #1b1a18; --ink-2: #63615b; --line: #e3e0d8; --red: #c0331f; --red-bg: #fbe4df; --blue: #2b5c8e; --pick: #fff1c2;
+  --serif: "Source Serif", Georgia, serif; --sans: "Public Sans", "Helvetica Neue", Arial, sans-serif; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--sans); }
+main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { font: 600 34px/1.15 var(--serif); margin: 0 0 12px; }
+h2 { font: 600 24px/1.2 var(--serif); margin: 0 0 6px; }
+p { margin: 0 0 12px; }
+.muted { color: var(--ink-2); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 22px 24px; margin: 18px 0; }
+button { font: 600 16px var(--sans); background: var(--ink); color: #fff; border: 0; border-radius: 6px; padding: 12px 20px; cursor: pointer; }
+button.quiet { background: none; color: var(--blue); padding: 0; text-decoration: underline; font-weight: 500; }
+button:disabled { opacity: .4; cursor: default; }
+.tag { display: inline-block; font: 600 12px var(--sans); letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 99px; border: 1.5px solid var(--line); color: var(--ink-2); }
+.tag.marked { border-color: var(--red); color: var(--red); }
+.text { font: 19px/1.75 var(--serif); }
+.s { cursor: pointer; border-radius: 3px; padding: 1px 0; }
+.s:hover { background: #f1eee6; }
+.s.on { background: var(--pick); box-shadow: 0 0 0 2px #e0c45c; }
+.x { color: var(--red); text-decoration: line-through; text-decoration-thickness: 2px; background: var(--red-bg); }
+.legend { font-size: 14px; color: var(--ink-2); margin-top: 14px; }
+.row { display: flex; gap: 14px; align-items: center; margin-top: 18px; flex-wrap: wrap; }
+.progress { font-size: 14px; color: var(--ink-2); margin-bottom: 8px; }
+textarea { width: 100%; font: 13px/1.4 ui-monospace, Menlo, monospace; padding: 10px; border: 1px solid var(--line); border-radius: 6px; min-height: 90px; }
+label { display: block; margin: 8px 0; }
+table { border-collapse: collapse; margin-top: 8px; }
+td, th { padding: 6px 14px 6px 0; text-align: left; }
+</style>
+</head>
+<body>
+<main>
+  <section id="intro">
+    <h1>Can you spot the sentences nobody said?</h1>
+    <p>Speech-to-text AI sometimes writes sentences that nobody actually said. You'll read 8 short pieces of transcripts from mock doctor visits and click every sentence you think was made up. There's no audio, just like reading notes someone else recorded.</p>
+    <p>For some pieces, a tool called Earwitness has crossed out words it couldn't find in the recording. It can be wrong in both directions, so use your own judgment.</p>
+    <p class="muted">It takes about 10 minutes. Nothing is sent anywhere. At the end you get a short code to send back to whoever gave you this link. No name or email is asked for.</p>
+    <div class="card">
+      <p><b>Before you start</b></p>
+      <label><input type="radio" name="exp" value="none"> I don't read transcripts or meeting notes for work or school</label>
+      <label><input type="radio" name="exp" value="some"> I sometimes read transcripts or notes made by someone else</label>
+      <label><input type="radio" name="exp" value="medical"> I work or study in healthcare</label>
+    </div>
+    <button id="start" disabled>Start</button>
+  </section>
+
+  <section id="task" hidden>
+    <div class="progress" id="progress"></div>
+    <div class="card">
+      <div class="row" style="margin-top:0;justify-content:space-between">
+        <h2 id="title"></h2>
+        <span class="tag" id="cond"></span>
+      </div>
+      <p class="muted" id="how"></p>
+      <div class="text" id="text"></div>
+      <p class="legend" id="legend" hidden><span class="x">crossed out</span> = Earwitness found no sound behind these words</p>
+    </div>
+    <div class="row">
+      <button id="next">Next</button>
+      <span class="muted" id="count"></span>
+    </div>
+  </section>
+
+  <section id="done" hidden>
+    <h1>Thanks, that's it.</h1>
+    <p>Please copy this code and send it back to the person who shared the link.</p>
+    <textarea id="code" readonly></textarea>
+    <div class="row"><button id="copy">Copy code</button><span class="muted" id="copied"></span></div>
+    <div class="card">
+      <h2>How you did</h2>
+      <table id="score"></table>
+      <p class="muted" style="margin-top:12px">"Made-up sentences" were checked against what the people really said, from a human-written transcript of the same recording.</p>
+    </div>
+  </section>
+</main>
+<script src="study.js"></script>
+</body>
+</html>

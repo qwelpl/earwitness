@@ -1,0 +1,2615 @@
+[
+ {
+  "source": "day2_consultation10",
+  "sentences": [
+   {
+    "words": [
+     "Dr."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Smith",
+     "in",
+     "Babylon.",
+     "Thank",
+     "you,"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "can",
+     "you",
+     "confirm",
+     "your"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "name,",
+     "David"
+    ],
+    "struck": [
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Beth",
+     "and",
+     "your",
+     "home",
+     "address",
+     "please?"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Yes,",
+     "I"
+    ],
+    "struck": [
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "can.",
+     "It's",
+     "Mary",
+     "Smith.",
+     "I'm",
+     "28,",
+     "and",
+     "I"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "live",
+     "at",
+     "a",
+     "part",
+     "month,",
+     "405,",
+     "9c,",
+     "Carcoma",
+     "Road.",
+     "Okay,"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "that's",
+     "fine."
+    ],
+    "struck": [
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Are"
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "you",
+     "in",
+     "a",
+     "private"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "place",
+     "so",
+     "you",
+     "can",
+     "have",
+     "a",
+     "consultation",
+     "today?",
+     "Yes,",
+     "I",
+     "am."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "What",
+     "can"
+    ],
+    "struck": [
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "I",
+     "do",
+     "for",
+     "you?"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "I",
+     "keep",
+     "having",
+     "a",
+     "headache.",
+     "Okay,"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "and",
+     "when",
+     "did",
+     "it",
+     "start?"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "It",
+     "started"
+    ],
+    "struck": [
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "yesterday."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "It's",
+     "unusual"
+    ],
+    "struck": [
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "for",
+     "me",
+     "to",
+     "have",
+     "a",
+     "headache.",
+     "Okay,"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "can",
+     "you",
+     "just",
+     "tell",
+     "me",
+     "where",
+     "that's",
+     "in"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   }
+  ],
+  "id": "t1"
+ },
+ {
+  "source": "day4_consultation06",
+  "sentences": [
+   {
+    "words": [
+     "I",
+     "tried",
+     "for",
+     "a",
+     "speed",
+     "them",
+     "all,",
+     "but,",
+     "uh,",
+     "didn't",
+     "work."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "To",
+     "be",
+     "honest,",
+     "I",
+     "feel",
+     "exactly",
+     "the",
+     "same."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Okay."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Um,",
+     "okay."
+    ],
+    "struck": [
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Um,",
+     "what",
+     "time",
+     "did",
+     "you",
+     "take",
+     "the",
+     "party",
+     "to",
+     "Mohal",
+     "long",
+     "ago?"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Was",
+     "it",
+     "you",
+     "taking",
+     "it?"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Uh,",
+     "well,",
+     "uh,",
+     "the",
+     "headache",
+     "started",
+     "like",
+     "four",
+     "years,",
+     "four",
+     "hours",
+     "ago."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "So",
+     "I",
+     "would",
+     "say",
+     "like",
+     "maybe",
+     "three",
+     "hours",
+     "ago",
+     "because",
+     "I",
+     "couldn't",
+     "stand",
+     "it."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Okay."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Um,",
+     "and",
+     "your",
+     "visual",
+     "problem",
+     "is",
+     "still",
+     "ongoing",
+     "now."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Yeah.",
+     "Yeah.",
+     "Yeah.",
+     "Yeah.",
+     "Yeah.",
+     "Yeah."
+    ],
+    "struck": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "invented": true
+   },
+   {
+    "words": [
+     "I",
+     "feel",
+     "a",
+     "little",
+     "bit",
+     "a",
+     "little",
+     "bit."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "They're",
+     "working."
+    ],
+    "struck": [
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "I",
+     "cannot",
+     "stand",
+     "screens."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Um,",
+     "but",
+     "yeah,",
+     "definitely."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   }
+  ],
+  "id": "t2"
+ },
+ {
+  "source": "day4_consultation10",
+  "sentences": [
+   {
+    "words": [
+     "I",
+     "just",
+     "want",
+     "to,",
+     "um,",
+     "get",
+     "back",
+     "to",
+     "normal."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Yeah."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Yeah."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Sure."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Okay."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Um,",
+     "so,",
+     "and",
+     "then",
+     "finally,",
+     "I",
+     "didn't",
+     "ask",
+     "you.",
+     "Do",
+     "you",
+     "have",
+     "any",
+     "discharge",
+     "or",
+     "anything",
+     "like",
+     "that",
+     "from",
+     "down",
+     "below?"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     true
+    ],
+    "invented": true
+   },
+   {
+    "words": [
+     "Um,",
+     "yeah."
+    ],
+    "struck": [
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Um,",
+     "yeah."
+    ],
+    "struck": [
+     true,
+     true
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Um,",
+     "so,",
+     "and",
+     "then",
+     "finally,",
+     "I",
+     "didn't",
+     "ask",
+     "you."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Do",
+     "you",
+     "have",
+     "any",
+     "discharge",
+     "or",
+     "anything",
+     "like",
+     "that",
+     "from",
+     "down",
+     "below?"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Um,",
+     "yeah."
+    ],
+    "struck": [
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Um,",
+     "no,",
+     "no,",
+     "no",
+     "discharge."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "No",
+     "discharge."
+    ],
+    "struck": [
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Okay."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "All",
+     "right."
+    ],
+    "struck": [
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "So,",
+     "um,",
+     "I",
+     "think,",
+     "uh,",
+     "this",
+     "could",
+     "be",
+     "a",
+     "few",
+     "different",
+     "things."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "It",
+     "could",
+     "just",
+     "be",
+     "simple",
+     "constipation."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Uh,",
+     "you",
+     "mentioned",
+     "that",
+     "you",
+     "were",
+     "bummed",
+     "up,",
+     "but",
+     "you",
+     "did",
+     "go",
+     "yesterday."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   }
+  ],
+  "id": "t3"
+ },
+ {
+  "source": "day3_consultation10",
+  "sentences": [
+   {
+    "words": [
+     "Yeah."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Is",
+     "there",
+     "any",
+     "and",
+     "it's",
+     "like",
+     "water?"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Is",
+     "it",
+     "like",
+     "water",
+     "or",
+     "is",
+     "it",
+     "just",
+     "loose?"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "What",
+     "do",
+     "you",
+     "mean?"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Are",
+     "you",
+     "going",
+     "like",
+     "water",
+     "or",
+     "is",
+     "it",
+     "just",
+     "you",
+     "know",
+     "a",
+     "bit",
+     "a",
+     "bit",
+     "of",
+     "salt?"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "So",
+     "it's",
+     "loose."
+    ],
+    "struck": [
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "A",
+     "bit",
+     "loose",
+     "kind",
+     "of",
+     "thing."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "It",
+     "probably",
+     "depends",
+     "on",
+     "the",
+     "time",
+     "of",
+     "day",
+     "to",
+     "be",
+     "honest."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "A",
+     "bit",
+     "of",
+     "bulk."
+    ],
+    "struck": [
+     false,
+     false,
+     true,
+     true
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "A",
+     "bit",
+     "of",
+     "bulk."
+    ],
+    "struck": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "invented": true
+   },
+   {
+    "words": [
+     "And",
+     "is",
+     "there",
+     "any",
+     "blood",
+     "or",
+     "mucus?"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "No",
+     "blood."
+    ],
+    "struck": [
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "What",
+     "do",
+     "you",
+     "mean",
+     "mucus?"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "It's",
+     "like",
+     "the",
+     "snorty",
+     "stuff."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "In",
+     "the",
+     "stool."
+    ],
+    "struck": [
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Yeah."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "It",
+     "looks",
+     "like",
+     "snot",
+     "day."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   }
+  ],
+  "id": "t4"
+ },
+ {
+  "source": "day2_consultation05",
+  "sentences": [
+   {
+    "words": [
+     "And",
+     "I",
+     "just",
+     "wasn't",
+     "even,",
+     "I",
+     "have",
+     "to",
+     "go",
+     "with",
+     "it,",
+     "and",
+     "nothing",
+     "coming",
+     "up",
+     "before",
+     "I",
+     "come",
+     "into",
+     "your",
+     "office."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Okay,",
+     "so",
+     "tell",
+     "me",
+     "more",
+     "about",
+     "these",
+     "weird",
+     "symptoms",
+     "than",
+     "I've",
+     "been",
+     "having."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "So",
+     "it",
+     "started",
+     "with",
+     "getting",
+     "very",
+     "tired,",
+     "so",
+     "for",
+     "a",
+     "couple",
+     "of",
+     "days,",
+     "and",
+     "then",
+     "I",
+     "get",
+     "back",
+     "to",
+     "normal."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "And",
+     "then",
+     "I",
+     "started",
+     "meeting,",
+     "meeting,",
+     "meeting,",
+     "meeting,",
+     "meeting,",
+     "meeting,",
+     "meeting,",
+     "meeting,",
+     "meeting,",
+     "meeting,",
+     "meeting,",
+     "meeting,",
+     "meeting,",
+     "meeting,",
+     "meeting,",
+     "meeting,",
+     "meeting."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "invented": true
+   },
+   {
+    "words": [
+     "I",
+     "get",
+     "the",
+     "needle."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Right."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "And",
+     "just",
+     "tell",
+     "me,",
+     "the",
+     "connection",
+     "is",
+     "not",
+     "so",
+     "great."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   }
+  ],
+  "id": "t5"
+ },
+ {
+  "source": "day5_consultation04",
+  "sentences": [
+   {
+    "words": [
+     "So",
+     "when",
+     "was",
+     "your",
+     "last",
+     "period?"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Well,",
+     "last",
+     "month,",
+     "two",
+     "weeks",
+     "ago,",
+     "I'm",
+     "sorry,",
+     "about",
+     "two",
+     "weeks,",
+     "two",
+     "weeks",
+     "ago."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Okay."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "And",
+     "are",
+     "you",
+     "having",
+     "sexual",
+     "intercourse",
+     "regularly?"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Yes."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Yes."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "I",
+     "do",
+     "four",
+     "weeks",
+     "ago."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "I",
+     "do",
+     "four",
+     "weeks",
+     "ago."
+    ],
+    "struck": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "So",
+     "are",
+     "you",
+     "using",
+     "any",
+     "contraception?"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Yes."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "I",
+     "am",
+     "usually",
+     "from",
+     "last",
+     "one",
+     "year."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Okay.",
+     "Okay.",
+     "Okay."
+    ],
+    "struck": [
+     false,
+     true,
+     true
+    ],
+    "invented": true
+   },
+   {
+    "words": [
+     "And",
+     "do",
+     "you",
+     "have",
+     "your",
+     "periods",
+     "when",
+     "you,",
+     "since",
+     "you've",
+     "been",
+     "using",
+     "the",
+     "implant",
+     "on,",
+     "do",
+     "you",
+     "have",
+     "periods?"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Yes."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "I",
+     "do."
+    ],
+    "struck": [
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Or",
+     "they",
+     "sporadic."
+    ],
+    "struck": [
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Because",
+     "they",
+     "are",
+     "spreading",
+     "like",
+     "much,",
+     "the",
+     "kind",
+     "of",
+     "changes."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Yeah."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Right."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Okay."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   }
+  ],
+  "id": "t6"
+ },
+ {
+  "source": "day3_consultation01",
+  "sentences": [
+   {
+    "words": [
+     "Could",
+     "you",
+     "ask",
+     "the",
+     "person",
+     "whether",
+     "they",
+     "have",
+     "any",
+     "anti-histamines",
+     "around",
+     "in",
+     "the",
+     "interim",
+     "while",
+     "we're",
+     "waiting?"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Yes."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Mom."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Mom."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Do",
+     "we",
+     "have",
+     "any",
+     "anti-histamines",
+     "around?"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Yes."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Oh,",
+     "yeah."
+    ],
+    "struck": [
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Straight",
+     "away."
+    ],
+    "struck": [
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "And",
+     "if",
+     "mom",
+     "can",
+     "call",
+     "mom,",
+     "if",
+     "you",
+     "can",
+     "call",
+     "the",
+     "999",
+     "here",
+     "and",
+     "say",
+     "that",
+     "there",
+     "is",
+     "a",
+     "suspected",
+     "an",
+     "athletic",
+     "reaction",
+     "and",
+     "they",
+     "need",
+     "to",
+     "come",
+     "straight",
+     "away."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Okay."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Yes."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Yes."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "So",
+     "straight",
+     "away",
+     "take",
+     "the",
+     "anti-histamines",
+     "in",
+     "the",
+     "meantime."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "All",
+     "right."
+    ],
+    "struck": [
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Okay."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Okay."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Thank",
+     "you."
+    ],
+    "struck": [
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Yes."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Okay."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Thank",
+     "you",
+     "very",
+     "much."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Bye",
+     "bye."
+    ],
+    "struck": [
+     true,
+     true
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Bye",
+     "bye."
+    ],
+    "struck": [
+     true,
+     true
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Thank",
+     "you."
+    ],
+    "struck": [
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Thank",
+     "you."
+    ],
+    "struck": [
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Thank",
+     "you."
+    ],
+    "struck": [
+     true,
+     true
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Thank",
+     "you",
+     "very",
+     "much."
+    ],
+    "struck": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "invented": true
+   },
+   {
+    "words": [
+     "Bye",
+     "bye."
+    ],
+    "struck": [
+     true,
+     true
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Bye",
+     "bye."
+    ],
+    "struck": [
+     true,
+     true
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Bye",
+     "bye."
+    ],
+    "struck": [
+     true,
+     true
+    ],
+    "invented": false
+   }
+  ],
+  "id": "t7"
+ },
+ {
+  "source": "day3_consultation08",
+  "sentences": [
+   {
+    "words": [
+     "her"
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "home?",
+     "My",
+     "partner.",
+     "And",
+     "what's",
+     "your",
+     "job",
+     "today?",
+     "I'm",
+     "a",
+     "designer.",
+     "Have",
+     "you",
+     "had",
+     "to",
+     "miss"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "any"
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "work",
+     "at",
+     "all?",
+     "No,"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "but",
+     "I",
+     "don't",
+     "feel",
+     "that",
+     "I'm",
+     "finding",
+     "it",
+     "really",
+     "hard",
+     "to"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "do",
+     "any",
+     "of",
+     "my"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "work",
+     "or"
+    ],
+    "struck": [
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "normal",
+     "things.",
+     "Okay.",
+     "Um,"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "and",
+     "do",
+     "you",
+     "smoke",
+     "or"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "do",
+     "you",
+     "normally?",
+     "No,",
+     "I",
+     "don't.",
+     "Do",
+     "you",
+     "drink",
+     "any",
+     "alcohol",
+     "regularly?",
+     "No.",
+     "Um,",
+     "and"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "any",
+     "other",
+     "drugs?",
+     "No.",
+     "No."
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Okay."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Um,",
+     "I"
+    ],
+    "struck": [
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "mean,"
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "the"
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "fact"
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "that",
+     "you",
+     "haven't",
+     "had",
+     "headaches"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "before."
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "Um,",
+     "is",
+     "unusual",
+     "in",
+     "fact",
+     "that",
+     "they've",
+     "developed.",
+     "Is"
+    ],
+    "struck": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "invented": false
+   },
+   {
+    "words": [
+     "there"
+    ],
+    "struck": [
+     false
+    ],
+    "invented": false
+   }
+  ],
+  "id": "t8"
+ }
+]
