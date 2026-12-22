@@ -1,7 +1,9 @@
+import hashlib
 import os
 import threading
 import re
 import time
+from pathlib import Path
 
 import numpy as np
 
@@ -241,6 +243,22 @@ def second_opinion_on():
     return on == "1" and crosscheck.available()
 
 
+def saved_listening(path):
+    """Where the listener's output for a bundled sample is kept. It depends only
+    on the audio, so the hosted demo doesn't have to recompute it on a slow CPU."""
+    p = Path(path)
+    digest = hashlib.sha1(p.read_bytes()).hexdigest()[:12]
+    return p.parent / "listener" / f"{p.stem}.{digest}.npy"
+
+
+def listened(audio, x, ac):
+    if isinstance(audio, (str, Path)) and Path(audio).parent.name == "samples":
+        saved = saved_listening(audio)
+        if saved.exists():
+            return np.load(saved)
+    return ac.log_probs(x)
+
+
 def check(audio, transcript=None, model="base.en", second_opinion=None):
     t = time.time()
     x = load(audio) if not isinstance(audio, np.ndarray) else audio
@@ -255,7 +273,7 @@ def check(audio, transcript=None, model="base.en", second_opinion=None):
 
     t = time.time()
     ac = acoustic()
-    lp = ac.log_probs(x)
+    lp = listened(audio, x, ac)
     timings["acoustic"] = round(time.time() - t, 2)
 
     t = time.time()
