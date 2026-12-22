@@ -791,8 +791,8 @@ const CLINIC = {
 scenes.clinic = {
   duration: 9,
   setup() {
-    this.h = splitWords(el(`<div class="head" style="font-size:54px">Then real doctor&ndash;patient consultations.</div>`, 'left:110px;top:90px'))
-    this.sub = el(`<p class="sub" style="width:1300px;font-size:23px">${CLINIC.calls} consultations, ${CLINIC.hours} hours of real conversation, none of it used while building Earwitness. Whisper tiny made up ${CLINIC.made} passages of 3 or more words.</p>`, 'left:112px;top:180px')
+    this.h = splitWords(el(`<div class="head" style="font-size:54px">Then mock consultations with real doctors.</div>`, 'left:110px;top:90px'))
+    this.sub = el(`<p class="sub" style="width:1300px;font-size:23px">${CLINIC.calls} consultations, ${CLINIC.hours} hours of unscripted conversation, none of it used while building Earwitness. Whisper tiny made up ${CLINIC.made} passages of 3 or more words.</p>`, 'left:112px;top:180px')
     const stat = (left, big, text, red) => el(`<div class="big${red ? ' red' : ''}" style="font-size:110px">${big}</div><p class="sub" style="color:var(--ink)">${text}</p>`, `left:${left}px;top:330px`)
     this.s1 = stat(112, CLINIC.made, 'passages Whisper<br>made up', true)
     this.s2 = stat(470, CLINIC.caught, 'caught by<br>Earwitness')

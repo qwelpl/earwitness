@@ -25,6 +25,6 @@
   "short": "GP consultation",
   "model": "base.en",
   "spoken": "Thyroid as well. OK. Um OK, any other problems with, for example, the brain, or? Um, you mentioned brain cancer. Any other family history of... No. No, OK. Um, in terms of medications, do you take anything on a regular basis? Um, I take the pill, Microgynon. OK. And how long have you been on that for?",
-  "note": "Real doctor and patient (PriMock57), pauses added. Whisper repeats the patient's medication into the silence."
+  "note": "Mock consultation, real doctor and actor patient (PriMock57), pauses added. Whisper repeats the patient's medication into the silence."
  }
 ]

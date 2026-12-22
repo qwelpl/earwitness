@@ -25,7 +25,7 @@ async function loadInfo() {
   $("howSecond").hidden = !info.second_opinion;
   const [caught, alarms] = info.second_opinion ? [9, 10] : [7, 16];
   $("howClinic").textContent =
-    `On 42 real doctor and patient consultations (PriMock57, 6.2 hours) that were never used to tune it, Whisper tiny made up 10 passages. ` +
+    `On 42 mock consultations with real doctors and actor patients (PriMock57, 6.2 hours) that were never used to tune it, Whisper tiny made up 10 passages. ` +
     `This demo's settings catch ${caught} of them, with about ${alarms} false alarms per hour of talk.`;
 }
 
