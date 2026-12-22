@@ -12,7 +12,7 @@ from fastapi.staticfiles import StaticFiles
 
 from .audio import SR, load
 from . import crosscheck
-from .check import acoustic, check, second_opinion_on, vad, whisper_segments
+from .check import acoustic, check, second_opinion_on, vad, whisper_model, whisper_segments
 
 ROOT = Path(__file__).resolve().parent.parent
 SAMPLES = ROOT / "samples"
@@ -46,6 +46,8 @@ def start_prefetch():
 
 def prefetch():
     try:
+        # the one-click sample needs Whisper first, so it loads first
+        whisper_model(MODELS[0])
         acoustic()
         vad()
         if second_opinion_on():

@@ -47,12 +47,21 @@ def vad():
     return _vad
 
 
+_whisper_lock = threading.Lock()
+
+
+def whisper_model(model):
+    # one load per model, even when the warm-up thread and a request ask at once
+    with _whisper_lock:
+        if model not in _whisper:
+            from faster_whisper import WhisperModel
+            _whisper[model] = WhisperModel(model, device="cpu", compute_type="int8")
+    return _whisper[model]
+
+
 def whisper_segments(x, model="base.en"):
     """[(start, end, text)] from faster-whisper, as the app runs it."""
-    from faster_whisper import WhisperModel
-    if model not in _whisper:
-        _whisper[model] = WhisperModel(model, device="cpu", compute_type="int8")
-    segs, _ = _whisper[model].transcribe(x, vad_filter=False)
+    segs, _ = whisper_model(model).transcribe(x, vad_filter=False)
     return [(s.start, s.end, s.text.strip()) for s in segs]
 
 
