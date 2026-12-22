@@ -133,6 +133,35 @@ const clips = {
     },
   },
 
+  // the dose check: the demo server's Whisper heard "5 milliliters" as "Have milliliters"
+  dose: {
+    query: 'sample=child_dose.wav&model=tiny.en',
+    async run(page) {
+      await say(page, 'On the demo server, Whisper misheard the dose itself: <b>"Have milliliters"</b>.')
+      await clickOn(page, '.sample[data-file="child_dose.wav"]', { ms: 700 })
+      await clickOn(page, '[data-src="paste"]', { ms: 700 })
+      await page.fill('#paste', "Riverside Pharmacy, please hold. Thanks for waging, your son's eye-guprofen is ready. How much do I give him? Have milliliters, every six hours. No more than four doses in a day. Thank you very much.")
+      await wait(page, 1200)
+      await clickOn(page, '#go', { ms: 700 })
+      await visible(page, 'report')
+      await wait(page, 500)
+      const sel = await page.$$eval('.finding', fs => {
+        fs.find(f => f.textContent.includes('dose number')).id = 'dtarget'
+        return '#dtarget'
+      })
+      await clickOn(page, sel, { ms: 800 })
+      await page.waitForSelector('#pop', { state: 'visible', timeout: 5000 })
+      await wait(page, 300)
+      await zoomAround(page, [await box(page, sel), await box(page, '#pop')], 40, 1100)
+      await say(page, '"Have" is probably <b>5</b>. It\'s a dose, so Earwitness asks you to listen before trusting it.')
+      await wait(page, 4200)
+      await pause(page)
+      await zoomOut(page)
+      await say(page)
+      await wait(page, 300)
+    },
+  },
+
   // real doctor and patient (PriMock57): Whisper writes the patient's answer a second time, into silence
   real: {
     query: 'sample=clinic_history.wav&model=base.en',

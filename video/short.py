@@ -28,8 +28,12 @@ MODELS = [("cold", 2.5, 12.6), ("intro", 1.0, 25.5), ("problem", 9.5, 54.5), ("l
 FRONTIER = [("cold", 3.5, 12.6), ("intro", 1.0, 22.0), ("problem", 11.0, 52.5), ("landscape", 0.5, 15.5),
             ("check", 11.0, 23.2), ("check", 32.3, 48.3), ("versus", 0.8, 15.0), ("results", 0, 22.0),
             ("models", 0, 8.6), ("clinic", 0, 13.0), ("end", 0, 9.0)]
+# frontier cut with the dose check and the newer results
+FRONTIER2 = [("cold", 3.5, 12.6), ("intro", 1.0, 19.5), ("problem", 11.0, 52.5), ("landscape", 0.5, 13.0),
+             ("check", 5.8, 18.0), ("check", 24.5, 40.5), ("dose", 1.5, 15.2), ("versus", 0.8, 15.0),
+             ("results", 0, 22.0), ("clinic", 0, 15.8), ("end", 0, 8.6)]
 if len(sys.argv) > 2:
-    CUTS = {"hook": HOOK, "models": MODELS, "frontier": FRONTIER}[sys.argv[2]]
+    CUTS = {"hook": HOOK, "models": MODELS, "frontier": FRONTIER, "frontier2": FRONTIER2}[sys.argv[2]]
 
 
 def probe(f):

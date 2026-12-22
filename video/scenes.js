@@ -784,12 +784,12 @@ scenes.models = {
 
 // held-out medical results, from eval/heldout_calls.py (FastConformer second opinion, as the FRONTIER demo runs)
 const CLINIC = {
-  hours: '6.2', calls: 42, made: 10, caught: 9, events: '8 of 8', alarms: 10,
+  hours: '6.2', calls: 42, made: 10, caught: 9, events: '8 of 8', alarms: 6,
   more: 'PriMock57: mock GP consultations with real doctors and actor patients, recorded over video call.',
 }
 
 scenes.clinic = {
-  duration: 9,
+  duration: 13,
   setup() {
     this.h = splitWords(el(`<div class="head" style="font-size:54px">Then mock consultations with real doctors.</div>`, 'left:110px;top:90px'))
     this.sub = el(`<p class="sub" style="width:1300px;font-size:23px">${CLINIC.calls} consultations, ${CLINIC.hours} hours of unscripted conversation, none of it used while building Earwitness. Whisper tiny made up ${CLINIC.made} passages of 3 or more words.</p>`, 'left:112px;top:180px')
@@ -798,11 +798,12 @@ scenes.clinic = {
     this.s2 = stat(470, CLINIC.caught, 'caught by<br>Earwitness')
     this.s3 = stat(830, CLINIC.events.split(' ')[0] + ' <span style="font-size:48px">of ' + CLINIC.events.split(' ')[2] + '</span>', 'separate inventions<br>flagged')
     this.s4 = stat(1230, CLINIC.alarms, 'false alarms<br>per hour of talk')
-    this.foot = el(`<p class="sub" style="width:1350px;font-size:21px">${CLINIC.more} Most inventions were loops like &ldquo;Bye. Bye. Bye.&rdquo; Checked with a second, small speech model that re-listens to every struck passage.</p>`, 'left:112px;top:620px')
-    this.harder = el(`<p class="sub" style="width:1350px;font-size:21px;color:var(--ink)">Harder: 48 medical student interviews (9.4 hours). Whisper tiny made up 12 short passages, Earwitness caught 6, with 6 false alarms an hour. Short fillers like &ldquo;I don't know&rdquo; in fast speech are still missed.</p>`, 'left:112px;top:715px')
+    this.foot = el(`<p class="sub" style="width:1350px;font-size:19px">${CLINIC.more} Most inventions were loops like &ldquo;Bye. Bye. Bye.&rdquo; Checked with a second, small speech model that re-listens to every struck passage.</p>`, 'left:112px;top:600px')
+    this.shortcut = el(`<p class="sub" style="width:1350px;font-size:21px;color:var(--ink)">The shortcut, striking whatever a second recognizer didn't also write, catches as many but raises 26 to 329 false alarms an hour.</p>`, 'left:112px;top:700px')
+    this.harder = el(`<p class="sub" style="width:1350px;font-size:21px;color:var(--ink)">Harder: 56 genuine, unscripted recordings (Santa Barbara Corpus, 21.8 hours, busy rooms). In a hand-checked sample it caught 8 of 14 made-up passages, with 12 false alarms an hour.</p>`, 'left:112px;top:770px')
   },
   render(t) {
-    camera(t, drift(t, 9, 0.03))
+    camera(t, drift(t, 13, 0.03))
     words(this.h, t, 0.2)
     show(this.sub, t, 0.8)
     show(this.s1, t, 1.6)
@@ -812,7 +813,8 @@ scenes.clinic = {
     show(this.s3, t, 4.2)
     show(this.s4, t, 5.4)
     show(this.foot, t, 5.8)
-    show(this.harder, t, 6.6)
+    show(this.shortcut, t, 6.8)
+    show(this.harder, t, 8.4)
   },
 }
 
