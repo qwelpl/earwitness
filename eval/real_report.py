@@ -346,7 +346,7 @@ def write(data, per, found, false_flags, review, aside, alarms, total):
                      f"{caught}. It also raises {sum(a.values()) / hrs:.0f} false alarms per hour "
                      f"({a[3] / hrs:.1f} per hour of 3+ words) on speech the reference confirms.")
     med = [f for f in found if f["medical"]]
-    md += ["## Bottom line", "",
+    md += ["## Bottom line", "", getattr(data, "bottom", None) or
            "On natural conversation with nothing added, Whisper rarely invents whole passages, and the "
            "ones it does invent are mostly repetition loops (\"Bye. Bye. Bye.\", \"Nothing. Nothing.\") "
            "and stock phrases, not clinical content. Earwitness catches about half of them. The bigger "
@@ -373,7 +373,7 @@ def write(data, per, found, false_flags, review, aside, alarms, total):
            "LibriSpeech eval's rule). A word is flagged when its verdict is *unheard*. "
            "Misheard words and words over unintelligible audio are left out of precision and of "
            "the false-flag count.", "",
-           "| model | consultations | audio | Whisper words | transcripts with 3+ invented words | "
+           "| model | " + getattr(data, "unit", "consultations") + " | audio | Whisper words | transcripts with 3+ invented words | "
            "invented words | caught | precision | real words wrongly flagged |",
            "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for m in MODELS:
