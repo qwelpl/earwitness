@@ -365,6 +365,31 @@ function renderClean() {
   $("clean").textContent = kept.join(" ");
 }
 
+// The corrected transcript as a text file, with what was taken out or questioned
+// listed underneath, so the record keeps a trace of every change.
+const clock = (t) => (t == null ? "?" : `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`);
+
+function download() {
+  const kept = result.words.filter((w) => w.verdict !== "unheard").map((w) =>
+    w.suggest_kind === "number" ? `${w.word} [${w.suggest}?]` : w.suggest || w.word);
+  const lines = ["Corrected transcript", "", kept.join(" "), ""];
+  const notes = [];
+  for (const c of result.claims) notes.push([c.start, `${clock(c.start)}  Removed: "${c.text.replace(/[.,]$/, "")}". ${whatsThere(c)}`]);
+  for (const w of result.words.filter((w) => w.suggest)) {
+    notes.push([w.start, w.suggest_kind === "number"
+      ? `${clock(w.start)}  "${w.word}" may be "${w.suggest}". Listen before trusting this dose.`
+      : `${clock(w.start)}  "${w.word}" changed to "${w.suggest}", which fits the sound better.`]);
+  }
+  if (notes.length) lines.push("Changes (times are in the recording)", "", ...notes.sort((x, y) => x[0] - y[0]).map((n) => n[1]), "");
+  lines.push("Checked by Earwitness against the audio. Removed text had no matching speech. Listen to anything that matters.");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/plain" }));
+  a.download = "transcript-checked.txt";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+$("save").onclick = download;
+
 function whatsThere(c) {
   let s;
   if (c.heard) s = `The speech model only heard "${c.heard.toLowerCase()}" there.`;

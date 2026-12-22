@@ -208,3 +208,5 @@ kbd { font: 11px var(--mono); border: 1px solid var(--line); border-bottom-width
   .keys { display: none; }
   .try { flex-direction: column; align-items: stretch; }
 }
+
+.save { margin-left: auto; font-size: 14px; }
