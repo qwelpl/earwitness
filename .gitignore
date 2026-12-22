@@ -20,3 +20,7 @@ eval/primock/cache/
 deploy/frontier.vercel/
 eval/fareez/cache/
 eval/sbcsae/cache/
+
+# Santa Barbara Corpus results hold its transcripts; kept local
+eval/sbcsae/*
+!eval/sbcsae/.keep
