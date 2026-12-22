@@ -12,7 +12,7 @@ from fastapi.staticfiles import StaticFiles
 
 from .audio import SR, load
 from . import crosscheck
-from .check import acoustic, check, second_opinion_on, vad, whisper_transcribe
+from .check import acoustic, check, second_opinion_on, vad, whisper_segments
 
 ROOT = Path(__file__).resolve().parent.parent
 SAMPLES = ROOT / "samples"
@@ -115,8 +115,10 @@ def run_transcribe(
         except ValueError as e:
             raise HTTPException(422, str(e))
         t = time.time()
-        text = whisper_transcribe(x, model)
+        segments = whisper_segments(x, model)
+        text = " ".join(t for _, _, t in segments)
     return {"name": name, "model": model, "transcript": text,
+            "segments": [[round(a, 2), round(b, 2), t] for a, b, t in segments],
             "duration": round(len(x) / SR, 3), "seconds": round(time.time() - t, 2)}
 
 
@@ -126,12 +128,19 @@ def run_check(
     sample: str = Form(""),
     transcript: str = Form(""),
     model: str = Form("base.en"),
+    segments: str = Form(""),
 ):
     check_model(model)
     src, name = audio_source(audio, sample)
+    # Whisper's own segment times, when the transcript is Whisper's unedited,
+    # keep the alignment of long recordings on track (check() ignores them otherwise)
+    try:
+        segs = [(float(a), float(b), str(t)) for a, b, t in json.loads(segments)] if segments else None
+    except (ValueError, TypeError):
+        segs = None
     with lock:
         try:
-            r = check(src, transcript.strip() or None, model)
+            r = check(src, transcript.strip() or None, model, segments=segs)
         except ValueError as e:
             raise HTTPException(422, str(e))
     r["name"] = name

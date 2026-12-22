@@ -7,7 +7,7 @@ let result = null;
 let selected = -1;
 let stopAt = null;
 let flagIdx = -1;
-let whisperText = "";
+let whisperText = "", whisperSegments = null;
 
 const sec = (t) => (t == null ? "?" : t.toFixed(1) + "s");
 const pct = (v) => Math.round(v * 100) + "%";
@@ -240,6 +240,7 @@ $("go").onclick = async () => {
   $("try").disabled = false;
   if (!body) return (showFlag = autoCheck = false);
   whisperText = body.transcript;
+  whisperSegments = body.segments || null;
   $("paste").value = body.transcript;
   $("setup").hidden = true;
   $("stage").hidden = false;
@@ -257,6 +258,7 @@ $("verify").onclick = () => runCheck(whisperText, "transcribed by " + modelName(
 async function runCheck(text, from, button, status) {
   const fd = await audioForm();
   fd.append("transcript", text);
+  if (text === whisperText && whisperSegments) fd.append("segments", JSON.stringify(whisperSegments));
   const n = text.split(/\s+/).length;
   const body = await post("/api/check", fd, button, status, `Earwitness is checking ${n} words against the audio`);
   const flag = showFlag;

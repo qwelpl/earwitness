@@ -47,12 +47,28 @@ def vad():
     return _vad
 
 
-def whisper_transcribe(x, model="base.en"):
+def whisper_segments(x, model="base.en"):
+    """[(start, end, text)] from faster-whisper, as the app runs it."""
     from faster_whisper import WhisperModel
     if model not in _whisper:
         _whisper[model] = WhisperModel(model, device="cpu", compute_type="int8")
     segs, _ = _whisper[model].transcribe(x, vad_filter=False)
-    return " ".join(s.text.strip() for s in segs)
+    return [(s.start, s.end, s.text.strip()) for s in segs]
+
+
+def whisper_transcribe(x, model="base.en"):
+    return " ".join(t for _, _, t in whisper_segments(x, model))
+
+
+def segment_hints(segments):
+    """(word index, start seconds) for each Whisper segment, in transcript order."""
+    out, n = [], 0
+    for a, _, text in segments:
+        k = len(tokenize(text))
+        if k:
+            out.append((n, a))
+        n += k
+    return out
 
 
 def verdict(w):
@@ -259,13 +275,14 @@ def listened(audio, x, ac):
     return ac.log_probs(x)
 
 
-def check(audio, transcript=None, model="base.en", second_opinion=None):
+def check(audio, transcript=None, model="base.en", second_opinion=None, segments=None):
     t = time.time()
     x = load(audio) if not isinstance(audio, np.ndarray) else audio
     timings = {}
 
     if not transcript:
-        transcript = whisper_transcribe(x, model)
+        segments = whisper_segments(x, model)
+        transcript = " ".join(t for _, _, t in segments)
         source = f"whisper {model}"
     else:
         source = "pasted"
@@ -281,8 +298,13 @@ def check(audio, transcript=None, model="base.en", second_opinion=None):
     timings["vad"] = round(time.time() - t, 2)
 
     t = time.time()
-    align = score_anchored if len(x) > LONG * SR else score_words
-    words = align(tokenize(transcript), lp, ac.vocab, ac.blank)
+    if len(x) > LONG * SR:
+        hints = segment_hints(segments) if segments else None
+        if hints and hints and sum(len(tokenize(t)) for _, _, t in segments) != len(tokenize(transcript)):
+            hints = None  # segments don't belong to this transcript
+        words = score_anchored(tokenize(transcript), lp, ac.vocab, ac.blank, hints=hints)
+    else:
+        words = score_words(tokenize(transcript), lp, ac.vocab, ac.blank)
     timings["align"] = round(time.time() - t, 2)
 
     for w in words:

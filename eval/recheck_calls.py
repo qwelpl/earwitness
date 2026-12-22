@@ -58,7 +58,8 @@ def recheck(folder, models, part, of, only=None):
             if cur != r["name"]:
                 x, cur = load(str(data.audio(folder, r["name"]))), r["name"]
             t = time.time()
-            c = ew.check(x, r["whisper"] or "(nothing)")
+            # Whisper's segment times guide long alignment, as in the app
+            c = ew.check(x, r["whisper"] or "(nothing)", segments=r.get("segments"))
             r.update({"verdicts": "".join(CODE[w["verdict"]] for w in c["words"]),
                       "starts": [w["start"] for w in c["words"]], "ends": [w["end"] for w in c["words"]],
                       "support": [w["support"] for w in c["words"]],

@@ -17,6 +17,13 @@ SKIP_BASE = 3.0
 # long recordings are cut where at least RUN words in a row (LETTERS letters) are plainly heard;
 # shorter runs let common phrases ("I don't know") match in the wrong place
 RUN = 5
+# Whisper segment starts used to cut long unanchored stretches (see score_anchored)
+HINT_EARLY = 3.0
+HINT_LATE = 1.0
+PAUSE = 15  # frames of near-certain silence a cut sits in
+HINT_GAP = 30.0
+# how far a listener anchor may sit from Whisper's time for that segment
+HINT_TRUST = 30.0
 LETTERS = 16
 
 
@@ -219,18 +226,54 @@ def anchors(words, lp, vocab, blank, run=None):
     return out
 
 
-def score_anchored(words, lp, vocab, blank, window=60.0, most=150.0):
+def score_anchored(words, lp, vocab, blank, window=60.0, most=150.0, hints=None):
     """score_words for long audio, cut into pieces at words the listener plainly
     heard (see anchors()). Each piece is aligned closed, so a stretch of
     transcript with no sound behind it is skipped there instead of being smeared
     over the next minute of real speech. Pieces with no anchor for longer than
-    `most` seconds fall back to score_long."""
+    `most` seconds fall back to score_long.
+
+    hints are (word index, seconds) where Whisper said a segment starts. In busy
+    talk with several people the listener rarely hears five words in a row
+    cleanly, so anchors can be minutes apart and score_long drifts (on one dinner
+    recording it put a sentence 40 s late and struck the minute around it). Long
+    gaps between anchors are cut at Whisper's segment starts instead, a little
+    early so a segment that starts late still fits."""
     T = len(lp)
+    found = anchors(words, lp, vocab, blank)
+    if hints:
+        # a run heard in the wrong place (the same five words said again twenty
+        # minutes later) would squeeze everything before it into too little audio;
+        # drop anchors far from where Whisper put that part of the transcript
+        import bisect
+        idx = [k for k, _ in hints]
+        def near(i, f):
+            k = bisect.bisect_right(idx, i) - 1
+            return k < 0 or abs(f * FRAME_S - hints[k][1]) <= HINT_TRUST
+        found = [(i, f) for i, f in found if near(i, f)]
     cuts = [(0, 0)]  # (word index, frame) where each piece starts
-    for i, f in anchors(words, lp, vocab, blank):
+    for i, f in found:
         if f - cuts[-1][1] >= window / FRAME_S and i > cuts[-1][0]:
             cuts.append((i, max(cuts[-1][1] + 1, f - 5)))
     cuts.append((len(words), T))
+    if hints:
+        # cut only in a pause near the segment start, so no word is split between pieces
+        quiet = np.convolve(np.exp(lp[:, blank]), np.ones(PAUSE) / PAUSE, mode="same")
+        filled = [cuts[0]]
+        for (i, f), (j, g) in zip(cuts, cuts[1:]):
+            if (g - f) * FRAME_S > most:
+                for k, sec in hints:
+                    lo, hi = max(0, int((sec - HINT_EARLY) / FRAME_S)), min(T, int((sec + HINT_LATE) / FRAME_S))
+                    if hi <= lo:
+                        continue
+                    h = lo + int(np.argmax(quiet[lo:hi]))
+                    if quiet[h] < 0.95:
+                        continue
+                    last_i, last_f = filled[-1]
+                    if last_i < k < j and h - last_f >= HINT_GAP / FRAME_S and g - h >= HINT_GAP / FRAME_S:
+                        filled.append((k, h))
+            filled.append((j, g))
+        cuts = filled
     out = []
     for (i, f), (j, g) in zip(cuts, cuts[1:]):
         if i == j:
