@@ -44,14 +44,17 @@ def start_prefetch():
         threading.Thread(target=prefetch, daemon=True).start()
 
 
+loaded = {}
+
+
 def prefetch():
+    t = time.time()
     try:
         # the one-click sample needs Whisper first, so it loads first
-        whisper_model(MODELS[0])
-        acoustic()
-        vad()
-        if second_opinion_on():
-            crosscheck.recognizer()
+        for name, f in [("whisper", lambda: whisper_model(MODELS[0])), ("listener", acoustic), ("vad", vad),
+                        ("second", crosscheck.recognizer if second_opinion_on() else lambda: None)]:
+            f()
+            loaded[name] = round(time.time() - t, 1)
     except Exception as e:  # the request path loads them again and reports errors properly
         print("prefetch failed:", e, flush=True)
 
@@ -70,7 +73,15 @@ def info():
     # the page asks for this as it opens, so a cold instance starts loading now
     if os.environ.get("EARWITNESS_LAZY"):
         start_prefetch()
-    return {"second_opinion": second_opinion_on()}
+    return {"second_opinion": second_opinion_on(), "loaded": loaded}
+
+
+@app.get("/api/warm")
+def warm_up():
+    # a serverless instance only runs while it answers a request, so the page asks
+    # for this as it opens and the models load while the visitor reads
+    prefetch()
+    return {"loaded": loaded}
 
 
 @app.get("/api/samples")

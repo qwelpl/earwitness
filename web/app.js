@@ -30,6 +30,8 @@ async function loadInfo() {
     (info.second_opinion ? ` Genuine conversation is harder: on 56 real, unscripted recordings (Santa Barbara Corpus, 21.8 hours, busy rooms and two real medical visits) it caught 8 of 14 made-up passages in a hand-checked sample, with about 12 false alarms an hour.` : "");
 }
 
+fetch("/api/warm").catch(() => {});
+
 async function loadSamples() {
   const list = await (await fetch("/api/samples")).json();
   const box = $("samples");
