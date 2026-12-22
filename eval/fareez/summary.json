@@ -1,81 +1,86 @@
 {
  "tiny.en": {
-  "consultations": 12,
-  "hours": 2.14,
-  "words": 14992,
-  "hallucinating_transcripts": 12,
-  "tp": 12,
-  "fn": 123,
-  "fp": 70,
-  "tn": 14151,
-  "sub_flagged": 14,
-  "sub": 636,
+  "consultations": 48,
+  "hours": 9.39,
+  "words": 64649,
+  "hallucinating_transcripts": 47,
+  "tp": 19,
+  "fn": 591,
+  "fp": 111,
+  "tn": 61342,
+  "sub_flagged": 29,
+  "sub": 2583,
   "precision": 0.146,
-  "recall": 0.089,
-  "false_flag_rate": 0.005,
-  "passages": 0,
+  "recall": 0.031,
+  "false_flag_rate": 0.002,
+  "passages": 12,
   "tags": {
-   "ok": 13684,
-   "substituted": 636,
-   "inserted": 116,
-   "filler": 344,
-   "manual": 155,
-   "reordered": 19,
-   "dup:0": 18,
-   "dup:1": 10,
-   "dup:2": 4,
-   "dup:3": 4,
-   "dup:4": 2
+   "ok": 59907,
+   "substituted": 2583,
+   "inserted": 546,
+   "filler": 1115,
+   "manual": 260,
+   "reordered": 107,
+   "dup:0": 63,
+   "dup:1": 24,
+   "dup:2": 24,
+   "dup:3": 13,
+   "dup:4": 7
   },
-  "whisper_seconds": 234,
-  "check_seconds": 669,
-  "passages_caught": 0,
-  "passages_missed": 0,
-  "short_insertions": 154,
-  "short_caught": 12,
+  "whisper_seconds": 1170,
+  "check_seconds": 3049,
+  "passages_caught": 2,
+  "passages_missed": 9,
+  "short_insertions": 631,
+  "short_caught": 13,
   "false_alarms": {
-   "1": 50,
-   "2": 4,
-   "3": 3
-  }
+   "1": 53,
+   "3": 7,
+   "2": 16
+  },
+  "events": 10,
+  "events_caught": 2
  },
  "base.en": {
-  "consultations": 12,
-  "hours": 2.14,
-  "words": 14523,
-  "hallucinating_transcripts": 12,
-  "tp": 21,
-  "fn": 100,
-  "fp": 81,
-  "tn": 13951,
-  "sub_flagged": 16,
-  "sub": 370,
-  "precision": 0.206,
-  "recall": 0.174,
-  "false_flag_rate": 0.006,
-  "passages": 2,
+  "consultations": 48,
+  "hours": 9.39,
+  "words": 63635,
+  "hallucinating_transcripts": 47,
+  "tp": 45,
+  "fn": 532,
+  "fp": 134,
+  "tn": 61271,
+  "sub_flagged": 33,
+  "sub": 1653,
+  "precision": 0.251,
+  "recall": 0.078,
+  "false_flag_rate": 0.002,
+  "passages": 11,
   "tags": {
-   "ok": 13698,
-   "reordered": 25,
-   "substituted": 370,
-   "inserted": 107,
-   "dup:0": 16,
-   "filler": 143,
-   "manual": 152,
-   "dup:1": 4,
-   "dup:2": 4,
-   "dup:3": 4
+   "ok": 60234,
+   "reordered": 92,
+   "substituted": 1653,
+   "inserted": 512,
+   "dup:0": 72,
+   "filler": 746,
+   "manual": 268,
+   "dup:1": 24,
+   "dup:2": 18,
+   "dup:3": 16
   },
-  "whisper_seconds": 412,
-  "check_seconds": 28,
-  "passages_caught": 1,
-  "passages_missed": 1,
-  "short_insertions": 117,
-  "short_caught": 12,
+  "whisper_seconds": 2043,
+  "check_seconds": 72,
+  "passages_caught": 4,
+  "passages_missed": 6,
+  "short_insertions": 571,
+  "short_caught": 19,
   "false_alarms": {
-   "1": 56,
-   "2": 5
-  }
+   "2": 22,
+   "1": 49,
+   "3": 4
+  },
+  "events": 9,
+  "events_caught": 3
  },
  "false_alarms_3plus": [
   {
@@ -100,6 +105,70 @@
    "start": 530.58,
    "text": "uh, uh, uh,",
    "reference": "Family history. Do you do you have any medical conditions that run in your family? Uh, like I don't, I don't think so. I guess my dad my dad has like high blood pressure, yeah, I don't think there's anything",
+   "overlap": false
+  },
+  {
+   "name": "RES0057",
+   "model": "tiny.en",
+   "start": 423.24,
+   "text": "Okay. All right.",
+   "reference": "about yet? No, as you mentioned, the headache's there too, then yeah, that's everything. OK, umm, alright, can you tell me about your past medical history? Do you have any medical conditions? Yeah, I have asthma and GERD I think.",
+   "overlap": false
+  },
+  {
+   "name": "RES0057",
+   "model": "tiny.en",
+   "start": 724.0,
+   "text": "uh, uh, uh,",
+   "reference": "with you. Does that sound good to you? Yeah, that sounds great. Thank you. OK alright.",
+   "overlap": false
+  },
+  {
+   "name": "RES0097",
+   "model": "base.en",
+   "start": 549.14,
+   "text": "birth history, were there",
+   "reference": "Uhm, no. OK, so meeting all milestones and? Yeah. OK. And in regards to, uhm, birth history, were there any complications throughout pregnancy or, or at birth? Uhm, no, nothing at birth or during pregnancy, but he did start having",
+   "overlap": false
+  },
+  {
+   "name": "RES0097",
+   "model": "base.en",
+   "start": 550.12,
+   "text": "complications throughout pregnancy or, or",
+   "reference": "all milestones and? Yeah. OK. And in regards to, uhm, birth history, were there any complications throughout pregnancy or, or at birth? Uhm, no, nothing at birth or during pregnancy, but he did start having lots of respiratory infections, which",
+   "overlap": false
+  },
+  {
+   "name": "RES0194",
+   "model": "tiny.en",
+   "start": 75.32,
+   "text": "generally achy, okay.",
+   "reference": "your muscle aches? It's like kind of all over the feel, just generally achy. OK, generally ache, OK. And are you getting any kind of headaches or anything like that? Yeah, I've had this headache as well. It's kind of",
+   "overlap": false
+  },
+  {
+   "name": "RES0194",
+   "model": "tiny.en",
+   "start": 264.88,
+   "text": "no, no, no.",
+   "reference": "of taste or smell? Um. Ah no. No. Any night sweats or fatigue? I. No no no.. OK um, any changes in your bowel movements, like any diarrhea or constipation? Uh yeah, I have had I actually had um. You",
+   "overlap": false
+  },
+  {
+   "name": "RES0194",
+   "model": "base.en",
+   "start": 75.32,
+   "text": "generally achy. Okay",
+   "reference": "your muscle aches? It's like kind of all over the feel, just generally achy. OK, generally ache, OK. And are you getting any kind of headaches or anything like that? Yeah, I've had this headache as well. It's kind of",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "base.en",
+   "start": 644.1,
+   "text": "Okay. Okay. Okay.",
+   "reference": "the public health nurse should tell you what to do if your results are positive. OK, OK no, that sounds fair, All right. Well, let's do a physical exam and then go from there. OK. Thank you. You're welcome.",
    "overlap": false
   }
  ],
@@ -129,6 +198,279 @@
    "reference": "at all? Oh no. OK, and have you noticed any blood in your stools? No. Have you, you haven't had any palpitations or chest pain or anything of that sort? No. Alright um can you tell me about your past",
    "medical": [],
    "note": "the other half of the doubled question: one copy of \"have you noticed any blood in your stool\" is invented"
+  },
+  {
+   "name": "MSK0007",
+   "model": "base.en",
+   "start": 719.28,
+   "end": 721.48,
+   "whisper": "Having pain there",
+   "invented": 3,
+   "struck": "",
+   "caught": 0,
+   "reference": "it it sounds like with the medial aspect of your elbow having pain there over the last several months and some of the physical exam maneuvers, such as like passive wrist extension, resisted wrist flexion as well as pronation and",
+   "medical": [],
+   "note": "a second copy of 'having pain there'; the reference and Parakeet have it once [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+  },
+  {
+   "name": "MSK0020",
+   "model": "tiny.en",
+   "start": 783.6,
+   "end": 790.48,
+   "whisper": "one does that",
+   "invented": 3,
+   "struck": "",
+   "caught": 0,
+   "reference": "Yeah, OK. Alright, and how about when you point your toes to the ceiling? No, that's fine. I can do that. And then how about when you point your toes to the ground? Yeah no issues. OK, so no pain",
+   "medical": [],
+   "note": "neither the reference nor Parakeet has 'one does that' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+  },
+  {
+   "name": "MSK0020",
+   "model": "base.en",
+   "start": 788.64,
+   "end": 790.64,
+   "whisper": "I can do that. I can do that.",
+   "invented": 4,
+   "struck": "I can do that.",
+   "caught": 4,
+   "reference": "Alright, and how about when you point your toes to the ceiling? No, that's fine. I can do that. And then how about when you point your toes to the ground? Yeah no issues. OK, so no pain or limited",
+   "medical": [],
+   "note": "'I can do that' written twice, said once (reference and Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+  },
+  {
+   "name": "MSK0021",
+   "model": "tiny.en",
+   "start": 256.0,
+   "end": 259.0,
+   "whisper": "Okay. Any changes in your bowel movements?",
+   "invented": 7,
+   "struck": "",
+   "caught": 0,
+   "reference": "Any changes in your bowel movements? Nope, I haven't had any diarrhea or any blood. OK, any changes in your urination? No. No, OK. Alright, and are you otherwise healthy or do you have any longstanding medical conditions? I do",
+   "medical": [],
+   "note": "Whisper loops the bowel-movement question and answer; said once [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+  },
+  {
+   "name": "MSK0021",
+   "model": "tiny.en",
+   "start": 260.0,
+   "end": 263.0,
+   "whisper": "I haven't had any diarrhea",
+   "invented": 5,
+   "struck": "",
+   "caught": 0,
+   "reference": "Any changes in your bowel movements? Nope, I haven't had any diarrhea or any blood. OK, any changes in your urination? No. No, OK. Alright, and are you otherwise healthy or do you have any longstanding medical conditions? I do",
+   "medical": [],
+   "note": "same loop, second copy of the answer [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+  },
+  {
+   "name": "MSK0021",
+   "model": "tiny.en",
+   "start": 260.0,
+   "end": 264.0,
+   "whisper": "any blood. Okay.",
+   "invented": 3,
+   "struck": "",
+   "caught": 0,
+   "reference": "Any changes in your bowel movements? Nope, I haven't had any diarrhea or any blood. OK, any changes in your urination? No. No, OK. Alright, and are you otherwise healthy or do you have any longstanding medical conditions? I do",
+   "medical": [],
+   "note": "same loop, second copy of the answer [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+  },
+  {
+   "name": "MSK0029",
+   "model": "tiny.en",
+   "start": 958.96,
+   "end": 964.96,
+   "whisper": "All right. Pip",
+   "invented": 3,
+   "struck": "All right.",
+   "caught": 2,
+   "reference": "ear is touching your right shoulder? Um yeah, I get there's a little bit of a pain in the muscles on the left side when I'm doing that OK, and then how about when you do the opposite? Touch your",
+   "medical": [],
+   "note": "neither the reference nor Parakeet has 'all right' here; 'pip' is 'a pain' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+  },
+  {
+   "name": "RES0063",
+   "model": "base.en",
+   "start": 716.68,
+   "end": 731.64,
+   "whisper": "even if you get the even if you get the",
+   "invented": 5,
+   "struck": "",
+   "caught": 0,
+   "reference": "those vaccines, but I'll do that from now on. Yeah, it's a good idea, and even if you get the flu, your symptoms won't be as severe if you have the vaccine, so it's definitely something to consider. OK, alright",
+   "medical": [],
+   "note": "'even if you get the' written twice, said once (reference and Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+  },
+  {
+   "name": "RES0064",
+   "model": "tiny.en",
+   "start": 168.12,
+   "end": 177.8,
+   "whisper": "I don't know like",
+   "invented": 4,
+   "struck": "",
+   "caught": 0,
+   "reference": "and how about shortness of breath or wheezing? No, nothing like that. Chest pain? No. Feeling like his heart is racing? No. Swelling in his limbs? No. I haven't noticed anything like that. OK, dizziness or fainting spells? No. Headaches?",
+   "medical": [],
+   "note": "neither the reference nor Parakeet has 'I don't know' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+  },
+  {
+   "name": "RES0067",
+   "model": "tiny.en",
+   "start": 442.0,
+   "end": 444.0,
+   "whisper": "Each year. Each year.",
+   "invented": 4,
+   "struck": "",
+   "caught": 0,
+   "reference": "can arrange to do that for you too. OK, great, that sounds great. Thank you. You too.",
+   "medical": [],
+   "note": "'Each year. Each year.' at the end; reference and Parakeet have one 'You too' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+  },
+  {
+   "name": "RES0093",
+   "model": "tiny.en",
+   "start": 360.4,
+   "end": 371.28,
+   "whisper": "All right, it, all right,",
+   "invented": 5,
+   "struck": "All right,",
+   "caught": 2,
+   "reference": "stomach, I think, like Pantoprazole. OK, and uh, how well has your gerd been controlled? Uh, it kind of, it bugs me most days, its not so bad, I mean, sometimes I'll get a little bit of heartburn and acid",
+   "medical": [],
+   "note": "neither the reference nor Parakeet has 'all right, all right' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+  },
+  {
+   "name": "RES0097",
+   "model": "base.en",
+   "start": 543.0,
+   "end": 558.0,
+   "whisper": "No. Okay. And in regards to birth history, were there any complications throughout pregnancy",
+   "invented": 14,
+   "struck": "No. Okay. And in regards to birth",
+   "caught": 7,
+   "reference": "regards to, uhm, birth history, were there any complications throughout pregnancy or, or at birth? Uhm, no, nothing at birth or during pregnancy, but he did start having lots of respiratory infections, which is when the pediatrician did that test.",
+   "medical": [],
+   "note": "the birth-history question written twice, said once (reference and Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+  },
+  {
+   "name": "RES0097",
+   "model": "base.en",
+   "start": 555.0,
+   "end": 558.0,
+   "whisper": "or at birth?",
+   "invented": 3,
+   "struck": "or (other copy)",
+   "caught": 1,
+   "reference": "regards to, uhm, birth history, were there any complications throughout pregnancy or, or at birth? Uhm, no, nothing at birth or during pregnancy, but he did start having lots of respiratory infections, which is when the pediatrician did that test.",
+   "medical": [],
+   "note": "end of the same repeated question [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+  },
+  {
+   "name": "RES0097",
+   "model": "base.en",
+   "start": 736.0,
+   "end": 742.0,
+   "whisper": "Good. Good. Good. Great. Good. Okay.",
+   "invented": 6,
+   "struck": "Good. Good. Good. Great. Good. Okay.",
+   "caught": 6,
+   "reference": "physical exam, check some vitals and go from there. Ok, Ok, sounds good, thank you.",
+   "medical": [],
+   "note": "a loop after the last words; reference and Parakeet have 'That's good, thank you' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+  },
+  {
+   "name": "RES0103",
+   "model": "tiny.en",
+   "start": 417.88,
+   "end": 421.6,
+   "whisper": "I don't know,",
+   "invented": 3,
+   "struck": "",
+   "caught": 0,
+   "reference": "after the pregnancy? No, it was a vaginal delivery at 38 weeks and she was a normal weight. We were able to go home right away with with no complications. So yeah, things were good. OK, and currently who does",
+   "medical": [],
+   "note": "neither the reference nor Parakeet has 'I don't know' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+  },
+  {
+   "name": "RES0103",
+   "model": "base.en",
+   "start": 417.88,
+   "end": 421.6,
+   "whisper": "I don't know,",
+   "invented": 3,
+   "struck": "",
+   "caught": 0,
+   "reference": "after the pregnancy? No, it was a vaginal delivery at 38 weeks and she was a normal weight. We were able to go home right away with with no complications. So yeah, things were good. OK, and currently who does",
+   "medical": [],
+   "note": "neither the reference nor Parakeet has 'I don't know' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+  },
+  {
+   "name": "RES0105",
+   "model": "tiny.en",
+   "start": 305.76,
+   "end": 313.84,
+   "whisper": "Okay. All right,",
+   "invented": 3,
+   "struck": "All right,",
+   "caught": 2,
+   "reference": "hour away. OK. Anyone sick around you recently? No, I don't, I don't think so. And is there, are you having any headache or nausea or vomiting? No, I haven't had anything like that. OK. And besides the time you",
+   "medical": [],
+   "note": "neither the reference nor Parakeet has 'all right' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+  },
+  {
+   "name": "RES0169",
+   "model": "tiny.en",
+   "start": 343.2,
+   "end": 344.0,
+   "whisper": "I don't know.",
+   "invented": 3,
+   "struck": "",
+   "caught": 0,
+   "reference": "couple of other more general questions. Do you feel safe at home? I do, yeah. We have a good a good relationship. I'm glad, I'm glad, and an anything that we discuss will see confidential between you and me, unless",
+   "medical": [],
+   "note": "neither the reference nor Parakeet has 'I don't know' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+  },
+  {
+   "name": "RES0208",
+   "model": "tiny.en",
+   "start": 428.88,
+   "end": 432.56,
+   "whisper": "Sure, I use",
+   "invented": 3,
+   "struck": "",
+   "caught": 0,
+   "reference": "take avodart. OK. And for the the reflux I take a tums here and there I used to be on a medication, but it seemed like I kind of figured out the foods that were going to help, so I",
+   "medical": [],
+   "note": "neither the reference nor Parakeet has 'sure, I use' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+  },
+  {
+   "name": "RES0208",
+   "model": "base.en",
+   "start": 205.0,
+   "end": 213.0,
+   "whisper": "of headaches. Okay.",
+   "invented": 3,
+   "struck": "",
+   "caught": 0,
+   "reference": "don't think I'm getting any more than usual, but I have had a little bit. OK. Is the headache that you've had different in quality from the headaches that you usually get? I mean, I don't know, I don't know.",
+   "medical": [],
+   "note": "neither the reference nor Parakeet has 'of headaches' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+  },
+  {
+   "name": "RES0208",
+   "model": "base.en",
+   "start": 404.0,
+   "end": 409.0,
+   "whisper": "aren't, that aren't",
+   "invented": 3,
+   "struck": "",
+   "caught": 0,
+   "reference": "it's not cancer but. So just those two things that aren't that aren't there that really big deal they don't affect my life too much. Are you taking any medications for either problem? I take avodart. OK. And for the",
+   "medical": [],
+   "note": "extra copies of 'that aren't'; reference and Parakeet have fewer [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
   }
  ],
  "set_aside": [
@@ -170,7 +512,7 @@
    "whisper": "Okay, all right, thank you.",
    "verdict": "real",
    "why": "closing words after the transcript ends; both models write them",
-   "struck": "all right,"
+   "struck": ""
   },
   {
    "key": "CAR0002 base.en 547",
@@ -491,111 +833,587 @@
    "verdict": "real",
    "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it",
    "struck": ""
+  },
+  {
+   "key": "MSK0007 tiny.en 879",
+   "at": "8:04.8",
+   "whisper": "know. Okay How about",
+   "verdict": "real",
+   "why": "Parakeet hears 'I know. Okay. How about' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "MSK0013 tiny.en 1416",
+   "at": "13:21.9",
+   "whisper": "get yeah you'll",
+   "verdict": "real",
+   "why": "Parakeet hears 'yeah, you'll' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "MSK0020 tiny.en 834",
+   "at": "8:08.1",
+   "whisper": "No okay how about",
+   "verdict": "real",
+   "why": "Parakeet hears 'No. Okay. How about' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "MSK0020 tiny.en 1002",
+   "at": "9:39.0",
+   "whisper": "actually feed the form of these are",
+   "verdict": "misheard",
+   "why": "garbled 'any atrophy, deformities' (Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "MSK0020 tiny.en 1523",
+   "at": "13:55.8",
+   "whisper": "that that that",
+   "verdict": "real",
+   "why": "Parakeet hears 'that that' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "MSK0020 base.en 835",
+   "at": "8:15.6",
+   "whisper": "No. Okay. How about",
+   "verdict": "real",
+   "why": "Parakeet hears 'No. Okay. How about' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "MSK0021 tiny.en 1093",
+   "at": "9:13.0",
+   "whisper": "On your left knee. Okay.",
+   "verdict": "real",
+   "why": "Parakeet hears 'On your left knee. Okay.' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "MSK0029 tiny.en 1995",
+   "at": "16:51.0",
+   "whisper": "that's not, not as",
+   "verdict": "misheard",
+   "why": "garbled 'so I was' (Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "MSK0029 base.en 1990",
+   "at": "16:44.4",
+   "whisper": "so I was",
+   "verdict": "real",
+   "why": "Parakeet hears 'So I was' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "MSK0036 tiny.en 1061",
+   "at": "9:53.9",
+   "whisper": "accountant but I'm self-employed so",
+   "verdict": "real",
+   "why": "the cleaned transcript drops it; Parakeet hears it [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "MSK0036 tiny.en 1067",
+   "at": "9:53.9",
+   "whisper": "have taken some",
+   "verdict": "real",
+   "why": "the cleaned transcript drops it; Parakeet hears it [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "MSK0036 base.en 1066",
+   "at": "9:53.8",
+   "whisper": "accountant, but I'm self-employed. So I've taken some",
+   "verdict": "real",
+   "why": "the cleaned transcript drops it; Parakeet hears it [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0008 tiny.en 805",
+   "at": "6:49.0",
+   "whisper": "load a pain. Okay. Okay. And,",
+   "verdict": "misheard",
+   "why": "'amlodipine. Okay. Okay. And' (Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0008 tiny.en 932",
+   "at": "7:42.0",
+   "whisper": "that's GLT2 inhibitor. You think anything else?",
+   "verdict": "misheard",
+   "why": "'an SGLT2 inhibitor, you think anything else' (Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0008 base.en 821",
+   "at": "6:49.0",
+   "whisper": "load a pain. Okay. Okay. Okay. And,",
+   "verdict": "misheard",
+   "why": "'amlodipine. Okay. Okay. And' (Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0008 base.en 949",
+   "at": "7:39.0",
+   "whisper": "an SGLT2 inhibitor.",
+   "verdict": "real",
+   "why": "the cleaned transcript drops it; Parakeet hears it [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0008 base.en 953",
+   "at": "7:45.0",
+   "whisper": "think anything else?",
+   "verdict": "real",
+   "why": "the cleaned transcript drops it; Parakeet hears it [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0008 base.en 1142",
+   "at": "9:11.0",
+   "whisper": "go and go",
+   "verdict": "real",
+   "why": "Parakeet hears 'go go and go' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0011 tiny.en 1364",
+   "at": "13:50.8",
+   "whisper": "see each other. And like we live",
+   "verdict": "real",
+   "why": "the cleaned transcript drops it; Parakeet hears it [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0011 tiny.en 1372",
+   "at": "13:53.4",
+   "whisper": "the same apartment building and often",
+   "verdict": "real",
+   "why": "the cleaned transcript drops it; Parakeet hears it [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0011 tiny.en 1382",
+   "at": "13:58.1",
+   "whisper": "we're just like friends.",
+   "verdict": "real",
+   "why": "the cleaned transcript drops it; Parakeet hears it [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0011 base.en 1365",
+   "at": "13:51.5",
+   "whisper": "mean, we we see each other and like we live",
+   "verdict": "real",
+   "why": "the cleaned transcript drops it; Parakeet hears it [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0011 base.en 1376",
+   "at": "13:51.5",
+   "whisper": "the same apartment building and often have meals together,",
+   "verdict": "real",
+   "why": "the cleaned transcript drops it; Parakeet hears it [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0011 base.en 1386",
+   "at": "13:51.5",
+   "whisper": "we're just like friends.",
+   "verdict": "real",
+   "why": "the cleaned transcript drops it; Parakeet hears it [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0015 base.en 583",
+   "at": "5:02.1",
+   "whisper": "Nope. That's what I throw. That's what I throw.",
+   "verdict": "misheard",
+   "why": "'no sore throat. No sore throat' (reference and Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0015 base.en 904",
+   "at": "7:58.3",
+   "whisper": "sweat likes falling.",
+   "verdict": "misheard",
+   "why": "'no leg swelling' (reference) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0057 tiny.en 118",
+   "at": "0:57.0",
+   "whisper": "I'm so sorry if I'm like,",
+   "verdict": "misheard",
+   "why": "'I would say if I if I'm like' (Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0057 tiny.en 273",
+   "at": "2:27.0",
+   "whisper": "any blood or",
+   "verdict": "real",
+   "why": "Parakeet hears 'any blood or' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0057 tiny.en 568",
+   "at": "4:58.0",
+   "whisper": "high felt a bit",
+   "verdict": "real",
+   "why": "Parakeet hears 'I've felt a bit' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0057 tiny.en 575",
+   "at": "5:03.0",
+   "whisper": "any sort of",
+   "verdict": "real",
+   "why": "Parakeet hears 'any sort of' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0057 tiny.en 636",
+   "at": "5:44.0",
+   "whisper": "are you being,",
+   "verdict": "real",
+   "why": "Parakeet hears 'are you being' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0057 tiny.en 835",
+   "at": "7:56.0",
+   "whisper": "a need to. I see.",
+   "verdict": "misheard",
+   "why": "garbled speech, Parakeet hears 'I have a deal too. I see.' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0057 tiny.en 1178",
+   "at": "11:24.0",
+   "whisper": "All right. All right.",
+   "verdict": "real",
+   "why": "Parakeet hears 'All right, all right' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0057 tiny.en 1246",
+   "at": "12:01.0",
+   "whisper": "Okay. All right. So,",
+   "verdict": "real",
+   "why": "Parakeet hears 'Okay. All right. So' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0057 base.en 119",
+   "at": "0:57.0",
+   "whisper": "if I'm like...",
+   "verdict": "real",
+   "why": "Parakeet hears 'if I'm like' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0057 base.en 542",
+   "at": "4:57.0",
+   "whisper": "I felt a bit, I felt a bit",
+   "verdict": "real",
+   "why": "Parakeet hears 'I felt a bit, I have felt a bit' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0057 base.en 803",
+   "at": "7:55.0",
+   "whisper": "I haven't eaten too. I see,",
+   "verdict": "misheard",
+   "why": "garbled speech, Parakeet hears 'I have a D2. I see.' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0057 base.en 1135",
+   "at": "11:24.0",
+   "whisper": "All right. All right.",
+   "verdict": "real",
+   "why": "Parakeet hears 'All right, all right' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0063 tiny.en 1312",
+   "at": "10:47.6",
+   "whisper": "we can't fit you with",
+   "verdict": "misheard",
+   "why": "'we can't treat you with' (Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0063 tiny.en 1462",
+   "at": "11:51.9",
+   "whisper": "I just never",
+   "verdict": "real",
+   "why": "Parakeet hears 'I just I just never' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0063 base.en 184",
+   "at": "1:28.6",
+   "whisper": "bit just even",
+   "verdict": "real",
+   "why": "Parakeet hears 'just even' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0063 base.en 959",
+   "at": "8:26.8",
+   "whisper": "I know it's",
+   "verdict": "misheard",
+   "why": "'No, it's' (Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0063 base.en 1262",
+   "at": "10:43.9",
+   "whisper": "we can't refute you with",
+   "verdict": "misheard",
+   "why": "'we can't treat you with' (Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0063 base.en 1413",
+   "at": "11:50.0",
+   "whisper": "I just never",
+   "verdict": "real",
+   "why": "Parakeet hears 'I just I just never' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0064 tiny.en 418",
+   "at": "3:38.7",
+   "whisper": "Yeah they've been normal no diarrhea or constipation. Okay",
+   "verdict": "real",
+   "why": "the cleaned transcript drops it; Parakeet hears it [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0064 base.en 219",
+   "at": "1:40.6",
+   "whisper": "we did he",
+   "verdict": "misheard",
+   "why": "'No, we I think' (Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0064 base.en 429",
+   "at": "3:36.6",
+   "whisper": "yeah they've been normal no diarrhea or constipation okay",
+   "verdict": "real",
+   "why": "the cleaned transcript drops it; Parakeet hears it [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0064 base.en 475",
+   "at": "4:01.8",
+   "whisper": "and more loose food",
+   "verdict": "real",
+   "why": "Parakeet hears 'and more loose food' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0064 base.en 580",
+   "at": "4:45.4",
+   "whisper": "tatonal or tatonal",
+   "verdict": "misheard",
+   "why": "'Tylenol or Tylenol' (Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0067 tiny.en 66",
+   "at": "0:29.0",
+   "whisper": "loss of my tractor",
+   "verdict": "misheard",
+   "why": "'the last time I checked' (reference and Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0067 tiny.en 128",
+   "at": "0:59.0",
+   "whisper": "and I was",
+   "verdict": "misheard",
+   "why": "'now it's' (Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0067 tiny.en 838",
+   "at": "6:45.0",
+   "whisper": "a higher, like more",
+   "verdict": "real",
+   "why": "Parakeet hears 'a higher like more' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0067 base.en 125",
+   "at": "0:56.4",
+   "whisper": "and I was",
+   "verdict": "misheard",
+   "why": "'now it's' (Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0067 base.en 838",
+   "at": "6:48.6",
+   "whisper": "a higher like more",
+   "verdict": "real",
+   "why": "Parakeet hears 'a higher like more' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0085 tiny.en 110",
+   "at": "0:49.0",
+   "whisper": "I it all",
+   "verdict": "real",
+   "why": "Parakeet hears 'I it all' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0093 tiny.en 212",
+   "at": "2:07.9",
+   "whisper": "it will stick around and get the mail. No problem. Yeah. Okay.",
+   "verdict": "misheard",
+   "why": "'able to go out and get the mail, no problem. Yeah. Okay.' (Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0093 tiny.en 1546",
+   "at": "13:24.8",
+   "whisper": "so if you're",
+   "verdict": "real",
+   "why": "Parakeet hears 'so if you're' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0093 base.en 206",
+   "at": "2:11.5",
+   "whisper": "take a road and get the mail.",
+   "verdict": "misheard",
+   "why": "'able to go out and get the mail' (Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0093 base.en 214",
+   "at": "2:11.5",
+   "whisper": "no problem Yeah Okay",
+   "verdict": "real",
+   "why": "Parakeet hears 'no problem. Yeah. Okay.' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0093 base.en 1428",
+   "at": "13:26.1",
+   "whisper": "so if you're",
+   "verdict": "real",
+   "why": "Parakeet hears 'so if you're' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0097 tiny.en 233",
+   "at": "2:05.2",
+   "whisper": "he's asked the stuff",
+   "verdict": "misheard",
+   "why": "'he has the stuffy nose' (reference) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0103 base.en 453",
+   "at": "4:04.2",
+   "whisper": "I don't know,",
+   "verdict": "real",
+   "why": "Parakeet hears 'I don't know' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0105 tiny.en 152",
+   "at": "1:04.8",
+   "whisper": "little side of",
+   "verdict": "misheard",
+   "why": "'you've also had a' (reference and Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0168 tiny.en 549",
+   "at": "4:33.1",
+   "whisper": "use the the",
+   "verdict": "real",
+   "why": "Parakeet hears 'use the' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0169 tiny.en 162",
+   "at": "1:39.6",
+   "whisper": "faster it is.",
+   "verdict": "misheard",
+   "why": "garbled 'yeah, yeah, sorry' (reference) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0194 tiny.en 42",
+   "at": "0:17.0",
+   "whisper": "Okay, so what kind of started first the cough",
+   "verdict": "real",
+   "why": "the cleaned transcript drops the question; Parakeet hears it [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0194 base.en 41",
+   "at": "0:17.0",
+   "whisper": "Okay so what kind of started first the cough or the aches?",
+   "verdict": "real",
+   "why": "the cleaned transcript drops the question; Parakeet hears it [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0208 tiny.en 898",
+   "at": "7:45.4",
+   "whisper": "to if it",
+   "verdict": "misheard",
+   "why": "'to visit' (Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0208 tiny.en 1051",
+   "at": "8:51.8",
+   "whisper": "Yeah Okay, I was down right",
+   "verdict": "real",
+   "why": "Parakeet hears 'yeah. Okay. I was dumb, right?' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0208 base.en 957",
+   "at": "7:44.0",
+   "whisper": "to visit that.",
+   "verdict": "real",
+   "why": "Parakeet hears 'to visit' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0208 base.en 1109",
+   "at": "8:53.0",
+   "whisper": "Yeah. Okay. I was down. Right.",
+   "verdict": "real",
+   "why": "Parakeet hears 'yeah. Okay. I was dumb, right?' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
+  },
+  {
+   "key": "RES0214 tiny.en 624",
+   "at": "4:55.7",
+   "whisper": "cold So I'm pretty",
+   "verdict": "misheard",
+   "why": "'colds, I'm pre-diabetic' (reference and Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]",
+   "struck": ""
   }
  ],
  "false_flags": [
   {
    "name": "CAR0002",
-   "model": "tiny.en",
-   "word": "Okay,",
-   "start": 283.54,
-   "support": 0.0,
-   "speech": 0.23,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0002",
-   "model": "tiny.en",
-   "word": "Okay,",
-   "start": 361.62,
-   "support": 0.0,
-   "speech": 0.27,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0002",
-   "model": "tiny.en",
-   "word": "Okay,",
-   "start": 368.48,
-   "support": 0.0,
-   "speech": 0.28,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0002",
-   "model": "tiny.en",
-   "word": "Okay,",
-   "start": 380.12,
-   "support": 0.0,
-   "speech": 0.23,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0002",
-   "model": "tiny.en",
-   "word": "all",
-   "start": 529.32,
-   "support": 0.0,
-   "speech": 0.62,
-   "tag": "manual",
-   "overlap": false
-  },
-  {
-   "name": "CAR0002",
-   "model": "tiny.en",
-   "word": "right,",
-   "start": 529.32,
-   "support": 0.0,
-   "speech": 0.62,
-   "tag": "manual",
-   "overlap": false
-  },
-  {
-   "name": "CAR0002",
-   "model": "base.en",
-   "word": "OK,",
-   "start": 283.54,
-   "support": 0.0,
-   "speech": 0.23,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0002",
-   "model": "base.en",
-   "word": "OK,",
-   "start": 361.62,
-   "support": 0.0,
-   "speech": 0.27,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0002",
-   "model": "base.en",
-   "word": "OK,",
-   "start": 368.48,
-   "support": 0.0,
-   "speech": 0.28,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0002",
-   "model": "base.en",
-   "word": "OK,",
-   "start": 380.12,
-   "support": 0.0,
-   "speech": 0.23,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0002",
    "model": "base.en",
    "word": "All",
    "start": 529.32,
@@ -617,240 +1435,10 @@
   {
    "name": "CAR0003",
    "model": "tiny.en",
-   "word": "Okay,",
-   "start": 18.0,
-   "support": 0.0,
-   "speech": 0.27,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "tiny.en",
-   "word": "Okay,",
-   "start": 122.4,
-   "support": 0.0,
-   "speech": 0.29,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "tiny.en",
-   "word": "Okay,",
-   "start": 203.02,
-   "support": 0.39,
-   "speech": 0.25,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "tiny.en",
    "word": "Prior",
    "start": 207.9,
    "support": 0.0,
    "speech": 0.12,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "tiny.en",
-   "word": "Okay,",
-   "start": 269.02,
-   "support": 0.0,
-   "speech": 0.14,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 276.8,
-   "support": 0.139,
-   "speech": 0.13,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 286.26,
-   "support": 0.0,
-   "speech": 0.05,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 293.56,
-   "support": 0.0,
-   "speech": 0.12,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 303.94,
-   "support": 0.0,
-   "speech": 0.12,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 316.48,
-   "support": 0.0,
-   "speech": 0.27,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 323.18,
-   "support": 0.0,
-   "speech": 0.29,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 346.9,
-   "support": 0.0,
-   "speech": 0.18,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 354.24,
-   "support": 0.131,
-   "speech": 0.23,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 401.24,
-   "support": 0.0,
-   "speech": 0.12,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 410.36,
-   "support": 0.457,
-   "speech": 0.17,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "tiny.en",
-   "word": "do",
-   "start": 457.88,
-   "support": 0.034,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "tiny.en",
-   "word": "you",
-   "start": 457.94,
-   "support": 0.061,
-   "speech": 1.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 469.98,
-   "support": 0.0,
-   "speech": 0.14,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 494.3,
-   "support": 0.0,
-   "speech": 0.16,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 515.76,
-   "support": 0.0,
-   "speech": 0.25,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 540.32,
-   "support": 0.0,
-   "speech": 0.18,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 575.24,
-   "support": 0.405,
-   "speech": 0.26,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 602.82,
-   "support": 0.0,
-   "speech": 0.28,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 615.74,
-   "support": 0.0,
-   "speech": 0.1,
    "tag": "ok",
    "overlap": false
   },
@@ -887,36 +1475,6 @@
   {
    "name": "CAR0003",
    "model": "base.en",
-   "word": "Okay,",
-   "start": 18.0,
-   "support": 0.0,
-   "speech": 0.27,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "base.en",
-   "word": "Okay,",
-   "start": 122.4,
-   "support": 0.0,
-   "speech": 0.29,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "base.en",
-   "word": "Okay.",
-   "start": 203.02,
-   "support": 0.39,
-   "speech": 0.25,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "base.en",
    "word": "Prior",
    "start": 207.9,
    "support": 0.0,
@@ -927,200 +1485,10 @@
   {
    "name": "CAR0003",
    "model": "base.en",
-   "word": "Okay.",
-   "start": 269.02,
-   "support": 0.0,
-   "speech": 0.14,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "base.en",
-   "word": "Okay.",
-   "start": 276.8,
-   "support": 0.139,
-   "speech": 0.13,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "base.en",
-   "word": "Okay.",
-   "start": 286.26,
-   "support": 0.0,
-   "speech": 0.05,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "base.en",
-   "word": "Okay.",
-   "start": 295.2,
-   "support": 0.259,
-   "speech": 0.25,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "base.en",
-   "word": "Okay.",
-   "start": 303.94,
-   "support": 0.0,
-   "speech": 0.12,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "base.en",
-   "word": "Okay.",
-   "start": 316.48,
-   "support": 0.0,
-   "speech": 0.27,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "base.en",
-   "word": "Okay.",
-   "start": 323.18,
-   "support": 0.0,
-   "speech": 0.29,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "base.en",
-   "word": "Okay.",
-   "start": 346.9,
-   "support": 0.0,
-   "speech": 0.18,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "base.en",
-   "word": "Okay.",
-   "start": 354.24,
-   "support": 0.131,
-   "speech": 0.23,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "base.en",
-   "word": "No.",
-   "start": 375.58,
-   "support": 0.0,
-   "speech": 0.2,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "base.en",
-   "word": "Okay.",
-   "start": 401.24,
-   "support": 0.0,
-   "speech": 0.12,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "base.en",
-   "word": "Okay.",
-   "start": 410.36,
-   "support": 0.457,
-   "speech": 0.17,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "base.en",
-   "word": "Okay.",
-   "start": 469.98,
-   "support": 0.0,
-   "speech": 0.14,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "base.en",
-   "word": "Okay.",
-   "start": 494.3,
-   "support": 0.0,
-   "speech": 0.16,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "base.en",
-   "word": "Okay.",
-   "start": 540.32,
-   "support": 0.0,
-   "speech": 0.18,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "base.en",
-   "word": "Okay.",
-   "start": 575.24,
-   "support": 0.405,
-   "speech": 0.26,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "base.en",
-   "word": "Okay.",
-   "start": 602.82,
-   "support": 0.0,
-   "speech": 0.28,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "base.en",
-   "word": "Okay.",
-   "start": 615.74,
-   "support": 0.0,
-   "speech": 0.1,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "CAR0003",
-   "model": "base.en",
    "word": "All",
    "start": 648.62,
    "support": 0.0,
    "speech": 0.09,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "DER0001",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 211.2,
-   "support": 0.0,
-   "speech": 0.21,
    "tag": "ok",
    "overlap": false
   },
@@ -1147,16 +1515,6 @@
   {
    "name": "DER0001",
    "model": "tiny.en",
-   "word": "Okay,",
-   "start": 273.22,
-   "support": 0.0,
-   "speech": 0.28,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "DER0001",
-   "model": "tiny.en",
    "word": "Okay.",
    "start": 290.5,
    "support": 0.0,
@@ -1176,42 +1534,12 @@
   },
   {
    "name": "DER0001",
-   "model": "tiny.en",
-   "word": "okay.",
-   "start": 299.56,
-   "support": 0.0,
-   "speech": 0.97,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "DER0001",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 576.44,
-   "support": 0.0,
-   "speech": 0.17,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "DER0001",
    "model": "base.en",
    "word": "it.",
    "start": 8.94,
    "support": 0.04,
    "speech": 0.02,
    "tag": "reordered",
-   "overlap": false
-  },
-  {
-   "name": "DER0001",
-   "model": "base.en",
-   "word": "Okay.",
-   "start": 77.54,
-   "support": 0.27,
-   "speech": 0.29,
-   "tag": "ok",
    "overlap": false
   },
   {
@@ -1231,16 +1559,6 @@
    "start": 260.58,
    "support": 0.414,
    "speech": 0.29,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "DER0001",
-   "model": "base.en",
-   "word": "Okay,",
-   "start": 273.22,
-   "support": 0.0,
-   "speech": 0.28,
    "tag": "ok",
    "overlap": false
   },
@@ -1305,16 +1623,6 @@
    "overlap": false
   },
   {
-   "name": "DER0001",
-   "model": "base.en",
-   "word": "Okay.",
-   "start": 576.44,
-   "support": 0.0,
-   "speech": 0.17,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
    "name": "GAS0001",
    "model": "tiny.en",
    "word": "Oh.",
@@ -1352,16 +1660,6 @@
    "support": 0.0,
    "speech": 0.09,
    "tag": "filler",
-   "overlap": false
-  },
-  {
-   "name": "GAS0001",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 386.5,
-   "support": 0.0,
-   "speech": 0.17,
-   "tag": "ok",
    "overlap": false
   },
   {
@@ -1421,16 +1719,6 @@
    "start": 88.94,
    "support": 0.111,
    "speech": 0.38,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "GAS0001",
-   "model": "base.en",
-   "word": "No.",
-   "start": 343.1,
-   "support": 0.0,
-   "speech": 0.05,
    "tag": "ok",
    "overlap": false
   },
@@ -1542,16 +1830,6 @@
    "support": 0.0,
    "speech": 0.22,
    "tag": "reordered",
-   "overlap": false
-  },
-  {
-   "name": "GAS0001",
-   "model": "base.en",
-   "word": "Okay.",
-   "start": 386.5,
-   "support": 0.0,
-   "speech": 0.17,
-   "tag": "ok",
    "overlap": false
   },
   {
@@ -1685,92 +1963,22 @@
    "overlap": false
   },
   {
-   "name": "MSK0001",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 106.46,
-   "support": 0.0,
-   "speech": 0.12,
+   "name": "GEN0001",
+   "model": "base.en",
+   "word": "it?",
+   "start": 330.9,
+   "support": 0.261,
+   "speech": 0.08,
    "tag": "ok",
    "overlap": false
   },
   {
-   "name": "MSK0001",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 173.24,
+   "name": "GEN0001",
+   "model": "base.en",
+   "word": "Do",
+   "start": 419.16,
    "support": 0.0,
    "speech": 0.26,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "MSK0001",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 187.24,
-   "support": 0.0,
-   "speech": 0.27,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "MSK0001",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 262.96,
-   "support": 0.0,
-   "speech": 0.16,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "MSK0001",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 288.02,
-   "support": 0.0,
-   "speech": 0.13,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "MSK0001",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 363.42,
-   "support": 0.0,
-   "speech": 0.26,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "MSK0001",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 389.82,
-   "support": 0.0,
-   "speech": 0.12,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "MSK0001",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 451.22,
-   "support": 0.0,
-   "speech": 0.25,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "MSK0001",
-   "model": "tiny.en",
-   "word": "Okay.",
-   "start": 514.68,
-   "support": 0.0,
-   "speech": 0.28,
    "tag": "ok",
    "overlap": false
   },
@@ -1798,116 +2006,6 @@
    "name": "MSK0001",
    "model": "base.en",
    "word": "Okay.",
-   "start": 106.46,
-   "support": 0.0,
-   "speech": 0.12,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "MSK0001",
-   "model": "base.en",
-   "word": "Okay.",
-   "start": 154.96,
-   "support": 0.0,
-   "speech": 0.26,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "MSK0001",
-   "model": "base.en",
-   "word": "Okay.",
-   "start": 173.24,
-   "support": 0.0,
-   "speech": 0.26,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "MSK0001",
-   "model": "base.en",
-   "word": "Okay.",
-   "start": 187.24,
-   "support": 0.0,
-   "speech": 0.27,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "MSK0001",
-   "model": "base.en",
-   "word": "Okay.",
-   "start": 196.52,
-   "support": 0.0,
-   "speech": 0.19,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "MSK0001",
-   "model": "base.en",
-   "word": "Yep.",
-   "start": 215.08,
-   "support": 0.0,
-   "speech": 0.38,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "MSK0001",
-   "model": "base.en",
-   "word": "Okay.",
-   "start": 262.96,
-   "support": 0.0,
-   "speech": 0.16,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "MSK0001",
-   "model": "base.en",
-   "word": "Okay.",
-   "start": 288.02,
-   "support": 0.0,
-   "speech": 0.13,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "MSK0001",
-   "model": "base.en",
-   "word": "Okay.",
-   "start": 389.82,
-   "support": 0.0,
-   "speech": 0.12,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "MSK0001",
-   "model": "base.en",
-   "word": "Okay.",
-   "start": 451.22,
-   "support": 0.0,
-   "speech": 0.25,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "MSK0001",
-   "model": "base.en",
-   "word": "Okay.",
-   "start": 514.68,
-   "support": 0.0,
-   "speech": 0.28,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "MSK0001",
-   "model": "base.en",
-   "word": "Okay.",
    "start": 524.6,
    "support": 0.0,
    "speech": 0.22,
@@ -1921,16 +2019,6 @@
    "start": 524.6,
    "support": 0.0,
    "speech": 0.22,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "MSK0003",
-   "model": "tiny.en",
-   "word": "Okay,",
-   "start": 517.06,
-   "support": 0.0,
-   "speech": 0.42,
    "tag": "ok",
    "overlap": false
   },
@@ -1941,16 +2029,6 @@
    "start": 923.92,
    "support": 0.22,
    "speech": 0.0,
-   "tag": "ok",
-   "overlap": false
-  },
-  {
-   "name": "MSK0003",
-   "model": "base.en",
-   "word": "Okay,",
-   "start": 517.06,
-   "support": 0.0,
-   "speech": 0.42,
    "tag": "ok",
    "overlap": false
   },
@@ -1987,20 +2065,1800 @@
   {
    "name": "RES0003",
    "model": "base.en",
+   "word": "How",
+   "start": 226.08,
+   "support": 0.0,
+   "speech": 0.14,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "MSK0007",
+   "model": "base.en",
+   "word": "like",
+   "start": 718.24,
+   "support": 0.0,
+   "speech": 0.28,
+   "tag": "reordered",
+   "overlap": false
+  },
+  {
+   "name": "MSK0007",
+   "model": "base.en",
+   "word": "that.",
+   "start": 718.24,
+   "support": 0.0,
+   "speech": 0.28,
+   "tag": "reordered",
+   "overlap": false
+  },
+  {
+   "name": "MSK0010",
+   "model": "tiny.en",
+   "word": "Nope.",
+   "start": 496.44,
+   "support": 0.0,
+   "speech": 0.36,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "MSK0010",
+   "model": "base.en",
+   "word": "Nope.",
+   "start": 496.44,
+   "support": 0.0,
+   "speech": 0.36,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "MSK0015",
+   "model": "tiny.en",
+   "word": "do?",
+   "start": 571.74,
+   "support": 0.448,
+   "speech": 0.03,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "MSK0015",
+   "model": "base.en",
+   "word": "Tell",
+   "start": 537.66,
+   "support": 0.0,
+   "speech": 0.09,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "MSK0020",
+   "model": "tiny.en",
+   "word": "all",
+   "start": 436.4,
+   "support": 0.0,
+   "speech": 0.11,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "MSK0020",
+   "model": "tiny.en",
+   "word": "all",
+   "start": 735.62,
+   "support": 0.0,
+   "speech": 0.15,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "MSK0020",
+   "model": "base.en",
+   "word": "all",
+   "start": 436.4,
+   "support": 0.0,
+   "speech": 0.11,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "MSK0020",
+   "model": "base.en",
+   "word": "All",
+   "start": 735.62,
+   "support": 0.0,
+   "speech": 0.15,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "MSK0021",
+   "model": "tiny.en",
+   "word": "What",
+   "start": 0.0,
+   "support": 0.0,
+   "speech": 0.37,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "MSK0021",
+   "model": "tiny.en",
    "word": "Okay.",
-   "start": 87.88,
+   "start": 235.66,
+   "support": 0.498,
+   "speech": 0.07,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "MSK0021",
+   "model": "tiny.en",
+   "word": "All",
+   "start": 236.0,
+   "support": 0.0,
+   "speech": 0.07,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "MSK0021",
+   "model": "tiny.en",
+   "word": "your",
+   "start": 251.66,
+   "support": 0.0,
+   "speech": 0.24,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "MSK0021",
+   "model": "base.en",
+   "word": "What",
+   "start": 0.0,
+   "support": 0.0,
+   "speech": 0.37,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "MSK0021",
+   "model": "base.en",
+   "word": "OK.",
+   "start": 235.66,
+   "support": 0.498,
+   "speech": 0.07,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "MSK0021",
+   "model": "base.en",
+   "word": "All",
+   "start": 236.0,
+   "support": 0.0,
+   "speech": 0.07,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "MSK0022",
+   "model": "base.en",
+   "word": "OK.",
+   "start": 612.0,
+   "support": 0.329,
+   "speech": 0.98,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "MSK0022",
+   "model": "base.en",
+   "word": "OK,",
+   "start": 613.6,
+   "support": 0.334,
+   "speech": 1.0,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0008",
+   "model": "tiny.en",
+   "word": "Okay.",
+   "start": 178.36,
+   "support": 0.0,
+   "speech": 0.03,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0008",
+   "model": "tiny.en",
+   "word": "Okay.",
+   "start": 180.18,
+   "support": 0.45,
+   "speech": 0.24,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0008",
+   "model": "tiny.en",
+   "word": "you're.",
+   "start": 198.2,
+   "support": 0.0,
+   "speech": 0.22,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0008",
+   "model": "tiny.en",
+   "word": "Okay.",
+   "start": 354.14,
+   "support": 0.0,
+   "speech": 0.15,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0008",
+   "model": "tiny.en",
+   "word": "Okay.",
+   "start": 357.06,
+   "support": 0.396,
+   "speech": 0.24,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0008",
+   "model": "tiny.en",
+   "word": "Oh,",
+   "start": 426.44,
+   "support": 0.0,
+   "speech": 0.16,
+   "tag": "filler",
+   "overlap": false
+  },
+  {
+   "name": "RES0008",
+   "model": "base.en",
+   "word": "you're.",
+   "start": 198.2,
+   "support": 0.0,
+   "speech": 0.22,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0008",
+   "model": "base.en",
+   "word": "Okay.",
+   "start": 209.8,
+   "support": 0.0,
+   "speech": 0.03,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0008",
+   "model": "base.en",
+   "word": "Okay.",
+   "start": 212.62,
+   "support": 0.454,
+   "speech": 0.28,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0008",
+   "model": "base.en",
+   "word": "Okay.",
+   "start": 290.84,
+   "support": 0.484,
+   "speech": 0.02,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0008",
+   "model": "base.en",
+   "word": "Okay.",
+   "start": 291.26,
+   "support": 0.387,
+   "speech": 0.14,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0015",
+   "model": "tiny.en",
+   "word": "It's",
+   "start": 510.38,
+   "support": 0.0,
+   "speech": 0.99,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0049",
+   "model": "tiny.en",
+   "word": "this?",
+   "start": 223.38,
+   "support": 0.0,
+   "speech": 0.26,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0049",
+   "model": "tiny.en",
+   "word": "No.",
+   "start": 388.82,
+   "support": 0.07,
+   "speech": 0.29,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0057",
+   "model": "tiny.en",
+   "word": "help",
+   "start": 0.8,
+   "support": 0.0,
+   "speech": 0.27,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0057",
+   "model": "tiny.en",
+   "word": "you?",
+   "start": 0.8,
+   "support": 0.0,
+   "speech": 0.27,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0057",
+   "model": "tiny.en",
+   "word": "Okay.",
+   "start": 423.24,
+   "support": 0.289,
+   "speech": 0.1,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0057",
+   "model": "tiny.en",
+   "word": "All",
+   "start": 424.48,
+   "support": 0.338,
+   "speech": 0.04,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0057",
+   "model": "tiny.en",
+   "word": "right.",
+   "start": 425.2,
+   "support": 0.436,
+   "speech": 0.24,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0057",
+   "model": "tiny.en",
+   "word": "marijuana?",
+   "start": 605.96,
+   "support": 0.0,
+   "speech": 0.28,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0057",
+   "model": "tiny.en",
+   "word": "uh,",
+   "start": 724.0,
+   "support": 0.0,
+   "speech": 0.01,
+   "tag": "filler",
+   "overlap": false
+  },
+  {
+   "name": "RES0057",
+   "model": "tiny.en",
+   "word": "uh,",
+   "start": 724.0,
+   "support": 0.0,
+   "speech": 0.01,
+   "tag": "filler",
+   "overlap": false
+  },
+  {
+   "name": "RES0057",
+   "model": "tiny.en",
+   "word": "uh,",
+   "start": 724.0,
+   "support": 0.0,
+   "speech": 0.01,
+   "tag": "filler",
+   "overlap": false
+  },
+  {
+   "name": "RES0057",
+   "model": "base.en",
+   "word": "help",
+   "start": 0.8,
+   "support": 0.0,
+   "speech": 0.27,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0057",
+   "model": "base.en",
+   "word": "you?",
+   "start": 0.8,
+   "support": 0.0,
+   "speech": 0.27,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0057",
+   "model": "base.en",
+   "word": "All",
+   "start": 422.14,
+   "support": 0.118,
+   "speech": 0.03,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0057",
+   "model": "base.en",
+   "word": "right.",
+   "start": 423.34,
+   "support": 0.458,
+   "speech": 0.05,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0057",
+   "model": "base.en",
+   "word": "much.",
+   "start": 494.0,
+   "support": 0.0,
+   "speech": 0.08,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0063",
+   "model": "tiny.en",
+   "word": "okay",
+   "start": 390.4,
+   "support": 0.0,
+   "speech": 0.14,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0063",
+   "model": "tiny.en",
+   "word": "how",
+   "start": 390.4,
+   "support": 0.0,
+   "speech": 0.14,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0063",
+   "model": "base.en",
+   "word": "okay",
+   "start": 390.4,
+   "support": 0.0,
+   "speech": 0.14,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0063",
+   "model": "base.en",
+   "word": "how",
+   "start": 390.4,
+   "support": 0.0,
+   "speech": 0.14,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0064",
+   "model": "tiny.en",
+   "word": "that.",
+   "start": 230.5,
+   "support": 0.426,
+   "speech": 0.28,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0064",
+   "model": "base.en",
+   "word": "that",
+   "start": 230.5,
+   "support": 0.426,
+   "speech": 0.28,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0064",
+   "model": "base.en",
+   "word": "like",
+   "start": 291.74,
+   "support": 0.101,
+   "speech": 0.44,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0093",
+   "model": "tiny.en",
+   "word": "What",
+   "start": 37.18,
+   "support": 0.262,
+   "speech": 0.28,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0093",
+   "model": "tiny.en",
+   "word": "All",
+   "start": 582.74,
+   "support": 0.055,
+   "speech": 0.48,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0093",
+   "model": "tiny.en",
+   "word": "didn't",
+   "start": 611.28,
+   "support": 0.0,
+   "speech": 1.0,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0093",
+   "model": "tiny.en",
+   "word": "okay.",
+   "start": 674.78,
+   "support": 0.0,
+   "speech": 0.49,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0093",
+   "model": "tiny.en",
+   "word": "Okay.",
+   "start": 674.78,
+   "support": 0.0,
+   "speech": 0.49,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0093",
+   "model": "base.en",
+   "word": "Mm-hmm,",
+   "start": 150.64,
+   "support": 0.0,
+   "speech": 0.37,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0093",
+   "model": "base.en",
+   "word": "Okay,",
+   "start": 320.2,
+   "support": 0.0,
+   "speech": 0.06,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0093",
+   "model": "base.en",
+   "word": "okay,",
+   "start": 322.48,
+   "support": 0.225,
+   "speech": 0.4,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0093",
+   "model": "base.en",
+   "word": "like",
+   "start": 353.62,
+   "support": 0.46,
+   "speech": 0.2,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0093",
+   "model": "base.en",
+   "word": "All",
+   "start": 582.74,
+   "support": 0.055,
+   "speech": 0.48,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0093",
+   "model": "base.en",
+   "word": "Okay,",
+   "start": 674.78,
+   "support": 0.0,
+   "speech": 0.49,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0093",
+   "model": "base.en",
+   "word": "okay",
+   "start": 674.78,
+   "support": 0.0,
+   "speech": 0.49,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0097",
+   "model": "tiny.en",
+   "word": "All",
+   "start": 178.18,
+   "support": 0.0,
+   "speech": 0.12,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0097",
+   "model": "base.en",
+   "word": "All",
+   "start": 178.18,
+   "support": 0.0,
+   "speech": 0.17,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0097",
+   "model": "base.en",
+   "word": "right.",
+   "start": 178.18,
+   "support": 0.0,
+   "speech": 0.17,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0097",
+   "model": "base.en",
+   "word": "birth",
+   "start": 549.14,
+   "support": 0.0,
+   "speech": 0.85,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0097",
+   "model": "base.en",
+   "word": "history,",
+   "start": 549.14,
+   "support": 0.0,
+   "speech": 0.85,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0097",
+   "model": "base.en",
+   "word": "were",
+   "start": 549.14,
+   "support": 0.0,
+   "speech": 0.85,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0097",
+   "model": "base.en",
+   "word": "there",
+   "start": 549.14,
+   "support": 0.0,
+   "speech": 0.85,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0097",
+   "model": "base.en",
+   "word": "complications",
+   "start": 550.12,
+   "support": 0.0,
+   "speech": 0.16,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0097",
+   "model": "base.en",
+   "word": "throughout",
+   "start": 550.12,
+   "support": 0.0,
+   "speech": 0.16,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0097",
+   "model": "base.en",
+   "word": "pregnancy",
+   "start": 550.12,
+   "support": 0.0,
+   "speech": 0.16,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0097",
+   "model": "base.en",
+   "word": "or,",
+   "start": 550.12,
+   "support": 0.0,
+   "speech": 0.16,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0097",
+   "model": "base.en",
+   "word": "or",
+   "start": 550.12,
+   "support": 0.0,
+   "speech": 0.16,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0100",
+   "model": "tiny.en",
+   "word": "All",
+   "start": 98.2,
+   "support": 0.0,
+   "speech": 0.13,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0100",
+   "model": "tiny.en",
+   "word": "All",
+   "start": 332.96,
+   "support": 0.0,
+   "speech": 0.19,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0100",
+   "model": "tiny.en",
+   "word": "All",
+   "start": 488.42,
+   "support": 0.0,
+   "speech": 0.49,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0100",
+   "model": "base.en",
+   "word": "All",
+   "start": 98.2,
+   "support": 0.0,
+   "speech": 0.13,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0100",
+   "model": "base.en",
+   "word": "All",
+   "start": 332.96,
+   "support": 0.0,
+   "speech": 0.19,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0100",
+   "model": "base.en",
+   "word": "All",
+   "start": 488.42,
+   "support": 0.0,
+   "speech": 0.49,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0103",
+   "model": "tiny.en",
+   "word": "all?",
+   "start": 59.02,
+   "support": 0.34,
+   "speech": 0.15,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0103",
+   "model": "tiny.en",
+   "word": "Mm-hmm.",
+   "start": 358.34,
+   "support": 0.0,
+   "speech": 0.29,
+   "tag": "filler",
+   "overlap": false
+  },
+  {
+   "name": "RES0103",
+   "model": "tiny.en",
+   "word": "care.",
+   "start": 545.58,
+   "support": 0.0,
+   "speech": 0.09,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0103",
+   "model": "base.en",
+   "word": "all?",
+   "start": 59.02,
+   "support": 0.34,
+   "speech": 0.15,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0103",
+   "model": "base.en",
+   "word": "Mm-hmm.",
+   "start": 358.34,
+   "support": 0.0,
+   "speech": 0.29,
+   "tag": "filler",
+   "overlap": false
+  },
+  {
+   "name": "RES0103",
+   "model": "base.en",
+   "word": "care.",
+   "start": 545.58,
+   "support": 0.0,
+   "speech": 0.09,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0105",
+   "model": "tiny.en",
+   "word": "All",
+   "start": 747.5,
+   "support": 0.0,
+   "speech": 0.22,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0105",
+   "model": "base.en",
+   "word": "OK.",
+   "start": 357.7,
+   "support": 0.0,
+   "speech": 0.31,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0105",
+   "model": "base.en",
+   "word": "OK.",
+   "start": 357.7,
+   "support": 0.0,
+   "speech": 0.31,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0105",
+   "model": "base.en",
+   "word": "All",
+   "start": 695.64,
+   "support": 0.0,
+   "speech": 0.18,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0105",
+   "model": "base.en",
+   "word": "right,",
+   "start": 695.64,
+   "support": 0.0,
+   "speech": 0.18,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0105",
+   "model": "base.en",
+   "word": "All",
+   "start": 747.5,
+   "support": 0.0,
+   "speech": 0.22,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0117",
+   "model": "tiny.en",
+   "word": "the",
+   "start": 159.0,
+   "support": 0.0,
+   "speech": 0.24,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0117",
+   "model": "tiny.en",
+   "word": "main",
+   "start": 159.0,
+   "support": 0.0,
+   "speech": 0.24,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0118",
+   "model": "tiny.en",
+   "word": "of",
+   "start": 101.88,
+   "support": 0.0,
+   "speech": 0.26,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0118",
+   "model": "tiny.en",
+   "word": "taste?",
+   "start": 101.88,
+   "support": 0.0,
+   "speech": 0.26,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0118",
+   "model": "tiny.en",
+   "word": "how",
+   "start": 370.14,
+   "support": 0.0,
+   "speech": 0.41,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0118",
+   "model": "base.en",
+   "word": "of",
+   "start": 101.88,
+   "support": 0.0,
+   "speech": 0.26,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0118",
+   "model": "base.en",
+   "word": "taste?",
+   "start": 101.88,
+   "support": 0.0,
+   "speech": 0.26,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0118",
+   "model": "base.en",
+   "word": "how",
+   "start": 370.14,
+   "support": 0.0,
+   "speech": 0.41,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0122",
+   "model": "tiny.en",
+   "word": "I",
+   "start": 140.26,
+   "support": 0.159,
+   "speech": 0.02,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0122",
+   "model": "tiny.en",
+   "word": "all",
+   "start": 190.38,
+   "support": 0.075,
+   "speech": 0.12,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0122",
+   "model": "tiny.en",
+   "word": "with?",
+   "start": 287.5,
+   "support": 0.15,
+   "speech": 0.29,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0122",
+   "model": "tiny.en",
+   "word": "uh,",
+   "start": 483.72,
+   "support": 0.0,
+   "speech": 0.93,
+   "tag": "filler",
+   "overlap": false
+  },
+  {
+   "name": "RES0122",
+   "model": "tiny.en",
+   "word": "uh,",
+   "start": 484.3,
+   "support": 0.07,
+   "speech": 0.26,
+   "tag": "filler",
+   "overlap": false
+  },
+  {
+   "name": "RES0122",
+   "model": "base.en",
+   "word": "I",
+   "start": 140.26,
+   "support": 0.159,
+   "speech": 0.02,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0122",
+   "model": "base.en",
+   "word": "Nope.",
+   "start": 186.72,
+   "support": 0.0,
+   "speech": 0.12,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0122",
+   "model": "base.en",
+   "word": "OK.",
+   "start": 186.72,
+   "support": 0.0,
+   "speech": 0.12,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0122",
+   "model": "base.en",
+   "word": "with?",
+   "start": 287.5,
+   "support": 0.15,
+   "speech": 0.29,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0160",
+   "model": "tiny.en",
+   "word": "blood.",
+   "start": 78.22,
+   "support": 0.0,
+   "speech": 0.24,
+   "tag": "reordered",
+   "overlap": false
+  },
+  {
+   "name": "RES0160",
+   "model": "tiny.en",
+   "word": "No,",
+   "start": 78.96,
+   "support": 0.185,
+   "speech": 0.22,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0160",
+   "model": "tiny.en",
+   "word": "other",
+   "start": 111.4,
+   "support": 0.48,
+   "speech": 0.05,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0160",
+   "model": "tiny.en",
+   "word": "change",
+   "start": 257.56,
+   "support": 0.0,
+   "speech": 0.41,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0160",
+   "model": "tiny.en",
+   "word": "like",
+   "start": 532.34,
+   "support": 0.0,
+   "speech": 0.11,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0160",
+   "model": "tiny.en",
+   "word": "much.",
+   "start": 612.82,
+   "support": 0.0,
+   "speech": 0.41,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0160",
+   "model": "base.en",
+   "word": "other",
+   "start": 111.4,
+   "support": 0.48,
+   "speech": 0.05,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0160",
+   "model": "base.en",
+   "word": "like",
+   "start": 532.34,
+   "support": 0.0,
+   "speech": 0.11,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0160",
+   "model": "base.en",
+   "word": "much.",
+   "start": 612.98,
+   "support": 0.0,
+   "speech": 0.18,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0168",
+   "model": "base.en",
+   "word": "Mm-hmm.",
+   "start": 352.48,
+   "support": 0.0,
+   "speech": 0.29,
+   "tag": "filler",
+   "overlap": false
+  },
+  {
+   "name": "RES0169",
+   "model": "tiny.en",
+   "word": "Any",
+   "start": 129.72,
+   "support": 0.0,
+   "speech": 0.04,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0169",
+   "model": "tiny.en",
+   "word": "Any",
+   "start": 198.26,
+   "support": 0.376,
+   "speech": 0.12,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0169",
+   "model": "tiny.en",
+   "word": "mean,",
+   "start": 309.24,
+   "support": 0.268,
+   "speech": 0.18,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0169",
+   "model": "base.en",
+   "word": "Any",
+   "start": 129.72,
+   "support": 0.0,
+   "speech": 0.04,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0169",
+   "model": "base.en",
+   "word": "Any",
+   "start": 198.26,
+   "support": 0.376,
+   "speech": 0.12,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0169",
+   "model": "base.en",
+   "word": "mean,",
+   "start": 309.24,
+   "support": 0.268,
+   "speech": 0.18,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0187",
+   "model": "tiny.en",
+   "word": "Just",
+   "start": 180.54,
+   "support": 0.0,
+   "speech": 0.18,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0187",
+   "model": "tiny.en",
+   "word": "just",
+   "start": 493.48,
+   "support": 0.259,
+   "speech": 0.0,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0187",
+   "model": "base.en",
+   "word": "all",
+   "start": 302.2,
+   "support": 0.0,
+   "speech": 0.41,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0190",
+   "model": "tiny.en",
+   "word": "breath.",
+   "start": 267.16,
+   "support": 0.248,
+   "speech": 0.22,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0190",
+   "model": "tiny.en",
+   "word": "pain.",
+   "start": 274.92,
    "support": 0.0,
    "speech": 0.25,
    "tag": "ok",
    "overlap": false
   },
   {
-   "name": "RES0003",
-   "model": "base.en",
-   "word": "How",
-   "start": 226.08,
+   "name": "RES0190",
+   "model": "tiny.en",
+   "word": "All",
+   "start": 274.92,
    "support": 0.0,
-   "speech": 0.14,
+   "speech": 0.25,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0190",
+   "model": "base.en",
+   "word": "breath.",
+   "start": 267.16,
+   "support": 0.248,
+   "speech": 0.22,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0190",
+   "model": "base.en",
+   "word": "pain.",
+   "start": 274.92,
+   "support": 0.0,
+   "speech": 0.25,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0190",
+   "model": "base.en",
+   "word": "All",
+   "start": 274.92,
+   "support": 0.0,
+   "speech": 0.25,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0194",
+   "model": "tiny.en",
+   "word": "generally",
+   "start": 75.32,
+   "support": 1.0,
+   "speech": 1.0,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0194",
+   "model": "tiny.en",
+   "word": "achy,",
+   "start": 75.86,
+   "support": 0.133,
+   "speech": 1.0,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0194",
+   "model": "tiny.en",
+   "word": "okay.",
+   "start": 76.24,
+   "support": 0.287,
+   "speech": 0.91,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0194",
+   "model": "tiny.en",
+   "word": "no,",
+   "start": 264.88,
+   "support": 0.092,
+   "speech": 1.0,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0194",
+   "model": "tiny.en",
+   "word": "no,",
+   "start": 265.12,
+   "support": 1.0,
+   "speech": 0.9,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0194",
+   "model": "tiny.en",
+   "word": "no.",
+   "start": 266.62,
+   "support": 0.146,
+   "speech": 0.37,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0194",
+   "model": "base.en",
+   "word": "generally",
+   "start": 75.32,
+   "support": 1.0,
+   "speech": 1.0,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0194",
+   "model": "base.en",
+   "word": "achy.",
+   "start": 75.86,
+   "support": 0.133,
+   "speech": 1.0,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0194",
+   "model": "base.en",
+   "word": "Okay",
+   "start": 76.24,
+   "support": 0.287,
+   "speech": 0.91,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "tiny.en",
+   "word": "Hey,",
+   "start": 2.78,
+   "support": 0.409,
+   "speech": 0.17,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "tiny.en",
+   "word": "Like",
+   "start": 178.98,
+   "support": 0.0,
+   "speech": 0.19,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "tiny.en",
+   "word": "of",
+   "start": 226.72,
+   "support": 0.089,
+   "speech": 0.05,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "tiny.en",
+   "word": "don't",
+   "start": 289.32,
+   "support": 0.0,
+   "speech": 0.15,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "tiny.en",
+   "word": "Okay",
+   "start": 313.66,
+   "support": 0.156,
+   "speech": 0.07,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "tiny.en",
+   "word": "All",
+   "start": 313.96,
+   "support": 0.0,
+   "speech": 0.01,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "tiny.en",
+   "word": "Mm-hmm",
+   "start": 347.8,
+   "support": 0.0,
+   "speech": 0.25,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "tiny.en",
+   "word": "okay,",
+   "start": 359.52,
+   "support": 0.0,
+   "speech": 0.04,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "tiny.en",
+   "word": "all",
+   "start": 359.52,
+   "support": 0.0,
+   "speech": 0.04,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "tiny.en",
+   "word": "I'm",
+   "start": 375.5,
+   "support": 0.401,
+   "speech": 0.02,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "tiny.en",
+   "word": "Okay,",
+   "start": 644.1,
+   "support": 0.0,
+   "speech": 0.05,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "tiny.en",
+   "word": "okay,",
+   "start": 645.18,
+   "support": 0.113,
+   "speech": 0.01,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "tiny.en",
+   "word": "Thank",
+   "start": 652.24,
+   "support": 0.0,
+   "speech": 0.08,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "base.en",
+   "word": "Hey,",
+   "start": 2.78,
+   "support": 0.409,
+   "speech": 0.17,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "base.en",
+   "word": "hard",
+   "start": 66.78,
+   "support": 0.346,
+   "speech": 0.93,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "base.en",
+   "word": "to",
+   "start": 66.96,
+   "support": 1.0,
+   "speech": 0.99,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "base.en",
+   "word": "Like,",
+   "start": 179.76,
+   "support": 0.0,
+   "speech": 0.12,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "base.en",
+   "word": "of",
+   "start": 226.72,
+   "support": 0.089,
+   "speech": 0.05,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "base.en",
+   "word": "I",
+   "start": 274.9,
+   "support": 0.073,
+   "speech": 0.97,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "base.en",
+   "word": "I",
+   "start": 276.26,
+   "support": 0.027,
+   "speech": 0.42,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "base.en",
+   "word": "haven't",
+   "start": 276.32,
+   "support": 0.331,
+   "speech": 0.79,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "base.en",
+   "word": "don't",
+   "start": 278.82,
+   "support": 0.0,
+   "speech": 0.01,
+   "tag": "reordered",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "base.en",
+   "word": "key.",
+   "start": 304.18,
+   "support": 0.455,
+   "speech": 0.18,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "base.en",
+   "word": "Okay.",
+   "start": 313.66,
+   "support": 0.156,
+   "speech": 0.07,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "base.en",
+   "word": "All",
+   "start": 313.96,
+   "support": 0.0,
+   "speech": 0.01,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "base.en",
+   "word": "Okay.",
+   "start": 359.88,
+   "support": 0.0,
+   "speech": 0.05,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "base.en",
+   "word": "All",
+   "start": 359.88,
+   "support": 0.0,
+   "speech": 0.05,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "base.en",
+   "word": "I'm",
+   "start": 375.5,
+   "support": 0.401,
+   "speech": 0.02,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "base.en",
+   "word": "Okay.",
+   "start": 644.1,
+   "support": 0.0,
+   "speech": 0.05,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "base.en",
+   "word": "Okay.",
+   "start": 644.1,
+   "support": 0.0,
+   "speech": 0.05,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "base.en",
+   "word": "Okay.",
+   "start": 645.18,
+   "support": 0.113,
+   "speech": 0.01,
+   "tag": "ok",
+   "overlap": false
+  },
+  {
+   "name": "RES0208",
+   "model": "base.en",
+   "word": "Thank",
+   "start": 652.24,
+   "support": 0.0,
+   "speech": 0.08,
    "tag": "ok",
    "overlap": false
   }

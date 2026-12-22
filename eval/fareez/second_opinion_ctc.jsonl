@@ -1,0 +1,96 @@
+{"name": "CAR0001", "model": "tiny.en", "struck": [782, 783], "rescued": []}
+{"name": "CAR0001", "model": "base.en", "struck": [765, 766], "rescued": []}
+{"name": "CAR0002", "model": "tiny.en", "struck": [], "rescued": []}
+{"name": "CAR0002", "model": "base.en", "struck": [], "rescued": []}
+{"name": "CAR0003", "model": "tiny.en", "struck": [1198, 1199], "rescued": []}
+{"name": "CAR0003", "model": "base.en", "struck": [], "rescued": []}
+{"name": "DER0001", "model": "tiny.en", "struck": [737, 738], "rescued": [599]}
+{"name": "DER0001", "model": "base.en", "struck": [], "rescued": [583, 619]}
+{"name": "GAS0001", "model": "tiny.en", "struck": [632, 633], "rescued": [809]}
+{"name": "GAS0001", "model": "base.en", "struck": [637, 638, 639, 640, 641], "rescued": [136, 779]}
+{"name": "GAS0002", "model": "tiny.en", "struck": [], "rescued": [912]}
+{"name": "GAS0002", "model": "base.en", "struck": [], "rescued": [912]}
+{"name": "GEN0001", "model": "tiny.en", "struck": [825, 826], "rescued": [374]}
+{"name": "GEN0001", "model": "base.en", "struck": [830, 831], "rescued": [381, 793]}
+{"name": "MSK0001", "model": "tiny.en", "struck": [], "rescued": []}
+{"name": "MSK0001", "model": "base.en", "struck": [836, 837], "rescued": []}
+{"name": "MSK0003", "model": "tiny.en", "struck": [], "rescued": []}
+{"name": "MSK0003", "model": "base.en", "struck": [146, 147, 148], "rescued": []}
+{"name": "MSK0007", "model": "tiny.en", "struck": [], "rescued": []}
+{"name": "MSK0007", "model": "base.en", "struck": [], "rescued": []}
+{"name": "MSK0010", "model": "tiny.en", "struck": [], "rescued": []}
+{"name": "MSK0010", "model": "base.en", "struck": [], "rescued": []}
+{"name": "MSK0012", "model": "tiny.en", "struck": [159, 160, 161], "rescued": []}
+{"name": "MSK0012", "model": "base.en", "struck": [], "rescued": []}
+{"name": "MSK0013", "model": "tiny.en", "struck": [], "rescued": []}
+{"name": "MSK0013", "model": "base.en", "struck": [], "rescued": []}
+{"name": "MSK0015", "model": "tiny.en", "struck": [], "rescued": []}
+{"name": "MSK0015", "model": "base.en", "struck": [], "rescued": [1056]}
+{"name": "MSK0020", "model": "tiny.en", "struck": [662, 663], "rescued": [733, 1304]}
+{"name": "MSK0020", "model": "base.en", "struck": [722, 723, 724, 1409, 1410, 1411, 1412], "rescued": [729, 1300]}
+{"name": "MSK0021", "model": "tiny.en", "struck": [104, 105, 508, 509, 510, 511, 512, 513, 514, 515, 516, 517, 518, 519, 520, 521, 522, 523], "rescued": [0, 473, 474]}
+{"name": "MSK0021", "model": "base.en", "struck": [112, 113], "rescued": [0]}
+{"name": "MSK0022", "model": "tiny.en", "struck": [1608, 1609], "rescued": []}
+{"name": "MSK0022", "model": "base.en", "struck": [], "rescued": []}
+{"name": "MSK0029", "model": "tiny.en", "struck": [1530, 1531], "rescued": []}
+{"name": "MSK0029", "model": "base.en", "struck": [], "rescued": []}
+{"name": "MSK0036", "model": "tiny.en", "struck": [], "rescued": []}
+{"name": "MSK0036", "model": "base.en", "struck": [], "rescued": []}
+{"name": "RES0001", "model": "tiny.en", "struck": [280, 281], "rescued": []}
+{"name": "RES0001", "model": "base.en", "struck": [276, 277], "rescued": []}
+{"name": "RES0002", "model": "tiny.en", "struck": [192, 193], "rescued": []}
+{"name": "RES0002", "model": "base.en", "struck": [], "rescued": []}
+{"name": "RES0003", "model": "tiny.en", "struck": [], "rescued": []}
+{"name": "RES0003", "model": "base.en", "struck": [376, 377], "rescued": []}
+{"name": "RES0008", "model": "tiny.en", "struck": [], "rescued": [686, 687]}
+{"name": "RES0008", "model": "base.en", "struck": [], "rescued": []}
+{"name": "RES0011", "model": "tiny.en", "struck": [], "rescued": [978]}
+{"name": "RES0011", "model": "base.en", "struck": [], "rescued": [974]}
+{"name": "RES0015", "model": "tiny.en", "struck": [70, 71, 592, 593, 594, 905, 906], "rescued": []}
+{"name": "RES0015", "model": "base.en", "struck": [70, 71, 588, 589, 590, 591], "rescued": []}
+{"name": "RES0031", "model": "tiny.en", "struck": [], "rescued": []}
+{"name": "RES0031", "model": "base.en", "struck": [], "rescued": []}
+{"name": "RES0049", "model": "tiny.en", "struck": [90, 91, 92], "rescued": [790]}
+{"name": "RES0049", "model": "base.en", "struck": [86, 87, 88], "rescued": []}
+{"name": "RES0057", "model": "tiny.en", "struck": [], "rescued": [584]}
+{"name": "RES0057", "model": "base.en", "struck": [], "rescued": [561, 735, 736, 834]}
+{"name": "RES0063", "model": "tiny.en", "struck": [], "rescued": [751, 752]}
+{"name": "RES0063", "model": "base.en", "struck": [], "rescued": [710, 711]}
+{"name": "RES0064", "model": "tiny.en", "struck": [], "rescued": []}
+{"name": "RES0064", "model": "base.en", "struck": [], "rescued": []}
+{"name": "RES0067", "model": "tiny.en", "struck": [932, 933], "rescued": []}
+{"name": "RES0067", "model": "base.en", "struck": [], "rescued": []}
+{"name": "RES0085", "model": "tiny.en", "struck": [], "rescued": []}
+{"name": "RES0085", "model": "base.en", "struck": [], "rescued": []}
+{"name": "RES0093", "model": "tiny.en", "struck": [], "rescued": [1031]}
+{"name": "RES0093", "model": "base.en", "struck": [], "rescued": [925]}
+{"name": "RES0097", "model": "tiny.en", "struck": [462, 463, 464], "rescued": [331]}
+{"name": "RES0097", "model": "base.en", "struck": [1106, 1107], "rescued": [335, 336]}
+{"name": "RES0100", "model": "tiny.en", "struck": [], "rescued": [203, 631, 943]}
+{"name": "RES0100", "model": "base.en", "struck": [], "rescued": [210, 651, 964]}
+{"name": "RES0103", "model": "tiny.en", "struck": [], "rescued": [106]}
+{"name": "RES0103", "model": "base.en", "struck": [], "rescued": [119]}
+{"name": "RES0105", "model": "tiny.en", "struck": [], "rescued": []}
+{"name": "RES0105", "model": "base.en", "struck": [], "rescued": []}
+{"name": "RES0117", "model": "tiny.en", "struck": [], "rescued": []}
+{"name": "RES0117", "model": "base.en", "struck": [], "rescued": []}
+{"name": "RES0118", "model": "tiny.en", "struck": [], "rescued": [681]}
+{"name": "RES0118", "model": "base.en", "struck": [], "rescued": [242, 243, 692]}
+{"name": "RES0122", "model": "tiny.en", "struck": [], "rescued": [276, 360, 574]}
+{"name": "RES0122", "model": "base.en", "struck": [], "rescued": [263, 525]}
+{"name": "RES0160", "model": "tiny.en", "struck": [71, 72], "rescued": [185, 876, 1024]}
+{"name": "RES0160", "model": "base.en", "struck": [72, 73, 135, 136], "rescued": [187, 898, 1069]}
+{"name": "RES0168", "model": "tiny.en", "struck": [156, 157], "rescued": []}
+{"name": "RES0168", "model": "base.en", "struck": [140, 141], "rescued": []}
+{"name": "RES0169", "model": "tiny.en", "struck": [], "rescued": [504]}
+{"name": "RES0169", "model": "base.en", "struck": [], "rescued": [508]}
+{"name": "RES0187", "model": "tiny.en", "struck": [], "rescued": [370]}
+{"name": "RES0187", "model": "base.en", "struck": [], "rescued": [581]}
+{"name": "RES0190", "model": "tiny.en", "struck": [], "rescued": [517, 518]}
+{"name": "RES0190", "model": "base.en", "struck": [], "rescued": [518, 519]}
+{"name": "RES0194", "model": "tiny.en", "struck": [1393, 1394], "rescued": [149, 150, 151]}
+{"name": "RES0194", "model": "base.en", "struck": [1294, 1295], "rescued": [150, 151, 152]}
+{"name": "RES0208", "model": "tiny.en", "struck": [], "rescued": [583, 714, 715, 732]}
+{"name": "RES0208", "model": "base.en", "struck": [524, 525, 602, 603, 604, 605], "rescued": [152, 153, 154, 402, 754, 755]}
+{"name": "RES0214", "model": "tiny.en", "struck": [], "rescued": []}
+{"name": "RES0214", "model": "base.en", "struck": [], "rescued": []}

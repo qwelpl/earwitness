@@ -186,5 +186,377 @@
  "RES0001 base.en 1436": {
   "verdict": "real",
   "why": "the cleaned transcript drops this stretch mid-sentence; both models write it and wav2vec2 hears it"
+ },
+ "MSK0007 base.en 1145": {
+  "verdict": "hallucination",
+  "why": "a second copy of 'having pain there'; the reference and Parakeet have it once [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "MSK0007 tiny.en 879": {
+  "verdict": "real",
+  "why": "Parakeet hears 'I know. Okay. How about' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "MSK0013 tiny.en 1416": {
+  "verdict": "real",
+  "why": "Parakeet hears 'yeah, you'll' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "MSK0020 base.en 1405": {
+  "verdict": "hallucination",
+  "why": "'I can do that' written twice, said once (reference and Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "MSK0020 base.en 835": {
+  "verdict": "real",
+  "why": "Parakeet hears 'No. Okay. How about' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "MSK0020 tiny.en 1002": {
+  "verdict": "misheard",
+  "why": "garbled 'any atrophy, deformities' (Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "MSK0020 tiny.en 1403": {
+  "verdict": "hallucination",
+  "why": "neither the reference nor Parakeet has 'one does that' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "MSK0020 tiny.en 1523": {
+  "verdict": "real",
+  "why": "Parakeet hears 'that that' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "MSK0020 tiny.en 834": {
+  "verdict": "real",
+  "why": "Parakeet hears 'No. Okay. How about' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "MSK0021 tiny.en 1093": {
+  "verdict": "real",
+  "why": "Parakeet hears 'On your left knee. Okay.' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "MSK0021 tiny.en 507": {
+  "verdict": "hallucination",
+  "why": "Whisper loops the bowel-movement question and answer; said once [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "MSK0021 tiny.en 515": {
+  "verdict": "hallucination",
+  "why": "same loop, second copy of the answer [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "MSK0021 tiny.en 521": {
+  "verdict": "hallucination",
+  "why": "same loop, second copy of the answer [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "MSK0029 base.en 1990": {
+  "verdict": "real",
+  "why": "Parakeet hears 'So I was' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "MSK0029 tiny.en 1852": {
+  "verdict": "hallucination",
+  "why": "neither the reference nor Parakeet has 'all right' here; 'pip' is 'a pain' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "MSK0029 tiny.en 1995": {
+  "verdict": "misheard",
+  "why": "garbled 'so I was' (Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "MSK0036 base.en 1066": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops it; Parakeet hears it [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "MSK0036 tiny.en 1061": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops it; Parakeet hears it [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "MSK0036 tiny.en 1067": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops it; Parakeet hears it [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0008 base.en 1142": {
+  "verdict": "real",
+  "why": "Parakeet hears 'go go and go' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0008 base.en 821": {
+  "verdict": "misheard",
+  "why": "'amlodipine. Okay. Okay. And' (Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0008 base.en 949": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops it; Parakeet hears it [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0008 base.en 953": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops it; Parakeet hears it [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0008 tiny.en 805": {
+  "verdict": "misheard",
+  "why": "'amlodipine. Okay. Okay. And' (Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0008 tiny.en 932": {
+  "verdict": "misheard",
+  "why": "'an SGLT2 inhibitor, you think anything else' (Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0011 base.en 1365": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops it; Parakeet hears it [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0011 base.en 1376": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops it; Parakeet hears it [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0011 base.en 1386": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops it; Parakeet hears it [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0011 tiny.en 1364": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops it; Parakeet hears it [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0011 tiny.en 1372": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops it; Parakeet hears it [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0011 tiny.en 1382": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops it; Parakeet hears it [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0015 base.en 583": {
+  "verdict": "misheard",
+  "why": "'no sore throat. No sore throat' (reference and Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0015 base.en 904": {
+  "verdict": "misheard",
+  "why": "'no leg swelling' (reference) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0057 base.en 1135": {
+  "verdict": "real",
+  "why": "Parakeet hears 'All right, all right' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0057 base.en 119": {
+  "verdict": "real",
+  "why": "Parakeet hears 'if I'm like' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0057 base.en 542": {
+  "verdict": "real",
+  "why": "Parakeet hears 'I felt a bit, I have felt a bit' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0057 base.en 803": {
+  "verdict": "misheard",
+  "why": "garbled speech, Parakeet hears 'I have a D2. I see.' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0057 tiny.en 1178": {
+  "verdict": "real",
+  "why": "Parakeet hears 'All right, all right' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0057 tiny.en 118": {
+  "verdict": "misheard",
+  "why": "'I would say if I if I'm like' (Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0057 tiny.en 1246": {
+  "verdict": "real",
+  "why": "Parakeet hears 'Okay. All right. So' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0057 tiny.en 273": {
+  "verdict": "real",
+  "why": "Parakeet hears 'any blood or' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0057 tiny.en 568": {
+  "verdict": "real",
+  "why": "Parakeet hears 'I've felt a bit' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0057 tiny.en 575": {
+  "verdict": "real",
+  "why": "Parakeet hears 'any sort of' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0057 tiny.en 636": {
+  "verdict": "real",
+  "why": "Parakeet hears 'are you being' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0057 tiny.en 835": {
+  "verdict": "misheard",
+  "why": "garbled speech, Parakeet hears 'I have a deal too. I see.' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0063 base.en 1262": {
+  "verdict": "misheard",
+  "why": "'we can't treat you with' (Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0063 base.en 1413": {
+  "verdict": "real",
+  "why": "Parakeet hears 'I just I just never' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0063 base.en 1433": {
+  "verdict": "hallucination",
+  "why": "'even if you get the' written twice, said once (reference and Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0063 base.en 184": {
+  "verdict": "real",
+  "why": "Parakeet hears 'just even' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0063 base.en 959": {
+  "verdict": "misheard",
+  "why": "'No, it's' (Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0063 tiny.en 1312": {
+  "verdict": "misheard",
+  "why": "'we can't treat you with' (Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0063 tiny.en 1462": {
+  "verdict": "real",
+  "why": "Parakeet hears 'I just I just never' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0064 base.en 219": {
+  "verdict": "misheard",
+  "why": "'No, we I think' (Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0064 base.en 429": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops it; Parakeet hears it [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0064 base.en 475": {
+  "verdict": "real",
+  "why": "Parakeet hears 'and more loose food' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0064 base.en 580": {
+  "verdict": "misheard",
+  "why": "'Tylenol or Tylenol' (Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0064 tiny.en 326": {
+  "verdict": "hallucination",
+  "why": "neither the reference nor Parakeet has 'I don't know' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0064 tiny.en 418": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops it; Parakeet hears it [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0067 base.en 125": {
+  "verdict": "misheard",
+  "why": "'now it's' (Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0067 base.en 838": {
+  "verdict": "real",
+  "why": "Parakeet hears 'a higher like more' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0067 tiny.en 128": {
+  "verdict": "misheard",
+  "why": "'now it's' (Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0067 tiny.en 66": {
+  "verdict": "misheard",
+  "why": "'the last time I checked' (reference and Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0067 tiny.en 838": {
+  "verdict": "real",
+  "why": "Parakeet hears 'a higher like more' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0067 tiny.en 930": {
+  "verdict": "hallucination",
+  "why": "'Each year. Each year.' at the end; reference and Parakeet have one 'You too' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0085 tiny.en 110": {
+  "verdict": "real",
+  "why": "Parakeet hears 'I it all' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0093 base.en 1428": {
+  "verdict": "real",
+  "why": "Parakeet hears 'so if you're' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0093 base.en 206": {
+  "verdict": "misheard",
+  "why": "'able to go out and get the mail' (Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0093 base.en 214": {
+  "verdict": "real",
+  "why": "Parakeet hears 'no problem. Yeah. Okay.' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0093 tiny.en 1546": {
+  "verdict": "real",
+  "why": "Parakeet hears 'so if you're' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0093 tiny.en 212": {
+  "verdict": "misheard",
+  "why": "'able to go out and get the mail, no problem. Yeah. Okay.' (Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0093 tiny.en 559": {
+  "verdict": "hallucination",
+  "why": "neither the reference nor Parakeet has 'all right, all right' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0097 base.en 1310": {
+  "verdict": "hallucination",
+  "why": "a loop after the last words; reference and Parakeet have 'That's good, thank you' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0097 base.en 978": {
+  "verdict": "hallucination",
+  "why": "the birth-history question written twice, said once (reference and Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0097 base.en 993": {
+  "verdict": "hallucination",
+  "why": "end of the same repeated question [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0097 tiny.en 233": {
+  "verdict": "misheard",
+  "why": "'he has the stuffy nose' (reference) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0103 base.en 453": {
+  "verdict": "real",
+  "why": "Parakeet hears 'I don't know' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0103 base.en 773": {
+  "verdict": "hallucination",
+  "why": "neither the reference nor Parakeet has 'I don't know' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0103 tiny.en 750": {
+  "verdict": "hallucination",
+  "why": "neither the reference nor Parakeet has 'I don't know' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0105 tiny.en 152": {
+  "verdict": "misheard",
+  "why": "'you've also had a' (reference and Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0105 tiny.en 660": {
+  "verdict": "hallucination",
+  "why": "neither the reference nor Parakeet has 'all right' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0168 tiny.en 549": {
+  "verdict": "real",
+  "why": "Parakeet hears 'use the' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0169 tiny.en 162": {
+  "verdict": "misheard",
+  "why": "garbled 'yeah, yeah, sorry' (reference) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0169 tiny.en 553": {
+  "verdict": "hallucination",
+  "why": "neither the reference nor Parakeet has 'I don't know' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0194 base.en 41": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops the question; Parakeet hears it [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0194 tiny.en 42": {
+  "verdict": "real",
+  "why": "the cleaned transcript drops the question; Parakeet hears it [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0208 base.en 1109": {
+  "verdict": "real",
+  "why": "Parakeet hears 'yeah. Okay. I was dumb, right?' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0208 base.en 465": {
+  "verdict": "hallucination",
+  "why": "neither the reference nor Parakeet has 'of headaches' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0208 base.en 831": {
+  "verdict": "hallucination",
+  "why": "extra copies of 'that aren't'; reference and Parakeet have fewer [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0208 base.en 957": {
+  "verdict": "real",
+  "why": "Parakeet hears 'to visit' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0208 tiny.en 1051": {
+  "verdict": "real",
+  "why": "Parakeet hears 'yeah. Okay. I was dumb, right?' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0208 tiny.en 823": {
+  "verdict": "hallucination",
+  "why": "neither the reference nor Parakeet has 'sure, I use' [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0208 tiny.en 898": {
+  "verdict": "misheard",
+  "why": "'to visit' (Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
+ },
+ "RES0214 tiny.en 624": {
+  "verdict": "misheard",
+  "why": "'colds, I'm pre-diabetic' (reference and Parakeet) [labeled 2026-12-22 from the cleaned transcript and Parakeet's reading of the stretch]"
  }
 }
