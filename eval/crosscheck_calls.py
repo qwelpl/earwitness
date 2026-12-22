@@ -1,7 +1,7 @@
 """Runs the second-opinion check (earwitness/crosscheck.py) over the stored
 PriMock57 transcripts, so real_report.py can score it.
 
-python eval/crosscheck_calls.py [~/Downloads/primock57-full]
+python eval/crosscheck_calls.py [folder] [--set primock|fareez]
 
 For every whole sentence Whisper wrote twice or more in a row, Parakeet listens
 to that stretch of the recording, and it listens again around every run of
@@ -21,7 +21,7 @@ from earwitness import crosscheck as cc  # noqa: E402
 from earwitness.audio import load  # noqa: E402
 from earwitness.check import resettle  # noqa: E402
 from earwitness.text import tokenize  # noqa: E402
-from real_calls import CODE, OUT, MODELS  # noqa: E402
+from real_calls import CODE, MODELS, Primock  # noqa: E402
 
 NAME = {v: k for k, v in CODE.items()}
 # EARWITNESS_SECOND_TAG names the files when the second recognizer isn't Parakeet
@@ -34,7 +34,8 @@ def words_of(r):
             for w, v, a, b in zip(tokenize(r["whisper"]), verdicts, r["starts"], r["ends"])]
 
 
-def main(folder):
+def main(folder, data=Primock):
+    OUT = data.out
     tag = TAG
     cache_path, out_path = OUT / f"second_opinion{tag}_heard.jsonl", OUT / f"second_opinion{tag}.jsonl"
     cache = {}
@@ -52,7 +53,7 @@ def main(folder):
                 if key not in cache:
                     if r["name"] not in audio:
                         audio.clear()
-                        audio[r["name"]] = load(str(folder / "mixed" / f"{r['name']}.flac"))
+                        audio[r["name"]] = load(str(data.audio(folder, r["name"])))
                     cache[key] = cc.listen(audio[r["name"]], a, b)
                     cf.write(json.dumps({"name": key[0], "a": key[1], "b": key[2], "heard": cache[key]}) + "\n")
                     cf.flush()
@@ -66,4 +67,12 @@ def main(folder):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1] if len(sys.argv) > 1 else "~/Downloads/primock57-full").expanduser())
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("folder", nargs="?")
+    ap.add_argument("--set", choices=["primock", "fareez"], default="primock")
+    a = ap.parse_args()
+    data = Primock
+    if a.set == "fareez":
+        from fareez import Fareez as data
+    main(Path(a.folder or data.default).expanduser(), data)
