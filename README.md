@@ -134,15 +134,15 @@ Hosted demo: `deploy/vercel.sh` builds a slim copy (models bundled, no PyAV; the
 - English only (the acoustic model is English-only).
 - Tested on Whisper and 9 non-Whisper setups (Moonshine, Vosk, Parakeet, Canary, FastConformer, Zipformer). Their hallucinations were filler runs and repetition loops, not fluent sentences, and false flags rise next to loud hum and fan noise.
 - A short word that Whisper slips into the middle of real speech usually isn't caught: there is sound behind it.
-- Audio is aligned in one pass; past a few minutes memory use grows (states x frames). Long recordings should be checked in chunks.
+- Recordings over two minutes are aligned in pieces, cut at stretches the listener clearly hears and at Whisper's own segment times (`score_anchored` in `earwitness/align.py`). If both are missing for a long stretch, alignment there is rougher.
 - Swapped words that sound alike ("Plan" / "Plant") are mostly not flagged. This finds text with no sound behind it, not every recognition error.
 - A short hallucinated word right before real speech (Whisper likes to add "The") is often only `unclear`.
-- The real-speech tests use clean read audiobooks with synthetic gap noise. Spontaneous speech, crosstalk, reverb and real hold music are untested.
+- Spontaneous speech is tested on mock consultations (PriMock57, `eval/primock/HELDOUT.md`) and on genuine, unscripted conversation (Santa Barbara Corpus, `eval/GENUINE.md`). Busy rooms with several people talking are its weakest case: 8 of 14 invented passages caught in a hand-checked sample, about 12 false alarms an hour. Reverb and real hold music are untested.
 - Whisper's hallucinations are fragile: re-encoding a clip can make one appear or disappear, so the bundled samples were picked because they reproduce.
 
 ## Credits
 
-Third-party parts: [wav2vec2-base-960h](https://huggingface.co/facebook/wav2vec2-base-960h) (Meta, Apache-2.0; ONNX export by Xenova), [Silero VAD](https://github.com/snakers4/silero-vad) (MIT), [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (MIT) running OpenAI Whisper weights (MIT), onnxruntime, PyAV, FastAPI. Consultation sample: [PriMock57](https://github.com/savkov/primock57) (Korfiatis et al., ACL 2022, CC BY 4.0), excerpt from day1_consultation03 with pauses added; made with `demo/primock.py`. Test speech: [LibriSpeech](https://www.openslr.org/12) (Panayotov et al., CC BY 4.0); the `reader_pauses` sample is a LibriSpeech dev-clean recording with gaps added. The other samples are synthetic voices made by `demo/scenarios.py`. Fonts: Source Serif 4 and Public Sans (SIL OFL, licences in `web/fonts`).
+Third-party parts: [wav2vec2-base-960h](https://huggingface.co/facebook/wav2vec2-base-960h) (Meta, Apache-2.0; ONNX export by Xenova), [Silero VAD](https://github.com/snakers4/silero-vad) (MIT), [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (MIT) running OpenAI Whisper weights (MIT), onnxruntime, PyAV, FastAPI. Consultation sample: [PriMock57](https://github.com/savkov/primock57) (Korfiatis et al., ACL 2022, CC BY 4.0), excerpt from day1_consultation03 with pauses added; made with `demo/primock.py`. Genuine-conversation test: [Santa Barbara Corpus of Spoken American English](https://www.openslr.org/155) (Du Bois et al., CC BY-ND 3.0 US), results only, none of its audio or transcripts are in this repo. Test speech: [LibriSpeech](https://www.openslr.org/12) (Panayotov et al., CC BY 4.0); the `reader_pauses` sample is a LibriSpeech dev-clean recording with gaps added. The other samples are synthetic voices made by `demo/scenarios.py`. Fonts: Source Serif 4 and Public Sans (SIL OFL, licences in `web/fonts`).
 
 ## AI use
 
