@@ -1,4 +1,5 @@
 import os
+import threading
 import re
 import time
 
@@ -24,19 +25,23 @@ LONG = 120
 _acoustic = None
 _vad = None
 _whisper = {}
+# the server may load these from a background thread while a request needs them
+_loading = threading.Lock()
 
 
 def acoustic():
     global _acoustic
-    if _acoustic is None:
-        _acoustic = Acoustic()
+    with _loading:
+        if _acoustic is None:
+            _acoustic = Acoustic()
     return _acoustic
 
 
 def vad():
     global _vad
-    if _vad is None:
-        _vad = Vad()
+    with _loading:
+        if _vad is None:
+            _vad = Vad()
     return _vad
 
 

@@ -18,6 +18,7 @@ hosted demo doesn't have it.
 import difflib
 import os
 import re
+import threading
 from pathlib import Path
 
 from .audio import SR
@@ -48,6 +49,7 @@ def fetch():
                 part.rename(FETCHED / name)
 MATCH = 0.6
 _rec = None
+_rec_lock = threading.Lock()
 
 
 def available():
@@ -55,6 +57,11 @@ def available():
 
 
 def recognizer():
+    with _rec_lock:
+        return _recognizer()
+
+
+def _recognizer():
     global _rec
     if _rec is None:
         import sherpa_onnx as so

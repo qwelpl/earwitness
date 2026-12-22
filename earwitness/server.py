@@ -11,6 +11,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from .audio import SR, load
+from . import crosscheck
 from .check import acoustic, check, second_opinion_on, vad, whisper_transcribe
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -26,7 +27,31 @@ async def warm(app):
     if not os.environ.get("EARWITNESS_LAZY"):
         acoustic()
         vad()
+    else:
+        # the hosted demo starts cold: get the listener (and the second model, which
+        # comes from GitHub) ready while the first visitor waits on Whisper
+        start_prefetch()
     yield
+
+
+_prefetching = False
+
+
+def start_prefetch():
+    global _prefetching
+    if not _prefetching:
+        _prefetching = True
+        threading.Thread(target=prefetch, daemon=True).start()
+
+
+def prefetch():
+    try:
+        acoustic()
+        vad()
+        if second_opinion_on():
+            crosscheck.recognizer()
+    except Exception as e:  # the request path loads them again and reports errors properly
+        print("prefetch failed:", e, flush=True)
 
 
 app = FastAPI(lifespan=warm)
@@ -40,6 +65,9 @@ def models():
 
 @app.get("/api/info")
 def info():
+    # the page asks for this as it opens, so a cold instance starts loading now
+    if os.environ.get("EARWITNESS_LAZY"):
+        start_prefetch()
     return {"second_opinion": second_opinion_on()}
 
 
