@@ -291,6 +291,12 @@ def report(data, folder):
             if all(t in REAL for t in tags[j:k]):
                 n = sum(v == "x" for v in r["verdicts"][j:k])
                 p["alarms"][min(n, 3)] += 1
+                if os.environ.get("EW_ALARM_LOG"):
+                    with open(os.environ["EW_ALARM_LOG"], "a") as lf:
+                        lf.write(json.dumps({"name": r["name"], "j": j, "k": k, "n": n, "words": hyp[j:k],
+                                             "speech": r["speech"][j:k], "support": r["support"][j:k],
+                                             "starts": r["starts"][j:k], "ends": r["ends"][j:k],
+                                             "verdicts": r["verdicts"][j:k], "tags": tags[j:k]}) + "\n")
                 if n >= 3:
                     st = r["starts"][j] or 0
                     alarms.append({"name": r["name"], "model": r["model"], "start": st,

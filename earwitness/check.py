@@ -93,6 +93,10 @@ def bare(word):
     return re.sub(r"[^a-z']", "", word.lower())
 
 
+TIGHT = 1.5       # seconds between the heard words either side of a lone unheard word
+TIGHT_WORD = 0.5  # more for each extra word
+
+
 def voiced(w):
     """A neighbour that is plainly part of someone talking."""
     return w is not None and w["verdict"] != "unheard" and (w["speech"] or 0) >= 0.5
@@ -138,13 +142,17 @@ def settle(words):
         run = [words[i] for i in scored[k:m]]
         sides = [words[scored[k - 1]] if k > 0 else None, words[scored[m]] if m < len(scored) else None]
         k = m
-        if len(run) >= 3 or not all(voiced(w) for w in sides):
+        if len(run) >= 3 or None in sides:
             continue
         speech = [w["speech"] for w in run if w["speech"] is not None]
-        # a lone word squeezed between two words said within a second and a half
-        # of each other: nobody had time to say anything there anyway
-        tight = (len(run) == 1 and sides[0].get("end") is not None and sides[1].get("start") is not None
-                 and sides[1]["start"] - sides[0]["end"] <= 1.5)
+        # one or two words squeezed between two heard words said moments apart:
+        # nobody had time to say anything else there, so the listener just missed
+        # them (quiet voices across a room do this a lot)
+        tight = (sides[0].get("end") is not None and sides[1].get("start") is not None
+                 and all(w["verdict"] != "unheard" for w in sides)
+                 and sides[1]["start"] - sides[0]["end"] <= TIGHT + TIGHT_WORD * (len(run) - 1))
+        if not tight and not all(voiced(w) for w in sides):
+            continue
         if not tight and (not speech or sum(speech) / len(speech) < QUIET):
             continue
         # part of a loop ("Nothing. Nothing. Nothing.")? keep it
