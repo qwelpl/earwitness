@@ -22,9 +22,13 @@ from pathlib import Path
 
 from .audio import SR
 
+# a model bundled with the app (the FRONTIER demo ships FastConformer CTC here)
+# wins over the Parakeet download in the cache
+BUNDLED = Path(__file__).resolve().parent.parent / "models" / "second"
 MODEL_DIR = Path(os.environ.get(
     "EARWITNESS_PARAKEET",
-    Path.home() / ".cache" / "earwitness-asr" / "sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8"))
+    BUNDLED if (BUNDLED / "tokens.txt").exists()
+    else Path.home() / ".cache" / "earwitness-asr" / "sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8"))
 MATCH = 0.6
 _rec = None
 

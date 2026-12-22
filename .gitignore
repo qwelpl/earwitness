@@ -17,3 +17,4 @@ models
 .env*
 eval/pauses/rescored.*.jsonl
 eval/primock/cache/
+deploy/frontier.vercel/
