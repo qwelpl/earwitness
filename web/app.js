@@ -27,6 +27,8 @@ async function loadInfo() {
   $("howClinic").textContent =
     `On 42 mock consultations with real doctors and actor patients (PriMock57, 6.2 hours) that were never used to tune it, Whisper tiny made up 10 passages. ` +
     `This demo's settings catch ${caught} of them, with about ${alarms} false alarms per hour of talk.` +
+    // eval/primock/BASELINES.md
+    ` The obvious shortcut, running a second speech recognizer and striking every word it didn't also write, catches 9 or 10 of them too, but raises 26 false alarms an hour even when it only strikes runs of 3 or more words, and 329 when it strikes single words.` +
     (info.second_opinion ? ` Genuine conversation is harder: on 56 real, unscripted recordings (Santa Barbara Corpus, 21.8 hours, busy rooms and two real medical visits) it caught 8 of 14 made-up passages in a hand-checked sample, with about 12 false alarms an hour.` : "");
 }
 
