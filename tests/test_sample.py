@@ -50,3 +50,21 @@ def test_report_shape(result):
     words = [w for w in result["words"] if w["start"] is not None]
     assert all(0 <= w["start"] <= w["end"] <= result["duration"] for w in words)
     assert len(result["peaks"]["lo"]) == len(result["peaks"]["hi"])
+
+
+@pytest.mark.parametrize("written,said", [("15", "5"), ("50", "5"), ("Have", "5")])
+def test_wrong_dose_number_gets_the_spoken_one(written, said):
+    from earwitness.check import check
+    text = (f"Riverside Pharmacy, please hold. Thanks for waging, your son's eye-guprofen is ready. "
+            f"How much do I give him? {written} milliliters, every 6 hours. No more than 4 doses in a day.")
+    words = check(str(ROOT / "samples/child_dose.wav"), text, "tiny.en", second_opinion=False)["words"]
+    hit = [w for w in words if w.get("suggest_kind") == "number"]
+    assert [(w["word"], w["suggest"]) for w in hit] == [(written, said)]
+
+
+def test_right_dose_numbers_are_left_alone():
+    from earwitness.check import check
+    text = ("Riverside Pharmacy, please hold. Thanks for waging, your son's eye-guprofen is ready. "
+            "How much do I give him? 5 milliliters, every 6 hours. No more than 4 doses in a day.")
+    words = check(str(ROOT / "samples/child_dose.wav"), text, "tiny.en", second_opinion=False)["words"]
+    assert not [w for w in words if w.get("suggest_kind") == "number"]

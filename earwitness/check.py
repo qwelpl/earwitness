@@ -11,7 +11,7 @@ from . import crosscheck
 from .align import score_anchored, score_words, FRAME_S
 from .audio import load, peaks, SR
 from .models import Acoustic, Vad
-from .terms import suggest
+from .terms import suggest, suggest_numbers
 from .text import tokenize
 
 # The character model spells badly ("eight" comes out as "AY"), so weak letters
@@ -326,6 +326,7 @@ def check(audio, transcript=None, model="base.en", second_opinion=None):
                 w[k] = round(w[k], 3)
 
     suggest([w for w in words if w["verdict"] in ("heard", "unclear")], lp, ac.vocab, ac.blank)
+    suggest_numbers(words, lp, ac.vocab, ac.blank)
     for w in words:
         if w.get("suggest"):
             w["verdict"] = "unclear"

@@ -96,3 +96,42 @@ def suggest(words, lp, vocab, blank):
         best = max(found, key=lambda d: spelling_score(seg, d, vocab, blank))
         if spelling_score(seg, best, vocab, blank) > own + MARGIN:
             w["suggest"] = best
+
+
+# A wrong number next to a dose unit is the worst kind of mishearing. Whisper
+# tiny writes "Have milliliters" for "five milliliters" on some machines.
+UNITS = {"milligram", "milligrams", "mg", "mgs", "milliliter", "milliliters", "millilitre", "millilitres", "ml",
+         "microgram", "micrograms", "mcg", "gram", "grams", "units", "tablet", "tablets", "pill", "pills",
+         "puff", "puffs", "drop", "drops", "capsule", "capsules", "cc", "teaspoon", "teaspoons", "hours",
+         "times", "doses", "days", "weeks", "percent"}
+NUMBERS = list(range(1, 21)) + [25, 30, 40, 45, 50, 60, 75, 80, 90, 100, 125, 150, 200, 250, 300, 400, 500, 600,
+                                 750, 800, 1000]
+
+
+def suggest_numbers(words, lp, vocab, blank):
+    """Add w["suggest"] (and w["suggest_kind"] = "number") to the word right before a
+    dose unit when a number fits that stretch of audio far better than what's written."""
+    from .text import number_words
+    for k in range(len(words) - 1):
+        w, nxt = words[k], words[k + 1]
+        if w["start"] is None or w.get("suggest") or w.get("verdict") == "unheard":
+            continue
+        if re.sub(r"[^a-z]", "", nxt["word"].lower()) not in UNITS:
+            continue
+        # a wrong number usually doesn't fit, so the aligner skips it and leaves it
+        # the stretch between its neighbours; a written number is still worth checking there
+        if w["skipped"] and not re.fullmatch(r"\d+", w["word"].strip(".,;:!?")):
+            continue
+        a = max(0, int(w["start"] / FRAME_S) - 3)
+        b = int(w["end"] / FRAME_S) + 3
+        if b - a > 250:
+            continue
+        seg = lp[a:b]
+        own = spelling_score(seg, w["spelled"], vocab, blank)
+        scored = [(spelling_score(seg, number_words(n), vocab, blank), n) for n in NUMBERS]
+        best, n = max(scored)
+        if number_words(n).upper() == w["spelled"].replace("|", " ").upper():
+            continue
+        if best > own + MARGIN:
+            w["suggest"] = str(n)
+            w["suggest_kind"] = "number"
