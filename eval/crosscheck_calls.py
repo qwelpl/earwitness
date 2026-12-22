@@ -1,7 +1,7 @@
 """Runs the second-opinion check (earwitness/crosscheck.py) over the stored
 PriMock57 transcripts, so real_report.py can score it.
 
-python eval/crosscheck_calls.py [folder] [--set primock|fareez]
+python eval/crosscheck_calls.py [folder] [--set primock|fareez|sbcsae]
 
 For every whole sentence Whisper wrote twice or more in a row, Parakeet listens
 to that stretch of the recording, and it listens again around every run of
@@ -70,9 +70,11 @@ if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("folder", nargs="?")
-    ap.add_argument("--set", choices=["primock", "fareez"], default="primock")
+    ap.add_argument("--set", choices=["primock", "fareez", "sbcsae"], default="primock")
     a = ap.parse_args()
     data = Primock
     if a.set == "fareez":
         from fareez import Fareez as data
+    elif a.set == "sbcsae":
+        from sbcsae import Sbcsae as data
     main(Path(a.folder or data.default).expanduser(), data)

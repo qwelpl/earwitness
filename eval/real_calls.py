@@ -237,13 +237,15 @@ def main():
     ap.add_argument("cmd", choices=["fetch", "run", "floor", "report"])
     ap.add_argument("-n", type=int, default=10, help="consultations for floor")
     ap.add_argument("folder", type=Path, nargs="?")
-    ap.add_argument("--set", choices=["primock", "fareez"], default="primock")
+    ap.add_argument("--set", choices=["primock", "fareez", "sbcsae"], default="primock")
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--models", nargs="*", default=MODELS)
     ap.add_argument("--second-opinion", action="store_true", help="report: add eval/crosscheck_calls.py's strikes")
     args = ap.parse_args()
     if args.set == "fareez":
         from fareez import Fareez as data
+    elif args.set == "sbcsae":
+        from sbcsae import Sbcsae as data
     else:
         data = Primock
     folder = (args.folder or Path(data.default)).expanduser()

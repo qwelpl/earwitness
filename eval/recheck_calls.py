@@ -1,7 +1,7 @@
 """Checks the stored Whisper transcripts of real calls again with the current
 code, without calling Whisper, and rewrites their rows in runs.jsonl.
 
-python eval/recheck_calls.py [folder] [--set primock|fareez] [--models tiny.en base.en] [--part 0 --of 2]
+python eval/recheck_calls.py [folder] [--set primock|fareez|sbcsae] [--models tiny.en base.en] [--part 0 --of 2]
 
 Listener and voice-detector outputs are cached in eval/primock/cache/ (not in
 git), so a second run after an alignment change takes minutes, not hours.
@@ -86,7 +86,7 @@ def merge():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("folder", type=Path, nargs="?")
-    ap.add_argument("--set", choices=["primock", "fareez"], default="primock")
+    ap.add_argument("--set", choices=["primock", "fareez", "sbcsae"], default="primock")
     ap.add_argument("--models", nargs="*", default=["tiny.en", "base.en"])
     ap.add_argument("--part", type=int, default=0)
     ap.add_argument("--of", type=int, default=1)
@@ -95,6 +95,8 @@ if __name__ == "__main__":
     a = ap.parse_args()
     if a.set == "fareez":
         from fareez import Fareez as data
+    elif a.set == "sbcsae":
+        from sbcsae import Sbcsae as data
     folder = Path(a.folder or data.default).expanduser()
     if a.merge:
         merge()
