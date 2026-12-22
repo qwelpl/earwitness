@@ -26,7 +26,7 @@ down from 10 to 6 an hour.
 | | |
 |---|---|
 | False alarms (struck words the human transcript confirms were said) | 12 an hour, 5 of them 3+ words |
-| Real words wrongly struck | 2,588 of about 191,000 (1.6%) |
+| Real words wrongly struck | 2,588 of 160,155 (1.6%) |
 
 Whisper writes many passages that match nothing in the human transcript.
 Most are real speech it misheard, not invention. A random sample of 80 of
