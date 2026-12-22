@@ -44,7 +44,7 @@ async function loadSamples() {
     b.innerHTML = `<b>${esc(s.short)}</b><span>${esc(s.note)}</span>`;
     b.onclick = () => {
       pressSample(b);
-      pick({ sample: s.file, name: s.short }, "/samples/" + s.file);
+      pick({ sample: s.file, name: s.short, saved: s.saved }, "/samples/" + s.file);
       $("model").value = s.model;
     };
     box.appendChild(b);
@@ -246,7 +246,12 @@ $("go").onclick = async () => {
     if (!text) return setStatus("Paste a transcript first, or let Whisper transcribe it.", true);
     return runCheck(text, "your transcript", $("go"), $("status"));
   }
-  const body = await post("/api/transcribe", await audioForm(), $("go"), $("status"), `${modelName()} is transcribing`);
+  // Whisper's output shifts a little from one computer to another, and on the hosted
+  // server it doesn't repeat this sample's line. The sample keeps the laptop run's output.
+  const saved = picked.saved;
+  const body = saved
+    ? { ...saved, duration: audio.duration || 0, seconds: null }
+    : await post("/api/transcribe", await audioForm(), $("go"), $("status"), `${modelName()} is transcribing`);
   $("try").disabled = false;
   if (!body) return (showFlag = autoCheck = false);
   whisperText = body.transcript;
@@ -254,7 +259,9 @@ $("go").onclick = async () => {
   $("paste").value = body.transcript;
   $("setup").hidden = $("hero").hidden = true;
   $("stage").hidden = false;
-  $("stageLine").textContent = `${picked.name}, ${body.duration.toFixed(0)} seconds. ${modelName()} took ${body.seconds}s`;
+  $("stageLine").textContent = saved
+    ? `${picked.name}. Whisper base.en's transcript, saved from a run on a laptop (Whisper's output varies a little between computers).`
+    : `${picked.name}, ${body.duration.toFixed(0)} seconds. ${modelName()} took ${body.seconds}s`;
   $("plain").textContent = body.transcript || "(Whisper heard nothing.)";
   window.scrollTo({ top: 0 });
   if (autoCheck) {

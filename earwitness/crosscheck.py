@@ -75,6 +75,10 @@ def _recognizer():
         else:
             # a single-file NeMo CTC model (FastConformer), small enough to host
             _rec = so.OfflineRecognizer.from_nemo_ctc(f("model*.onnx"), str(MODEL_DIR / "tokens.txt"), num_threads=2)
+        if os.environ.get("EARWITNESS_LAZY") and (BUNDLED / "url.txt").exists():
+            # downloaded to /tmp on the hosted demo, and in memory now: free the disk for Whisper
+            for p in MODEL_DIR.glob("*.onnx"):
+                p.unlink()
     return _rec
 
 

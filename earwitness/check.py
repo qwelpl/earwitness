@@ -1,3 +1,4 @@
+import shutil
 import hashlib
 import os
 import threading
@@ -56,6 +57,11 @@ def whisper_model(model):
         if model not in _whisper:
             from faster_whisper import WhisperModel
             _whisper[model] = WhisperModel(model, device="cpu", compute_type="int8")
+            if os.environ.get("EARWITNESS_LAZY"):
+                # the hosted demo's /tmp is nearly full of its own packages: once the
+                # model is in memory its files go, so the next one has room to download
+                shutil.rmtree(Path(os.environ.get("HF_HOME", "/tmp/hf")) / "hub" /
+                              f"models--Systran--faster-whisper-{model}", ignore_errors=True)
     return _whisper[model]
 
 

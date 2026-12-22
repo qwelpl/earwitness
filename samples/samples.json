@@ -25,6 +25,36 @@
   "short": "GP consultation",
   "model": "base.en",
   "spoken": "Thyroid as well. OK. Um OK, any other problems with, for example, the brain, or? Um, you mentioned brain cancer. Any other family history of... No. No, OK. Um, in terms of medications, do you take anything on a regular basis? Um, I take the pill, Microgynon. OK. And how long have you been on that for?",
-  "note": "Mock consultation, real doctor and actor patient (PriMock57), pauses added. Whisper repeats the patient's medication into the silence."
+  "note": "Mock consultation, real doctor and actor patient (PriMock57), pauses added. Whisper repeats the patient's medication into the silence.",
+  "saved": {
+   "transcript": "I like fire as well. Okay. Any other problems? For example, the brain or you mentioned brain cancer. Any other family issue of that? No, okay. In terms of medications, do you take anything on a regular basis? I take the pill micro-gion on. Okay. And how long have you been on that for? I take the pill micro-gion on a regular basis.",
+   "segments": [
+    [
+     0.0,
+     7.94,
+     "I like fire as well. Okay. Any other problems? For example, the brain or you mentioned brain"
+    ],
+    [
+     7.94,
+     28.68,
+     "cancer. Any other family issue of that? No, okay."
+    ],
+    [
+     28.68,
+     42.68,
+     "In terms of medications, do you take anything on a regular basis?"
+    ],
+    [
+     42.68,
+     55.68,
+     "I take the pill micro-gion on. Okay. And how long have you been on that for?"
+    ],
+    [
+     55.68,
+     65.68,
+     "I take the pill micro-gion on a regular basis."
+    ]
+   ]
+  }
  }
 ]
