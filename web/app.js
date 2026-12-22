@@ -154,7 +154,7 @@ viewButtons.forEach((b) => {
     $("key").hidden = clean;
     $("clean").hidden = !clean;
     const fixed = clean && result?.words.some((w) => w.suggest && w.suggest_kind !== "number");
-    $("viewHint").textContent = clean ? (fixed ? "Made-up words removed, medicine names fixed" : "Made-up words removed") : "Click any word to hear it";
+    $("viewHint").textContent = clean ? (fixed ? "Made-up words removed, medicine names fixed" : "Made-up words removed") : (matchMedia("(pointer: coarse)").matches ? "Tap" : "Click") + " any word to hear it";
     hidePop();
   };
 });
@@ -166,12 +166,17 @@ function setStatus(msg, err) {
 
 // Decode uploads and recordings in the browser and send 16 kHz mono WAV, so the
 // server never needs ffmpeg. Falls back to the original file if decoding fails.
+const LIMIT = ["localhost", "127.0.0.1"].includes(location.hostname) ? Infinity : 120;
+
 async function toWav(blob) {
   try {
     const ctx = new AudioContext();
     const decoded = await ctx.decodeAudioData(await blob.arrayBuffer());
     ctx.close();
-    const n = Math.ceil(decoded.duration * 16000);
+    // the hosted demo takes about 4 MB a request, so long recordings are cut to their first 2 minutes
+    const n = Math.ceil(Math.min(decoded.duration, LIMIT) * 16000);
+    if (decoded.duration > LIMIT) picked.name += ` (first ${LIMIT / 60} of ${Math.round(decoded.duration / 60)} minutes)`;
+    if (decoded.duration > LIMIT) $("pickedNote").textContent = `Long recording: this online demo checks the first ${LIMIT / 60} minutes. Run it locally for the whole file.`;
     const off = new OfflineAudioContext(1, n, 16000);
     const src = off.createBufferSource();
     src.buffer = decoded;
@@ -213,7 +218,9 @@ async function post(url, fd, button, status, what) {
   const tick = setInterval(() => say(`${what}… ${Math.round((performance.now() - t0) / 1000)}s`), 250);
   try {
     const res = await fetch(url, { method: "POST", body: fd });
-    const body = await res.json().catch(() => ({ detail: `the server had a problem (${res.status})` }));
+    const body = await res.json().catch(() => ({
+      detail: res.status === 413 ? "the file is too big for the online demo. Try a recording under 2 minutes." : `the server had a problem (${res.status})`,
+    }));
     if (!res.ok) throw new Error(body.detail || res.statusText);
     say("");
     return body;
@@ -243,7 +250,7 @@ $("go").onclick = async () => {
   whisperText = body.transcript;
   whisperSegments = body.segments || null;
   $("paste").value = body.transcript;
-  $("setup").hidden = true;
+  $("setup").hidden = $("hero").hidden = true;
   $("stage").hidden = false;
   $("stageLine").textContent = `${picked.name}, ${body.duration.toFixed(0)} seconds. ${modelName()} took ${body.seconds}s`;
   $("plain").textContent = body.transcript || "(Whisper heard nothing.)";
@@ -277,7 +284,7 @@ async function runCheck(text, from, button, status) {
 $("back").onclick = () => {
   audio.pause();
   $("stage").hidden = true;
-  $("setup").hidden = false;
+  $("setup").hidden = $("hero").hidden = false;
   window.scrollTo({ top: 0 });
 };
 
@@ -285,7 +292,7 @@ $("again").onclick = () => {
   audio.pause();
   hidePop();
   $("report").hidden = true;
-  $("setup").hidden = false;
+  $("setup").hidden = $("hero").hidden = false;
   window.scrollTo({ top: 0 });
 };
 
@@ -294,7 +301,7 @@ function showReport() {
   const r = result;
   selected = -1;
   flagIdx = -1;
-  $("setup").hidden = true;
+  $("setup").hidden = $("hero").hidden = true;
   $("stage").hidden = true;
   $("report").hidden = false;
   viewButtons[0].click();
@@ -310,13 +317,13 @@ function showReport() {
     v.innerHTML = `<span class="n">${n === 1 ? "One passage" : n + " passages"}</span> in this transcript ${n === 1 ? "has" : "have"} no sound behind ${n === 1 ? "it" : "them"}.`;
     $("verdictSub").textContent =
       `${bad} of ${r.words.length} words don't appear anywhere in the recording. Listen to each one before trusting this transcript.` +
-      (unclear ? ` ${unclear} more ${unclear === 1 ? "word is" : "words are"} unclear.` : "");
+      (unclear ? ` ${unclear} more ${unclear === 1 ? "word is" : "words are"} unclear.` : "") + doseLine(r);
   } else {
     v.className = "verdict ok";
     v.textContent = "Every word is backed by the recording.";
-    $("verdictSub").textContent = unclear
+    $("verdictSub").textContent = (unclear
       ? `${unclear} ${unclear === 1 ? "word is" : "words are"} unclear: there's speech there, but it doesn't clearly spell the word. Worth a listen.`
-      : "Each word lines up with someone speaking.";
+      : "Each word lines up with someone speaking.") + doseLine(r);
   }
 
   renderProse();
@@ -359,6 +366,12 @@ function renderProse() {
     }
     box.appendChild(s);
   });
+}
+
+// a questioned dose matters more than anything else on the page, so the summary names it
+function doseLine(r) {
+  const d = r.words.map((w, i) => [w, r.words[i + 1]]).filter(([w]) => w.suggest_kind === "number");
+  return d.map(([w, u]) => ` The dose "${w.word} ${u ? u.word.replace(/[.,;:!?]+$/, "") : ""}" is probably ${w.suggest}: listen before giving it.`).join("");
 }
 
 function renderClean() {
@@ -412,6 +425,21 @@ function renderFindings() {
     box.innerHTML = `<div class="none">No passage in this transcript is missing from the audio. Try pasting the transcript with a sentence of your own added, and check again.</div>`;
     return;
   }
+  const order = [...drugs.filter(([w]) => w.suggest_kind === "number"), ...drugs.filter(([w]) => w.suggest_kind !== "number")];
+  const word = (w, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "finding drug";
+    b.dataset.i = i;
+    b.innerHTML = `<span class="pb" aria-hidden="true">&#9654;</span>
+      <span><q>${esc(w.word)}</q> is probably <b>${esc(w.suggest)}</b>
+      <span class="when">${sec(w.start)}</span>
+      <span class="why">${w.suggest_kind === "number" ? `A dose number. "${esc(w.suggest)}" fits the sound better, so listen before trusting it.` : `Not a word. "${esc(w.suggest)}" fits the sound better.`}</span></span>`;
+    b.onclick = () => selectWord(i, true);
+    box.appendChild(b);
+  };
+  // a questioned dose goes first, it's the one that can hurt someone
+  for (const [w, i] of order) if (w.suggest_kind === "number") word(w, i);
   result.claims.forEach((c, k) => {
     const b = document.createElement("button");
     b.type = "button";
@@ -424,19 +452,7 @@ function renderFindings() {
     b.onclick = () => playFlag(k);
     box.appendChild(b);
   });
-  // misspelt medicine names and dose numbers: speech is there, but the word isn't
-  for (const [w, i] of drugs) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "finding drug";
-    b.dataset.i = i;
-    b.innerHTML = `<span class="pb" aria-hidden="true">&#9654;</span>
-      <span><q>${esc(w.word)}</q> is probably <b>${esc(w.suggest)}</b>
-      <span class="when">${sec(w.start)}</span>
-      <span class="why">${w.suggest_kind === "number" ? `A dose number. "${esc(w.suggest)}" fits the sound better, so listen before trusting it.` : `Not a word. "${esc(w.suggest)}" fits the sound better.`}</span></span>`;
-    b.onclick = () => selectWord(i, true);
-    box.appendChild(b);
-  }
+  for (const [w, i] of order) if (w.suggest_kind !== "number") word(w, i);
 }
 
 function selectWord(i, play) {

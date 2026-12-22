@@ -210,3 +210,9 @@ kbd { font: 11px var(--mono); border: 1px solid var(--line); border-bottom-width
 }
 
 .save { margin-left: auto; font-size: 14px; }
+
+.hero { margin: 28px 0 0; max-width: 760px; }
+.hero h1 { font: 600 30px/1.2 var(--serif); margin: 0 0 10px; letter-spacing: -.01em; }
+.hero p { margin: 0; color: var(--ink-2); font-size: 16px; }
+.samples:empty { min-height: 96px; }
+@media (max-width: 640px) { .hero h1 { font-size: 24px; } .hero { margin-top: 18px; } }
