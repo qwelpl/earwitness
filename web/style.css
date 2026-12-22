@@ -216,3 +216,4 @@ kbd { font: 11px var(--mono); border: 1px solid var(--line); border-bottom-width
 .hero p { margin: 0; color: var(--ink-2); font-size: 16px; }
 .samples:empty { min-height: 96px; }
 @media (max-width: 640px) { .hero h1 { font-size: 24px; } .hero { margin-top: 18px; } }
+.hero p.cite { margin-top: 8px; font-size: 13px; color: var(--ink-2); }
