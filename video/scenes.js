@@ -666,7 +666,7 @@ scenes.versus = {
     this.l1 = el('<div class="label">Real words wrongly flagged, held-out clips</div>', 'left:112px;top:205px')
     this.a1 = barRow(245, "Whisper's timestamps<br>+ voice check", '#9a968c')
     this.a2 = barRow(320, 'Earwitness', INK)
-    this.callout = el(`<div class="big" style="font-size:110px;transform-origin:0 70%">3&times;</div><div class="sub" style="color:var(--ink)">fewer false alarms</div>`, 'left:1290px;top:225px')
+    this.callout = el(`<div class="big" style="font-size:110px;transform-origin:0 70%">5&times;</div><div class="sub" style="color:var(--ink)">fewer false alarms</div>`, 'left:1290px;top:225px')
     this.l2 = el(`<div class="label">Hallucinated words caught, no pause to hide in</div>`, 'left:112px;top:480px')
     this.b1 = barRow(520, 'Standard forced<br>alignment', '#9a968c')
     this.b2 = barRow(595, 'Earwitness', INK)
@@ -679,7 +679,7 @@ scenes.versus = {
     for (const r of [this.a1, this.a2]) show(r.row, t, 1)
     const k1 = span(t, 1.4, 2.8), k2 = span(t, 1.6, 3.0)
     setBar(this.a1, k1, 1, `${Math.round(51 * k1)} (4.4%)`)
-    setBar(this.a2, k2, 17 / 51, `${Math.round(17 * k2)} (1.5%)`)
+    setBar(this.a2, k2, 9 / 51, `${Math.round(9 * k2)} (0.8%)`)
     this.callout.style.opacity = span(t, 3.6, 3.9)
     this.callout.querySelector('.big').style.transform = `scale(${pop(t, 3.6, 0.9)})`
     show(this.l2, t, 7.2)
@@ -782,6 +782,38 @@ scenes.models = {
   },
 }
 
+// held-out medical results, from eval/heldout_calls.py (FastConformer second opinion, as the FRONTIER demo runs)
+const CLINIC = {
+  hours: '6.2', calls: 42, made: 10, caught: 9, events: '8 of 8', alarms: 10,
+  more: 'PriMock57: mock GP consultations with real doctors and actor patients, recorded over video call.',
+}
+
+scenes.clinic = {
+  duration: 9,
+  setup() {
+    this.h = splitWords(el(`<div class="head" style="font-size:54px">Then real doctor&ndash;patient consultations.</div>`, 'left:110px;top:90px'))
+    this.sub = el(`<p class="sub" style="width:1300px;font-size:23px">${CLINIC.calls} consultations, ${CLINIC.hours} hours of real conversation, none of it used while building Earwitness. Whisper tiny made up ${CLINIC.made} passages of 3 or more words.</p>`, 'left:112px;top:180px')
+    const stat = (left, big, text, red) => el(`<div class="big${red ? ' red' : ''}" style="font-size:110px">${big}</div><p class="sub" style="color:var(--ink)">${text}</p>`, `left:${left}px;top:330px`)
+    this.s1 = stat(112, CLINIC.made, 'passages Whisper<br>made up', true)
+    this.s2 = stat(470, CLINIC.caught, 'caught by<br>Earwitness')
+    this.s3 = stat(830, CLINIC.events.split(' ')[0] + ' <span style="font-size:48px">of ' + CLINIC.events.split(' ')[2] + '</span>', 'separate inventions<br>flagged')
+    this.s4 = stat(1230, CLINIC.alarms, 'false alarms<br>per hour of talk')
+    this.foot = el(`<p class="sub" style="width:1350px;font-size:21px">${CLINIC.more} Most inventions were loops like &ldquo;Bye. Bye. Bye.&rdquo; Checked with a second, small speech model that re-listens to every struck passage.</p>`, 'left:112px;top:640px')
+  },
+  render(t) {
+    camera(t, drift(t, 9, 0.03))
+    words(this.h, t, 0.2)
+    show(this.sub, t, 0.8)
+    show(this.s1, t, 1.6)
+    this.s1.querySelector('.big').textContent = count(t, 1.6, 2.6, CLINIC.made)
+    show(this.s2, t, 2.8)
+    this.s2.querySelector('.big').textContent = count(t, 2.8, 3.8, CLINIC.caught)
+    show(this.s3, t, 4.2)
+    show(this.s4, t, 5.4)
+    show(this.foot, t, 6.4)
+  },
+}
+
 scenes.end = {
   duration: 9,
   setup() {
@@ -789,7 +821,7 @@ scenes.end = {
     this.b = splitWords(el(`<div class="head red" style="font-size:72px">Earwitness tells you what wasn't.</div>`, 'left:150px;top:350px'))
     this.name = el(`<div style="font:700 52px var(--serif)">Earwitness</div><div class="uline"></div><p class="sub" style="margin-top:14px">For anyone reading a transcript they can't re-listen to. Tested on Whisper and 9 other speech models.</p>`, 'left:152px;top:560px')
     this.event = el(`<div style="display:flex;gap:56px;font:500 26px var(--sans);color:var(--ink)">
-      <div><span class="label" style="margin-right:12px">Try it in one click</span>earwitness-ten.vercel.app</div>
+      <div><span class="label" style="margin-right:12px">Try it in one click</span>${new URLSearchParams(location.search).get('demo') || 'earwitness-ten.vercel.app'}</div>
       <div><span class="label" style="margin-right:12px">Code</span>github.com/qwelpl/earwitness</div></div>`, 'left:154px;top:720px')
   },
   render(t) {

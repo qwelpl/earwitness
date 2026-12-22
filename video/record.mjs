@@ -19,7 +19,9 @@ const only = names => {
 }
 
 const ORDER = ['intro', 'cold', 'title', 'problem', 'stakes', 'landscape', 'transcribe', 'check', 'how', 'versus', 'results', 'real', 'end']
-const SCENES = ['intro', 'cold', 'title', 'problem', 'stakes', 'landscape', 'how', 'versus', 'results', 'models', 'end']
+const SCENES = ['intro', 'cold', 'title', 'problem', 'stakes', 'landscape', 'how', 'versus', 'results', 'models', 'clinic', 'end']
+// EW_DEMO puts another demo address on the end card (the FRONTIER cut uses its own demo)
+const DEMO = process.env.EW_DEMO ? `&demo=${encodeURIComponent(process.env.EW_DEMO)}` : ''
 
 const box = (page, sel) => page.locator(sel).first().boundingBox()
 const visible = (page, id) => page.waitForSelector(`#${id}:not([hidden])`, { timeout: 120000 })
@@ -184,7 +186,7 @@ if (want('scenes') || want('clips') || SCENES.some(want) || Object.keys(clips).s
     try {
       for (const name of only(SCENES)) {
         const page = await newPage(browser)
-        await page.goto(`http://127.0.0.1:8732/video/scenes.html?scene=${name}`, { waitUntil: 'networkidle' })
+        await page.goto(`http://127.0.0.1:8732/video/scenes.html?scene=${name}${DEMO}`, { waitUntil: 'networkidle' })
         await page.evaluate(() => window.ready)
         const dur = await page.evaluate(() => window.sceneDuration)
         const audio = await page.evaluate(() => window.sceneAudio)
