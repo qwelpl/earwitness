@@ -18,3 +18,4 @@ models
 eval/pauses/rescored.*.jsonl
 eval/primock/cache/
 deploy/frontier.vercel/
+eval/fareez/cache/

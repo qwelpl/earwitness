@@ -1,7 +1,7 @@
-"""Checks the stored PriMock57 Whisper transcripts again with the current code,
-without calling Whisper, and rewrites their rows in eval/primock/runs.jsonl.
+"""Checks the stored Whisper transcripts of real calls again with the current
+code, without calling Whisper, and rewrites their rows in runs.jsonl.
 
-python eval/recheck_calls.py [~/Downloads/primock57-full] [--models tiny.en base.en] [--part 0 --of 2]
+python eval/recheck_calls.py [folder] [--set primock|fareez] [--models tiny.en base.en] [--part 0 --of 2]
 
 Listener and voice-detector outputs are cached in eval/primock/cache/ (not in
 git), so a second run after an alignment change takes minutes, not hours.
@@ -21,14 +21,14 @@ sys.path[:0] = [str(ROOT), str(ROOT / "eval")]
 
 import earwitness.check as ew  # noqa: E402
 from earwitness.audio import load  # noqa: E402
-from real_calls import CODE, OUT  # noqa: E402
+from real_calls import CODE, Primock  # noqa: E402
 
-CACHE = OUT / "cache"
+data = Primock
 
 
 def cached(fn, tag):
     def f(x):
-        k = CACHE / f"{tag}_{hashlib.sha1(x.tobytes()).hexdigest()[:16]}.npy"
+        k = data.out / "cache" / f"{tag}_{hashlib.sha1(x.tobytes()).hexdigest()[:16]}.npy"
         if k.exists():
             return np.load(k)
         v = fn(x)
@@ -37,13 +37,16 @@ def cached(fn, tag):
     return f
 
 
-def recheck(folder, models, part, of):
+def recheck(folder, models, part, of, only=None):
+    OUT = data.out
+    CACHE = OUT / "cache"
     CACHE.mkdir(exist_ok=True)
     ac, vd = ew.acoustic(), ew.vad()
     ac.log_probs, vd.probs = cached(ac.log_probs, "lp"), cached(vd.probs, "vp")
     rows = [json.loads(l) for l in (OUT / "runs.jsonl").read_text().splitlines()]
     names = sorted({r["name"] for r in rows})
-    rows = sorted((r for r in rows if r["model"] in models and names.index(r["name"]) % of == part),
+    rows = sorted((r for r in rows if r["model"] in models and names.index(r["name"]) % of == part
+                   and (not only or r["name"] in only)),
                   key=lambda r: r["name"])
     dest = OUT / f"runs.recheck.{part}.jsonl"
     done = {(d["name"], d["model"]) for d in map(json.loads, dest.read_text().splitlines())} if dest.exists() else set()
@@ -53,7 +56,7 @@ def recheck(folder, models, part, of):
             if (r["name"], r["model"]) in done:
                 continue
             if cur != r["name"]:
-                x, cur = load(str(folder / "mixed" / f"{r['name']}.flac")), r["name"]
+                x, cur = load(str(data.audio(folder, r["name"]))), r["name"]
             t = time.time()
             c = ew.check(x, r["whisper"] or "(nothing)")
             r.update({"verdicts": "".join(CODE[w["verdict"]] for w in c["words"]),
@@ -67,6 +70,7 @@ def recheck(folder, models, part, of):
 
 
 def merge():
+    OUT = data.out
     new = {}
     for p in sorted(OUT.glob("runs.recheck.*.jsonl")):
         for d in map(json.loads, p.read_text().splitlines()):
@@ -81,13 +85,18 @@ def merge():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("folder", type=Path, nargs="?", default=Path("~/Downloads/primock57-full"))
+    ap.add_argument("folder", type=Path, nargs="?")
+    ap.add_argument("--set", choices=["primock", "fareez"], default="primock")
     ap.add_argument("--models", nargs="*", default=["tiny.en", "base.en"])
     ap.add_argument("--part", type=int, default=0)
     ap.add_argument("--of", type=int, default=1)
     ap.add_argument("--merge", action="store_true")
+    ap.add_argument("--names", nargs="*", help="only these recordings")
     a = ap.parse_args()
+    if a.set == "fareez":
+        from fareez import Fareez as data
+    folder = Path(a.folder or data.default).expanduser()
     if a.merge:
         merge()
     else:
-        recheck(a.folder.expanduser(), a.models, a.part, a.of)
+        recheck(folder, a.models, a.part, a.of, a.names)
