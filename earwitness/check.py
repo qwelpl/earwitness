@@ -323,6 +323,11 @@ def check(audio, transcript=None, model="base.en", second_opinion=None):
             a = max(0, int(c["start"] / FRAME_S))
             b = int(c["end"] / FRAME_S)
             c["heard"] = ac.greedy(lp[a:b])
+            if second_opinion:
+                # what the second model makes of the same stretch, shown next to the listener's
+                # (bits of the neighbouring words at the edges come out as one or two letters)
+                got = crosscheck.listen(x, c["start"], c["end"], pad=0.1).split()
+                c["second"] = " ".join(w for w in got if len(w.strip(".,?!")) > 2 or len(got) > 2)
 
     lo, hi = peaks(x)
     return {

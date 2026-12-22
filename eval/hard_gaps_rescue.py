@@ -16,7 +16,10 @@ import hard_gaps as hg  # noqa: E402
 from earwitness import crosscheck as cc  # noqa: E402
 from earwitness.text import tokenize  # noqa: E402
 
-OUT = hg.OUT / "rescue.jsonl"
+import os  # noqa: E402
+
+# EARWITNESS_SECOND_TAG=_ctc with EARWITNESS_PARAKEET pointing at the FastConformer model
+OUT = hg.OUT / f"rescue{os.environ.get('EARWITNESS_SECOND_TAG', '')}.jsonl"
 
 
 def invented(t):

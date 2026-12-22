@@ -364,9 +364,12 @@ function renderClean() {
 }
 
 function whatsThere(c) {
-  if (c.heard) return `The speech model only heard "${c.heard.toLowerCase()}" there.`;
-  if (c.speech < 0.1) return "Nobody is talking there.";
-  return "The speech model heard no words there.";
+  let s;
+  if (c.heard) s = `The speech model only heard "${c.heard.toLowerCase()}" there.`;
+  else if (c.speech < 0.1) s = "Nobody is talking there.";
+  else s = "The speech model heard no words there.";
+  if (c.second != null) s += c.second ? ` A second model heard "${c.second.toLowerCase()}".` : " A second model heard nothing either.";
+  return s;
 }
 
 function renderFindings() {

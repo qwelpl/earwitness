@@ -115,9 +115,10 @@ def times_heard(sentence, text):
     return c
 
 
-def listen(x, a, b, rec=None):
+def listen(x, a, b, rec=None, pad=None):
     rec = rec or recognizer()
-    pad = 2.0 if b - a > 1 else 3.0
+    if pad is None:
+        pad = 2.0 if b - a > 1 else 3.0
     s = rec.create_stream()
     s.accept_waveform(SR, x[max(0, int((a - pad) * SR)):int((b + pad) * SR)])
     rec.decode_stream(s)
