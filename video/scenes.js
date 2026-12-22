@@ -458,7 +458,7 @@ scenes.landscape = {
       ['Cut silence before transcribing', "Can't check a transcript you already have"],
       ['Retrain the speech model', "Still research. Doesn't check your transcript"],
       ["Trust the model's own confidence", 'Same model that made the mistake'],
-      ['Standard alignment tools', 'Missed 79% of hallucinated words in my test'],
+      ['Standard alignment tools', 'Missed 80% of hallucinated words in my test'],
       ['Have a person re-listen', 'Takes as long as the recording, every time'],
     ]
     this.rows = rows.map(([name, catchLine], i) => {
@@ -685,8 +685,8 @@ scenes.versus = {
     show(this.l2, t, 7.2)
     for (const r of [this.b1, this.b2]) show(r.row, t, 7.4)
     const k3 = span(t, 7.8, 9.4), k4 = span(t, 8.0, 9.6)
-    setBar(this.b1, k3, 0.21, `${Math.round(21 * k3)}%`)
-    setBar(this.b2, k4, 0.97, `${Math.round(97 * k4)}%`)
+    setBar(this.b1, k3, 0.20, `${Math.round(20 * k3)}%`)
+    setBar(this.b2, k4, 0.96, `${Math.round(96 * k4)}%`)
     show(this.foot, t, 10.4)
   },
 }
@@ -768,9 +768,9 @@ scenes.models = {
       <div>model</div><div>made up text in</div><div>flagged by Earwitness</div><div>real words wrongly flagged</div></div>`, 'left:112px;top:290px')
     this.rows = [
       row(350, 'Whisper', '28 of 360', 'all 28', '2 of 19,118', true),
-      row(450, '9 other models', '85 of 1,380', '83', '217 of 69,455', true),
+      row(450, '9 other models', '85 of 1,380', '83', '216 of 69,455', true),
     ]
-    this.foot = el(`<p class="sub" style="width:1300px;font-size:23px">Moonshine, Vosk, Parakeet, Canary, Conformer, Zipformer. They make up filler and loops, not sentences; Earwitness struck 3,680 of the 3,689 words they made up in the gaps.</p>`, 'left:112px;top:660px')
+    this.foot = el(`<p class="sub" style="width:1300px;font-size:23px">Moonshine, Vosk, Parakeet, Canary, Conformer, Zipformer. They make up filler and loops, not sentences; Earwitness struck 3,676 of the 3,689 words they made up in the gaps.</p>`, 'left:112px;top:660px')
   },
   render(t) {
     camera(t, drift(t, 5.5, 0.03))
@@ -798,7 +798,8 @@ scenes.clinic = {
     this.s2 = stat(470, CLINIC.caught, 'caught by<br>Earwitness')
     this.s3 = stat(830, CLINIC.events.split(' ')[0] + ' <span style="font-size:48px">of ' + CLINIC.events.split(' ')[2] + '</span>', 'separate inventions<br>flagged')
     this.s4 = stat(1230, CLINIC.alarms, 'false alarms<br>per hour of talk')
-    this.foot = el(`<p class="sub" style="width:1350px;font-size:21px">${CLINIC.more} Most inventions were loops like &ldquo;Bye. Bye. Bye.&rdquo; Checked with a second, small speech model that re-listens to every struck passage.</p>`, 'left:112px;top:640px')
+    this.foot = el(`<p class="sub" style="width:1350px;font-size:21px">${CLINIC.more} Most inventions were loops like &ldquo;Bye. Bye. Bye.&rdquo; Checked with a second, small speech model that re-listens to every struck passage.</p>`, 'left:112px;top:620px')
+    this.harder = el(`<p class="sub" style="width:1350px;font-size:21px;color:var(--ink)">Harder: 48 medical student interviews (9.4 hours). Whisper tiny made up 12 short passages, Earwitness caught 6, with 6 false alarms an hour. Short fillers like &ldquo;I don't know&rdquo; in fast speech are still missed.</p>`, 'left:112px;top:715px')
   },
   render(t) {
     camera(t, drift(t, 9, 0.03))
@@ -810,7 +811,8 @@ scenes.clinic = {
     this.s2.querySelector('.big').textContent = count(t, 2.8, 3.8, CLINIC.caught)
     show(this.s3, t, 4.2)
     show(this.s4, t, 5.4)
-    show(this.foot, t, 6.4)
+    show(this.foot, t, 5.8)
+    show(this.harder, t, 6.6)
   },
 }
 

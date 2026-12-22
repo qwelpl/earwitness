@@ -25,7 +25,9 @@ HOOK = [("cold", 0.6, 12.6), ("intro", 0, 21.0), ("problem", 7.8, 53.5), ("lands
 MODELS = [("cold", 2.5, 12.6), ("intro", 1.0, 25.5), ("problem", 9.5, 54.5), ("landscape", 0.5, 17.0),
           ("check", 11.0, 23.2), ("check", 32.3, 48.3), ("versus", 0.8, 16.0), ("results", 0, 25.0), ("models", 0, 8.8), ("end", 0, 9.4)]
 # models cut plus the real consultations, for FRONTIER
-FRONTIER = MODELS[:-1] + [("clinic", 0, 12.5), MODELS[-1]]
+FRONTIER = [("cold", 3.5, 12.6), ("intro", 1.0, 22.0), ("problem", 11.0, 52.5), ("landscape", 0.5, 15.5),
+            ("check", 11.0, 23.2), ("check", 32.3, 48.3), ("versus", 0.8, 15.0), ("results", 0, 22.0),
+            ("models", 0, 8.6), ("clinic", 0, 13.0), ("end", 0, 9.0)]
 if len(sys.argv) > 2:
     CUTS = {"hook": HOOK, "models": MODELS, "frontier": FRONTIER}[sys.argv[2]]
 
