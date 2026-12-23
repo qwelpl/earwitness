@@ -32,8 +32,10 @@ FRONTIER = [("cold", 3.5, 12.6), ("intro", 1.0, 22.0), ("problem", 11.0, 52.5), 
 FRONTIER2 = [("cold", 3.5, 12.6), ("intro", 1.0, 19.5), ("problem", 11.0, 52.5), ("landscape", 0.5, 13.0),
              ("check", 5.8, 18.0), ("check", 24.5, 40.5), ("dose", 1.5, 15.2), ("versus", 0.8, 15.0),
              ("results", 0, 22.0), ("clinic", 0, 15.8), ("end", 0, 8.6)]
+# same cut, end card shortened so it stays under a 3 minute limit (GenHacks); every earlier moment is unchanged
+GENHACKS = FRONTIER2[:-1] + [("end", 2.0, 8.6)]
 if len(sys.argv) > 2:
-    CUTS = {"hook": HOOK, "models": MODELS, "frontier": FRONTIER, "frontier2": FRONTIER2}[sys.argv[2]]
+    CUTS = {"hook": HOOK, "models": MODELS, "frontier": FRONTIER, "frontier2": FRONTIER2, "genhacks": GENHACKS}[sys.argv[2]]
 
 
 def probe(f):
