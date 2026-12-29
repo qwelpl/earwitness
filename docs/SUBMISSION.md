@@ -143,4 +143,6 @@ The hard part wasn't detecting silence. It was making sure the evidence for each
 
 python, onnxruntime, wav2vec2, silero-vad, faster-whisper, fastapi, pyav, javascript, html, css
 
-AI disclosure: Claude (Anthropic) was used as a coding assistant. LibriSpeech and PriMock57 (both CC BY 4.0) were used for test speech.
+AI disclosure: I used Claude Code to help write the code, mainly the user interface and parts of the backend. The core idea, the approach for detecting Whisper hallucinations, and the design decisions were mine.
+
+LibriSpeech and PriMock57 (both CC BY 4.0) were used for test speech.
