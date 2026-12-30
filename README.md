@@ -1,5 +1,7 @@
 # Earwitness
 
+**Winner, Best AI for Healthcare Project** at [AI for Humanity](https://ai-for-humanity.devpost.com/)
+
 **[Try the live demo →](https://earwitness-ten.vercel.app)**
 
 Speech-to-text models sometimes write sentences nobody said. Koenecke et al. ("Careless Whisper", FAccT 2024) found hallucinated text in 1.4% of Whisper transcriptions, and 38% of those hallucinations were harmful: made-up violence, false associations, false authority. It happens most when the audio goes quiet: pauses, hold music, background noise. In medical, legal and caseworker transcripts these sentences look exactly like the real ones, so they get read and acted on before anyone checks.
